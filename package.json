@@ -1,0 +1,21 @@
+{
+  "name": "typhoon-bada-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "모리와 몽실의 어린이 태풍 관측소",
+  "license": "CC-BY-NC-SA-4.0",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "dev:local": "vite --host 0.0.0.0",
+    "test": "node --disable-warning=ExperimentalWarning --test tests/*.test.js",
+    "tts:api": "node tools/tts-api/server.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "26.1.0",
+    "vite": "6.4.1"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

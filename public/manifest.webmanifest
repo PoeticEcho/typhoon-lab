@@ -1,0 +1,22 @@
+{
+  "name": "태풍아 불어라! 어린이 바다 관측소",
+  "short_name": "태풍 관측소",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fffdf6",
+  "theme_color": "#fffdf6",
+  "icons": [
+    {
+      "src": "./brand/mori-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./brand/mori-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

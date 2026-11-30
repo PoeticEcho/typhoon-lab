@@ -1,0 +1,255 @@
+#typhoon-voyage{--ink:#173f4b;--deep:#18585f;--sea:#d8eff0;--paper:#fffdf3;--line:#c7dcd5;--orange:#b45b31;color:var(--ink);font:500 16px/1.4 "Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;max-width:1120px;margin:auto;letter-spacing:-.015em}
+#typhoon-voyage *{box-sizing:border-box}#typhoon-voyage [hidden]{display:none!important}
+#typhoon-voyage .lab{position:relative;isolation:isolate;display:grid;grid-template-areas:"brand" "tabs" "sea" "info" "clock" "acts";grid-template-rows:auto auto minmax(0,1fr) auto auto auto;min-width:0;height:clamp(440px,78vw,625px);overflow:hidden;border:1px solid #b6d4cf;border-radius:22px;background:var(--paper);overscroll-behavior:none}
+#typhoon-voyage button,#typhoon-voyage .link{font:inherit;font-weight:680;color:inherit;background:#f8fbf4;border:1px solid var(--line);border-radius:11px;min-width:0;min-height:44px;padding:5px 11px;text-decoration:none;touch-action:manipulation;line-height:1.19;display:inline-flex;justify-content:center;align-items:center;text-align:center;}
+#typhoon-voyage button:focus-visible,#typhoon-voyage a:focus-visible,#typhoon-voyage input:focus-visible{outline:3px solid #bd672f;outline-offset:-3px}
+#typhoon-voyage button:disabled{opacity:.49}#typhoon-voyage button.primary,#typhoon-voyage [aria-pressed=true],#typhoon-voyage .active{background:var(--deep);color:#fffef5;border-color:var(--deep)}
+#typhoon-voyage .brand{grid-area:brand;display:flex;align-items:center;justify-content:space-between;padding:3px 14px;gap:8px}#typhoon-voyage .brand-name{display:flex;align-items:center;gap:8px}
+#typhoon-voyage .brand-name small{display:block;line-height:1.2;font-size:12px;color:#486b6d;font-weight:700}#typhoon-voyage .brand-name strong{display:block;line-height:1.2;font-size:20px;letter-spacing:-.06em}
+#typhoon-voyage .brand-mark{display:grid;place-items:center;background:#d8edce;color:#246960;border-radius:50%;width:36px;height:36px;font:800 31px/1 Georgia,serif;}
+#typhoon-voyage .quiet{background:transparent;border-color:transparent;color:#3c6769;font-size:14px}
+#typhoon-voyage .routes{grid-area:tabs;padding:2px 12px 4px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+#typhoon-voyage .routes button{min-height:44px;font-size:15px;border-color:transparent;background:#eaf3ed;color:#36575a}
+#typhoon-voyage .routes button[aria-pressed=true]{background:#255f61;color:white}
+#typhoon-voyage .sea{grid-area:sea;min-width:0;min-height:0;position:relative;isolation:isolate;background:#aedee3;overflow:hidden;border-block:1px solid var(--line)}
+#typhoon-voyage .map{width:100%;height:100%;position:absolute;inset:0;display:block;touch-action:none}
+#typhoon-voyage .map-label,#typhoon-voyage .map-key{position:absolute;pointer-events:none;left:8px;display:flex;align-items:center;gap:6px;background:rgba(255,253,241,.94);color:#284e54;max-width:calc(100% - 57px);border:1px solid #bacfc4;font-weight:690;font-size:13px;line-height:1.25;border-radius:8px;padding:4px 8px;}
+#typhoon-voyage .map-label{top:7px}#typhoon-voyage .map-label i{width:8px;height:8px;border-radius:50%;background:#ce733d;flex:none}
+#typhoon-voyage .map-key{bottom:6px;font-size:12px;padding:3px 6px}
+#typhoon-voyage .observed-voyage .map-key{white-space:pre-line}
+#typhoon-voyage .observed-voyage .map-label i{background:#7949ac}
+#typhoon-voyage .header-actions .school-route{background:#e8f1eb;color:#245a58;font-size:13px}
+@media(max-width:430px){#typhoon-voyage .header-actions.has-school-route [data-act="full"]{display:none}}
+#typhoon-voyage .map-buttons{position:absolute;right:6px;top:50%;transform:translateY(-50%);display:grid;gap:2px}
+#typhoon-voyage .map-buttons button{width:44px;height:44px;padding:0;background:#f7fcf1ed;color:#28585c;font:700 20px/1 system-ui;border-color:#acc6b6}
+#typhoon-voyage .insight{grid-area:info;padding:7px 14px 4px;min-width:0}
+#typhoon-voyage .read{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 8px}#typhoon-voyage .read strong{font-size:16px;color:#275c58}#typhoon-voyage .read span{font-size:14px;font-variant-numeric:tabular-nums;color:#3f5758}
+#typhoon-voyage p{margin:3px 0;overflow-wrap:anywhere}#typhoon-voyage .insight p{line-height:1.36;font-size:15px}
+#typhoon-voyage .clock{grid-area:clock;display:flex;align-items:center;gap:9px;padding:0 14px;font-variant-numeric:tabular-nums;min-width:0;font-size:14px;font-weight:680}
+#typhoon-voyage .clock span{white-space:nowrap}#typhoon-voyage input[type=range]{accent-color:#226c69;height:40px;min-width:32px;width:100%;margin:0;touch-action:pan-x}
+#typhoon-voyage .actions{grid-area:acts;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:2px 10px 9px}#typhoon-voyage .actions button{font-size:15px;padding:4px 3px}
+#typhoon-voyage .sheet{position:absolute;inset:0;z-index:5;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--paper);padding:clamp(8px,2%,18px);gap:5px;overflow:hidden}
+#typhoon-voyage .sheet-cap{display:flex;align-items:center;justify-content:space-between;gap:8px}#typhoon-voyage h2{font-weight:750;font-family:inherit;font-size:20px;line-height:1.25;color:#1c5558;margin:0}
+#typhoon-voyage .sheet-body{width:min(100%,720px);min-height:0;align-self:center;justify-self:center;display:grid;align-content:center;gap:8px}
+#typhoon-voyage .tile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#typhoon-voyage .tile{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;background:#edf6ed;padding:9px 12px;min-height:54px}#typhoon-voyage .tile small{font-weight:530;font-size:13px;line-height:1.25;color:#466568}#typhoon-voyage .tile[aria-pressed=true] small{color:#fff}
+#typhoon-voyage .sheet-foot{display:flex;justify-content:center;align-items:center;gap:6px;min-width:0;font-size:14px}
+#typhoon-voyage .sheet-foot button,#typhoon-voyage .sheet-foot .link{font-size:14px}
+#typhoon-voyage .details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#typhoon-voyage .details span{border-radius:9px;background:#eaf4ed;text-align:center;padding:6px}
+#typhoon-voyage .chapter{color:#467067;font-size:14px;font-weight:700}
+#typhoon-voyage .section-fig{display:block;width:100%;height:clamp(70px,16vw,145px);background:#e4f1e9;border-radius:12px}
+#typhoon-voyage .list-row{padding:5px 6px;border-bottom:1px solid var(--line);font-size:15px}#typhoon-voyage .list-row strong{color:#215a5a}
+#typhoon-voyage button,#typhoon-voyage a{cursor:pointer}
+@media(max-width:440px){#typhoon-voyage .lab{height:488px;border-radius:15px}#typhoon-voyage .brand{padding:1px 8px}#typhoon-voyage .routes{padding:0 6px 3px}#typhoon-voyage .insight{padding:4px 9px 1px}#typhoon-voyage .actions{padding:1px 5px 6px;gap:3px}#typhoon-voyage .clock{padding:0 9px}#typhoon-voyage .read span{font-size:13px}#typhoon-voyage .sheet{padding:8px}#typhoon-voyage .insight p{min-height:2.55em}#typhoon-voyage .tile{padding:6px 8px}}
+@media(max-height:455px) and (min-width:515px){#typhoon-voyage .lab{height:clamp(280px,97svh,435px);grid-template-columns:minmax(0,1fr) minmax(235px,36%);grid-template-rows:48px minmax(0,1fr) 40px auto;grid-template-areas:"brand tabs" "sea info" "sea clock" "sea acts";border-radius:10px}#typhoon-voyage .routes{padding:2px 4px}#typhoon-voyage .actions{grid-template-columns:repeat(2,minmax(0,1fr));padding:2px 5px 4px}#typhoon-voyage .insight{display:flex;flex-direction:column;justify-content:center;padding:5px 8px}#typhoon-voyage .read{flex-direction:column}#typhoon-voyage .map-buttons{display:flex;right:4px;top:auto;bottom:4px;transform:none}#typhoon-voyage .map-key{bottom:auto;top:36px}#typhoon-voyage .sheet{padding:5px 12px;gap:2px}#typhoon-voyage .tile-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#typhoon-voyage .tile{min-height:44px;padding:4px 7px}#typhoon-voyage .section-fig{height:59px}#typhoon-voyage .sheet-body{gap:4px}#typhoon-voyage .sheet-cap button{min-height:44px}}
+html.voyage-only,html.voyage-only body{height:100%;margin:0;padding:0;overflow:hidden;overscroll-behavior:none;background:#fffdf3}html.voyage-only #typhoon-voyage{max-width:none;width:100%;height:100%;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}html.voyage-only #typhoon-voyage .lab{height:100%;border-radius:0;border:0}
+@media(min-width:900px) and (min-height:456px){#typhoon-voyage .lab{grid-template-columns:minmax(0,1fr) 270px;grid-template-rows:50px 50px minmax(0,1fr) auto auto;grid-template-areas:"brand brand" "sea tabs" "sea info" "sea clock" "sea acts"}#typhoon-voyage .insight{align-self:center}#typhoon-voyage .read{flex-direction:column}#typhoon-voyage .actions{grid-template-columns:repeat(2,minmax(0,1fr))}#typhoon-voyage .routes{padding:3px}#typhoon-voyage .routes button{padding:4px 2px}}
+@media(prefers-reduced-motion:reduce){#typhoon-voyage *{scroll-behavior:auto}}
+#typhoon-voyage .header-actions{display:flex;gap:2px;align-items:center}#typhoon-voyage .header-actions button{padding-inline:7px}#typhoon-voyage .lab:fullscreen{width:100%;max-width:none;height:100dvh;border:0;border-radius:0}#typhoon-voyage .lab:-webkit-full-screen{width:100%;max-width:none;height:100%;border:0;border-radius:0}
+
+#typhoon-voyage{box-sizing:border-box}
+#typhoon-voyage .trail-key{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center;font-size:13px;font-weight:700}
+#typhoon-voyage .trail-key span{border-top:4px solid #477c81;padding-top:4px}
+#typhoon-voyage .trail-key span:nth-child(2){border-color:#bc6334}
+#typhoon-voyage .trail-key span:nth-child(3){border-color:#a03561}
+#typhoon-voyage .lab{max-height:100svh}
+@media(max-height:400px){#typhoon-voyage .sheet-foot{gap:4px}#typhoon-voyage .sheet-body{gap:4px}#typhoon-voyage .sheet-body p{margin-block:1px}}
+#typhoon-voyage .wind-profile{border-radius:12px;background:#edf6f3;padding:4px;line-height:0}
+#typhoon-voyage .wind-profile svg{width:100%;height:clamp(90px,21svh,180px);font-family:inherit}
+@media(max-width:455px){#typhoon-voyage .sheet-foot{gap:3px}#typhoon-voyage .sheet-foot button{padding-inline:6px;font-size:13px}}
+
+
+
+#typhoon-voyage .routes.school-active > button { display: none; }
+#typhoon-voyage .routes.school-active { display: block; }
+#typhoon-voyage .voyage-milestones {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 4px;
+}
+#typhoon-voyage .voyage-milestones li {
+  padding: 4px;
+  text-align: center;
+  color: #416668;
+  background: #edf4ea;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 740;
+}
+#typhoon-voyage .voyage-milestones [data-progress="done"] { background: #e0efdf; color: #285d4e; }
+#typhoon-voyage .voyage-milestones [data-progress="done"]::before { content: "✓ "; }
+#typhoon-voyage .voyage-milestones [data-progress="now"] { background: #216961; color: #fffcf1; }
+#typhoon-voyage .school-mission .actions { grid-template-columns: minmax(0,1.45fr) minmax(0,1fr); }
+#typhoon-voyage .school-mission .actions [data-act="play"] { grid-column: 1 / -1; min-height: 43px; }
+#typhoon-voyage .school-mission .actions [data-act="jump"][hidden] + [data-act="action3"] { grid-column: 1 / -1; }
+#typhoon-voyage .school-mission.voyage-comparison .actions {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+}
+#typhoon-voyage .comparison-strip {
+  position: absolute;
+  z-index: 2;
+  top: 8px;
+  left: 8px;
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 5px;
+  width: min(300px,calc(100% - 16px));
+}
+#typhoon-voyage .comparison-strip button {
+  display: grid;
+  gap: 2px;
+  justify-items: start;
+  padding: 5px 9px;
+  text-align: left;
+  border: 1px solid #9dbab8;
+  border-left: 4px solid #286b7a;
+  background: #fffff5f2;
+  color: #204653;
+  font-size: 12px;
+}
+#typhoon-voyage .comparison-strip button:first-child { border-left: 4px dashed #735689; }
+#typhoon-voyage .comparison-strip [aria-pressed="true"] { background: #e1f2ee; box-shadow: inset 0 0 0 1px #286b7a; }
+#typhoon-voyage .comparison-strip [aria-pressed="true"]:first-child { background: #eee8f4; box-shadow: inset 0 0 0 1px #735689; }
+#typhoon-voyage .comparison-strip strong { font-size: 16px; font-variant-numeric: tabular-nums; }
+#typhoon-voyage .sea.comparing .map-label, #typhoon-voyage .sea.comparing .map-key,
+#typhoon-voyage .sea.hud-open .map-key { visibility: hidden; }
+#typhoon-voyage .sheet.voyage-hud {
+  inset: auto auto 8px 8px;
+  width: min(385px,calc(100% - 65px));
+  display: grid;
+  grid-template-rows: auto auto auto;
+  gap: 5px;
+  padding: 8px 10px;
+  border-radius: 13px;
+  border: 1px solid #95b8b4;
+  box-shadow: 0 5px 18px #244b4a30;
+  background: #fffdf2f5;
+}
+#typhoon-voyage .voyage-hud h2 { font-size: clamp(14px,2.8vw,18px); }
+#typhoon-voyage .voyage-hud .sheet-cap button { min-height: 36px; padding: 3px 8px; font-size: 13px; }
+#typhoon-voyage .voyage-hud .sheet-body { width: 100%; gap: 5px; }
+#typhoon-voyage .voyage-hud .tile-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px; }
+#typhoon-voyage .voyage-hud p { margin: 0; font-size: 13px; line-height: 1.3; }
+#typhoon-voyage .voyage-hud .tile { min-height: 44px; padding: 5px 7px; font-size: 14px; gap: 2px; }
+#typhoon-voyage .voyage-hud .tile small { font-size: 12px; }
+#typhoon-voyage .voyage-hud .sheet-foot { justify-content: flex-start; flex-wrap: wrap; gap: 3px; }
+#typhoon-voyage .voyage-hud .sheet-foot:empty { display: none; }
+#typhoon-voyage .voyage-hud .sheet-foot button { min-height: 36px; font-size: 12px; padding: 3px 7px; }
+#typhoon-voyage .voyage-hud .wind-profile svg { height: clamp(65px,12svh,120px); }
+@media(max-height: 470px) {
+  #typhoon-voyage .school-mission .actions [data-act="play"] { min-height: 35px; }
+  #typhoon-voyage .sheet.voyage-hud { bottom: 5px; padding: 5px 8px; gap: 3px; }
+  #typhoon-voyage .voyage-hud .sheet-cap button { min-height: 31px; }
+}
+@media(max-height:455px) and (min-width:515px) {
+  #typhoon-voyage .sea.hud-open .map-buttons { top: 55px; bottom: auto; display: grid; }
+}
+
+#typhoon-voyage .experiment-actions {
+  grid-area: acts;
+  display: grid;
+  gap: 4px;
+  padding: 1px 9px 8px;
+}
+#typhoon-voyage .experiment-setup, #typhoon-voyage .experiment-transport { display: grid; gap: 5px; }
+#typhoon-voyage .experiment-setup { grid-template-columns: minmax(78px,.7fr) minmax(0,2fr); }
+#typhoon-voyage .experiment-transport { grid-template-columns: 1fr 1.35fr 1fr; }
+#typhoon-voyage .experiment-actions button { font-size: 14px; padding: 4px 5px; min-height: 40px; }
+#typhoon-voyage [data-act=conditions] {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr);
+  gap: 3px 7px;
+  justify-content: start;
+  text-align: left;
+  padding-inline: 8px;
+}
+#typhoon-voyage [data-act=conditions] small {
+  color: #42686b;
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#typhoon-voyage .condition-summary { display: grid; gap: 1px; }
+#typhoon-voyage [data-act=experimentStep] {
+  min-height: 33px; min-width: 50px; padding: 3px 7px; margin-inline-start: auto; font-size: 13px;
+}
+#typhoon-voyage .split-maps { background: #527e82; }
+#typhoon-voyage .map-stage { position: absolute; inset: 0; min-height: 0; overflow: hidden; }
+#typhoon-voyage .sea.comparing { display: grid; grid-template-rows: auto minmax(0,1fr); }
+#typhoon-voyage .sea.comparing .map-stage { position: relative; grid-row: 2; }
+#typhoon-voyage .split-maps .map { left: calc(50% + 2px); width: calc(50% - 2px); }
+#typhoon-voyage .split-maps .map-a { left: 0; }
+#typhoon-voyage .comparison-strip {
+  position: static;
+  grid-row: 1;
+  width: 100%;
+  padding: 5px 6px;
+  gap: 6px;
+  background: #f1f5e8;
+  border-bottom: 1px solid #b3cbc0;
+}
+#typhoon-voyage .comparison-strip button {
+  align-content: start;
+  min-width: 0;
+  min-height: 50px;
+  gap: 2px;
+}
+#typhoon-voyage .comparison-strip small {
+  color: #446267;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: 11px;
+  line-height: 1.13;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+#typhoon-voyage .comparison-strip strong { font-size: clamp(13px,2.1vw,17px); }
+#typhoon-voyage [data-act=mapMode] {
+  position: absolute; z-index: 3; right: 7px; top: 7px;
+  min-height: 35px; padding: 4px 8px; font-size: 12px;
+  background: #fffdf3f5; color: #23545c; border-color: #9bbcb3;
+}
+#typhoon-voyage .sea.comparing .map-buttons { top: 50px; bottom: auto; transform: none; display: grid; }
+#typhoon-voyage .sea.comparing .map-buttons button { width: 34px; height: 34px; min-height: 34px; font-size: 16px; }
+#typhoon-voyage .condition-hud.voyage-hud { width: min(407px,calc(100% - 14px)); }
+#typhoon-voyage .lever-sides { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+#typhoon-voyage .lever-sides button {
+  display: grid; gap: 1px; text-align: center; min-height: 39px; padding: 3px; font-size: 14px;
+}
+#typhoon-voyage .lever-sides small { font-size: 11px; font-weight: 540; line-height: 1.15; }
+#typhoon-voyage .weather-lever { display: grid; grid-template-columns: minmax(65px,.64fr) minmax(0,1.65fr); gap: 4px; align-items: center; }
+#typhoon-voyage .weather-lever strong { font-size: 12px; line-height: 1.1; color: #365961; }
+#typhoon-voyage .weather-lever strong span { color: #26908b; }
+#typhoon-voyage .weather-lever > div { display: grid; grid-template-columns: 1fr .64fr 1fr; border-radius: 10px; gap: 2px; padding: 2px; background: #e3eae0; }
+#typhoon-voyage .weather-lever button {
+  min-height: 37px; padding: 2px 3px; font-size: 11px; border: 1px solid transparent; border-radius: 8px;
+  background: transparent; color: #345961;
+}
+#typhoon-voyage .weather-lever [aria-pressed=true] {
+  color: #123f46; background: #fffdf4; border-color: #b0c3b7; box-shadow: 0 1px 2px #294c3e33;
+}
+#typhoon-voyage .weather-lever [aria-pressed=true][data-weather=warm],
+#typhoon-voyage .weather-lever [aria-pressed=true][data-weather=dry] { background: #ffe6c6; color: #774526; border-color: #dfb88c; }
+#typhoon-voyage .weather-lever [aria-pressed=true][data-weather=cool],
+#typhoon-voyage .weather-lever [aria-pressed=true][data-weather=moist] { background: #cdebf1; color: #24596d; border-color: #9bc3ce; }
+#typhoon-voyage .weather-lever [aria-pressed=true][data-weather=shear] { background: #eee1f1; color: #644276; border-color: #ceb5d9; }
+#typhoon-voyage .condition-hud .lever-note { font-size: 11px; }
+@media(max-width: 500px) {
+  #typhoon-voyage .experiment-actions { padding: 1px 5px 5px; }
+  #typhoon-voyage .experiment-actions button { min-height: 36px; font-size: 13px; }
+  #typhoon-voyage .comparison-strip button { padding-inline: 5px; }
+}
+@media(max-height:455px) and (min-width:515px) {
+  #typhoon-voyage [data-act=experimentStep] { margin-inline-start: 0; }
+  #typhoon-voyage .experiment-actions button { min-height: 34px; font-size: 12px; }
+  #typhoon-voyage .sea.comparing .map-buttons { display: flex; top: 44px; bottom: auto; }
+  #typhoon-voyage .sea.hud-open [data-act=mapMode] { visibility: hidden; }
+  #typhoon-voyage .condition-hud .weather-lever button { min-height: 30px; }
+  #typhoon-voyage .condition-hud .sheet-body { gap: 3px; }
+}

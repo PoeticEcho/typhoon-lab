@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko" class="voyage-only"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#18585f"><title>태풍아 불어라 · 한살이 실험실</title><link rel="stylesheet" id="typhoon-voyage-stylesheet" href="./styles.css"></head><body>
+<div id="typhoon-voyage" lang="ko"><section class="lab">
+<header class="brand"><div class="brand-name"><span class="brand-mark" aria-hidden="true">◉</span><div><small>태풍아 불어라!</small><strong>바다 관측소</strong></div></div><div class="header-actions"><button type="button" data-act="full" class="quiet" aria-label="한 화면으로 열기">한 화면</button><button type="button" data-act="schoolObserved" class="school-route" hidden>실제 태풍</button><button type="button" data-act="schoolMission" class="school-route" hidden>미션 5 이어하기</button><button type="button" data-act="menu" class="quiet">관측 수첩</button></div></header>
+<nav class="routes" aria-label="관측 모드"><button type="button" data-act="watch">구경하기</button><button type="button" data-act="mine">내 실험</button><button type="button" data-act="observed">실제 태풍</button></nav>
+<div class="sea">
+<div class="map-stage"><canvas class="map" aria-label="북서태평양 지도. 짧은 화살표는 주변 바람, 굵은 선은 태풍의 이동 경로입니다.">바람과 이동 경로는 아래 관측값과 항해 기록에서도 읽을 수 있어요.</canvas>
+<canvas class="map map-a" aria-label="A 바다의 주변 바람과 태풍 경로" hidden></canvas>
+<div class="map-label"><i aria-hidden="true"></i><span data-out="mapTitle"></span></div><div class="map-key" data-out="key"></div>
+<button type="button" data-act="mapMode" aria-pressed="false" hidden>한 지도에 겹쳐 보기</button>
+<div class="map-buttons"><button type="button" data-act="zoomIn" aria-label="지도 확대">＋</button><button type="button" data-act="zoomOut" aria-label="지도 축소">−</button><button type="button" data-act="fit" aria-label="경로 전체 보기">⌖</button></div></div>
+<div class="comparison-strip" role="group" aria-label="두 태풍의 같은 시각 풍속과 지도 바람 선택" hidden>
+<button type="button" data-act="windA" aria-pressed="false"><span data-out="titleA"></span><small data-out="conditionA"></small><strong data-out="windA"></strong></button>
+<button type="button" data-act="windB" aria-pressed="true"><span data-out="titleB"></span><small data-out="conditionB"></small><strong data-out="windB"></strong></button>
+</div></div>
+<section class="insight"><div class="read"><strong data-out="stage"></strong><span data-out="stats"></span><button type="button" data-act="experimentStep" hidden></button></div><p data-out="say" aria-live="polite" aria-atomic="true"></p></section>
+<label class="clock"><span data-out="time"></span><input data-range="time" type="range" min="0" max="100" value="0" step=".5" aria-label="관측 시간 되짚기"></label>
+<div class="actions"><button type="button" data-act="play" class="primary"></button><button type="button" data-act="jump"></button><button type="button" data-act="action3"></button><button type="button" data-act="action4"></button></div>
+<div class="experiment-actions" aria-label="비교 실험 조작" hidden>
+<div class="experiment-setup"><button type="button" data-act="showGraph">풍속 그래프</button><button type="button" data-act="conditions"><span>조건 설정</span><span class="condition-summary"><small data-out="summaryA"></small><small data-out="summaryB"></small></span></button></div>
+<div class="experiment-transport"><button type="button" data-act="restartExperiment">다시하기</button><button type="button" data-act="playExperiment" class="primary">재생</button><button type="button" data-act="freeExperiment">직접 실험</button></div>
+</div>
+<div class="sheet" role="dialog" aria-modal="true" aria-label="관측 도구" hidden><div class="sheet-cap"><h2 data-out="sheetTitle"></h2><button type="button" data-act="close" aria-label="닫기">닫기</button></div><div class="sheet-body" data-slot="body"></div><div class="sheet-foot" data-slot="foot"></div></div>
+</section></div>
+<script defer src="./src/data.js"></script>
+<script defer src="./src/atmosphere.js"></script>
+<script defer src="./src/cyclone.js"></script>
+<script defer src="./src/atlas.js"></script>
+<script defer src="./src/lessons.js"></script>
+<script defer src="./src/narrator.js"></script>
+<script defer src="./src/room.js"></script>
+<script defer src="./src/export.js"></script>
+<script defer src="./src/boot.js"></script>
+</body></html>
+

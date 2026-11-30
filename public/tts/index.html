@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f2">
+  <title>목소리 작업실 · 태풍아 불어라!</title>
+  <link rel="icon" href="../brand/mori-icon-48.png">
+  <link rel="stylesheet" href="./studio.css">
+  <script type="module" src="./studio.js"></script>
+</head>
+<body>
+  <header><div class="frame bar">
+    <a href="../"><img src="../brand/mori-icon-48.png" alt=""> 태풍아 불어라!</a>
+    <a class="back" href="../">탐험 기지로 <span aria-hidden="true">↗</span></a>
+  </div></header>
+  <main class="frame">
+    <div class="intro">
+      <h1>목소리 작업실</h1>
+      <p>대사를 바꾸고, 모리와 몽실의 한국어 목소리를 MP3로 저장하세요.</p>
+    </div>
+    <div class="workspace">
+      <form id="compose" class="panel">
+        <div class="panel-head"><h2>대사 만들기</h2></div>
+        <label for="asset">기존 대사 불러오기</label>
+        <select id="asset" disabled><option value="">새 대사</option></select>
+        <fieldset><legend>화자</legend>
+          <div class="cast">
+            <label><input type="radio" name="voice" value="mori" checked><span><img src="../art/mori.webp" alt=""><b>모리</b></span></label>
+            <label><input type="radio" name="voice" value="mongsil"><span><img src="../art/mongsil.webp" alt=""><b>몽실</b></span></label>
+          </div>
+        </fieldset>
+        <div class="label-row"><label for="text">읽을 대사</label><output id="count" for="text">0 / 600</output></div>
+        <textarea id="text" placeholder="예시 · 구름 무리가 어떻게 움직이는지 살펴볼까?" required></textarea>
+        <div class="form-end">
+          <div><label for="speed">읽는 속도</label><div class="pace"><input id="speed" type="range" min="0.8" max="1.2" step="0.01" value="0.98"><output id="pace" for="speed">0.98×</output></div></div>
+          <button type="submit" id="make">MP3 만들기 <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="progress" id="progress-box" hidden>
+          <progress aria-label="음성 모델 준비 진행률" id="progress"></progress>
+          <p id="status" role="status"></p>
+        </div>
+      </form>
+      <div class="side">
+        <section class="panel result" aria-labelledby="result-title">
+          <div class="result-head"><span class="result-icon" aria-hidden="true">♪</span><div><h2 id="result-title">생성한 음성</h2><p id="result-info">생성하면 여기에서 바로 들을 수 있어요.</p></div></div>
+          <audio controls preload="metadata" id="player" hidden></audio>
+          <a id="download" class="download" hidden>MP3 다운로드 <span aria-hidden="true">↓</span></a>
+          <a id="original" class="original" hidden>앱에서 쓰는 기존 음성 듣기 ↗</a>
+        </section>
+        <section class="panel notes">
+          <h2>음성 엔진</h2>
+          <p>Supertonic 2로 합성해요. 첫 사용 때 약 263 MB의 모델을 내려받고, 입력한 문장은 이 브라우저에서 처리해요.</p>
+          <a href="https://huggingface.co/onnx-community/Supertonic-TTS-2-ONNX" target="_blank" rel="noopener">모델과 라이선스 ↗</a>
+        </section>
+      </div>
+    </div>
+    <details class="panel integration">
+      <summary>코드로 MP3 만들기</summary>
+      <p>브라우저에서는 <code>synthesize()</code>가 <code>audio/mpeg</code> Blob을 돌려줘요. 프로젝트를 내려받으면 로컬 HTTP API로도 같은 모델을 호출할 수 있어요.</p>
+      <a href="./README.md">API 호출과 기존 대사 교체 방법 ↗</a>
+    </details>
+  </main>
+</body>
+</html>
