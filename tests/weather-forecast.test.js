@@ -131,3 +131,39 @@ test('Playground / cloud forms before rain and the wet slope follows the wind', 
     assert.ok(m.rain>=cloudModel(water,h-5,1).rain);
   }
 });
+
+test('Newsroom / motion and 4 hPa contours agree at all three observation times', () => {
+  const { cities, broadcast } = Weather;
+  assert.equal(cities.length,8);
+  for (let i=0; i<cities.length; i++) {
+    const frames=[0,1,4].map(step=>broadcast(i,step));
+    const [am,pm,next]=frames;
+    for (const axis of ['x','y']) {
+      for (const part of ['centre','band']) {
+        const advance=pm[part][axis]-am[part][axis];
+        assert.ok(Math.abs(next[part][axis]-pm[part][axis]-3*advance)<1e-6);
+      }
+    }
+    for (const f of frames) {
+      assert.equal(f.pressure,Math.round(f.p(f.site.x,f.site.y)));
+      assert.ok(f.lines.length>=3);
+      for (const l of f.lines) {
+        assert.equal(l.level%4,0);
+        assert.ok(l.points.every(p=>Math.abs(f.p(p.x,p.y)-l.level)<.02));
+      }
+    }
+  }
+});
+
+test('Newsroom / the next-day observation follows the moving footprints and air column', () => {
+  const expected=['rain','clear','snow','cloudy','rain','cloudy','clear','snow'];
+  for (const [i,sky] of expected.entries()) {
+    const f=Weather.broadcast(i,4);
+    const d=Math.hypot((f.site.x-f.band.x)/115,(f.site.y-f.band.y)/78);
+    assert.equal(f.sky,sky);
+    if (sky==='clear') assert.ok(f.high);
+    if (sky==='cloudy') assert.ok(!f.high && d>1 && d<1.77);
+    if (sky==='rain') assert.ok(!f.high && d<1 && f.temp>0);
+    if (sky==='snow') assert.ok(!f.high && d<1 && f.temp<0);
+  }
+});
