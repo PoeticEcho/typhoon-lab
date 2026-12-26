@@ -1,0 +1,1169 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ebf6ff">
+<title>날씨 탐정단 · 어린이 일기도 교실</title>
+<meta name="description" content="동북아시아의 사계절 일기도를 읽고 기압과 바람을 비교해 등압선과 전선을 직접 그려 보세요.">
+<style>
+:root{--ink:#173359;--muted:#526985;--blue:#205ce3;--tint:#edf5ff;--line:#dce7f3;--good:#08785d;--bad:#a44113;--paper:white;--shadow:0 5px 0 #d8e7f5,0 12px 30px #285fa20b}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:#eff7ff;font:16px/1.5 "Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;letter-spacing:-.035em;word-break:keep-all;-webkit-text-size-adjust:100%}
+button{border:0;font:inherit;font-weight:750;letter-spacing:inherit;background:none;color:inherit;cursor:pointer;touch-action:manipulation;padding:0 13px;min-height:44px;display:inline-flex;gap:7px;align-items:center;justify-content:center;border-radius:13px;transition:background .15s,box-shadow .15s,transform .15s}
+button:disabled{opacity:.43;cursor:default}
+button:focus-visible,a:focus-visible{outline:3px solid #fb9923;outline-offset:2px}
+@media(hover:hover){button:not(:disabled):hover{background:#e8f2ff;box-shadow:0 0 0 1px #cadcf7}}
+button:not(:disabled):active{transform:translateY(1px)}
+button svg,[data-icon]{display:inline-flex;flex:none;width:21px;height:21px}
+.wrap{width:min(1210px,95%);margin:auto}
+header{background:white;border-bottom:1px solid #d7e6f5}
+header .wrap,nav,.actions,.mapTop,.mapBottom,footer,.row,.taskhead,#seasons,#legend{display:flex;align-items:center}
+header .wrap,footer,.mapBottom,.row,.taskhead{justify-content:space-between}
+h1,h2,h3,h4,p{margin:0}
+h1,h2{display:flex;align-items:center;letter-spacing:-.06em}
+h1{font-size:27px;gap:8px;color:#133869;font-weight:950}
+h1 svg{width:61px;height:59px}
+h2{gap:9px;font-size:21px;line-height:1.3}
+header .wrap{height:78px}
+.actions{gap:12px}
+.actions button,#cases,#shuffle,#zoom,.plain{background:white;border:1px solid #d6e5f4;box-shadow:0 2px 0 #dce9f7;font-size:15px}
+#total{color:var(--blue);font-size:16px;letter-spacing:0}
+#badges svg{width:25px;height:25px}
+nav{margin:25px 0 19px;gap:12px}
+#seasons{gap:10px;margin-right:auto}
+#seasons button{font-size:18px;min-width:97px;min-height:48px;background:#fff;color:#334b68;border:1px solid #d7e6f6;box-shadow:0 3px #d9e8f7;border-radius:16px}
+#seasons svg{width:25px;height:25px}
+#seasons button[aria-pressed=true]{background:#255de0;color:white;border-color:#2659cc;box-shadow:0 3px #1447b9}
+#shuffle{color:#164fc7}
+.workspace{display:grid;grid-template-columns:minmax(0,2.16fr) minmax(345px,1fr);gap:22px;align-items:start}
+.card{background:#fff;border:1px solid #d8e6f6;border-radius:26px;box-shadow:var(--shadow);min-width:0;overflow:hidden}
+.mapTop,.mapBottom{gap:12px;padding:14px 21px}
+.mapTop h2{margin-right:auto}
+.mapTop h2 [data-icon],#steps .current,#cases svg{color:var(--blue)}
+.switch{background:#edf3fa;display:flex;gap:2px;padding:4px;border-radius:14px}
+.switch button{font-size:15px;min-height:36px;border-radius:11px;color:var(--muted);padding:0 17px}
+.switch button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #14377029;color:#1857d7}
+#zoom{padding:0;width:43px}
+#frame{overflow:hidden;position:relative;background:#cfeaff;border-block:1px solid #c9e1f1;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#map{width:100%;aspect-ratio:16/11;display:block;cursor:pointer;touch-action:pan-y}
+#map.pen{cursor:crosshair;touch-action:none}
+#map.move{cursor:grab;touch-action:none}
+.mapBottom{min-height:72px;padding-block:12px}
+#legend{color:#415976;font-size:14px;gap:8px;font-weight:600;flex-wrap:wrap}
+.dot{width:10px;height:10px;border-radius:50%;background:#163e6c;display:inline-block;box-shadow:0 0 0 2px #e1eefa}
+.rule{width:24px;height:0;border-top:2px solid #395c89;display:inline-block;margin-left:10px}
+#answer{background:var(--tint);color:#184fc2;white-space:nowrap;font-size:15px}
+#answer[aria-pressed=true],button.primary{background:var(--blue);color:#fff;box-shadow:0 3px #1845ba}
+#mission{padding:0 22px 23px}
+#steps{display:flex;justify-content:space-between;position:relative;border-bottom:1px solid #e4ecf6;margin-bottom:19px;padding:18px 0 14px}
+#steps:before{content:'';height:2px;position:absolute;top:33px;background:#dce7f5;left:10%;right:10%}
+#steps button{position:relative;flex-direction:column;gap:5px;padding:0 4px;flex:1;font-size:14px;color:#657992}
+#steps b,.letter{display:inline-grid;place-items:center;border-radius:50%;width:31px;height:31px;font:800 16px/1 system-ui;background:#edf3fa;box-shadow:0 0 0 4px white}
+#steps .current b,.letter{background:var(--blue);color:#fff}
+#steps .done b{background:#daf6ed;color:#047258}
+.taskhead{gap:6px;margin-bottom:12px;min-height:104px}
+.taskhead svg{width:35%;flex:none;max-width:125px}
+.eyebrow{font-size:14px;font-weight:850;color:#225cd4;margin-bottom:7px}
+h3{font-size:clamp(22px,1.85vw,26px);font-weight:850;line-height:1.34;letter-spacing:-.055em;text-wrap:balance}
+.desc{color:var(--muted);font-weight:550;font-size:16px;margin-bottom:17px}
+.choices{display:grid;gap:10px}
+.choices button,.drawitem,.result{display:flex;text-align:left;gap:12px;align-items:center;border:2px solid #e0eaf4;border-radius:16px;padding:10px 14px;min-height:57px;justify-content:flex-start;font-size:16px;font-weight:720}
+.choices .letter{width:30px;height:30px;flex:none;background:#e9f1ff;color:#225bd0;box-shadow:none}
+.choices .correct,.result.good{border-color:#66d3b1;background:#f1fcf7;color:var(--good)}
+.choices .incorrect,.result.retry{border-color:#ffbe93;background:#fff7f2;color:var(--bad)}
+.correct .letter{color:white;background:#098361}
+.incorrect .letter{color:white;background:#c9541c}
+.choices button>svg{margin-left:auto;color:#6983a0;width:17px}
+.note{margin-top:18px;border-radius:16px;background:#fff7dc;color:#674719;font-size:15px;padding:15px 16px;line-height:1.55}
+.note strong{font-size:16px;display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.hint{width:100%;margin-top:16px;background:#fff5d2;color:#704509}
+.hint:hover{color:#674719}
+.note.good{background:#e7f9f2;color:#08674f}
+.note.retry{background:#fff0e5;color:#90390e}
+.note.blue{background:var(--tint);color:#1d4a8b}
+.next{width:100%;min-height:51px;margin-top:15px;font-size:17px}
+.row{gap:10px}
+.row button{flex:1}
+#inspect,#review,#tools{border-top:1px solid var(--line);padding:13px 19px}
+#inspect{font-size:15px;font-weight:650;color:#184fc2;background:#eef5ff}
+#review p{margin-top:9px;color:#36567c}
+#review button,#tools button{font-size:14px;padding:0 10px}
+#tools{padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#tools button{background:#f2f6fb;min-width:40px;gap:5px}
+#tools button[aria-pressed=true],#review button[aria-pressed=true],#guide[aria-pressed=true]{color:#144dbf;box-shadow:inset 0 0 0 2px #225ee2;background:#edf5ff}
+#tools .color{height:16px;width:16px;border-radius:50%;border:1px solid #14283930}
+#tools .color.split{background:linear-gradient(120deg,#ef4243 50%,#215ae7 50%)}
+#tools .sign{font-size:20px}
+#tools .spacer{flex:1}
+#tools select{color:var(--ink);font-weight:700;background:white;min-height:42px;border:1px solid #cad8e9;border-radius:10px;font-size:16px;padding:0 6px}
+.drawitem{font-size:15px;align-items:flex-start;min-height:auto;margin:9px 0;padding:12px;border-width:1px;width:100%}
+.drawitem span{display:block;color:var(--muted);font-size:14px;margin-top:3px;font-weight:550}
+.drawitem b,.result b{color:var(--blue)}
+.result{width:100%;margin-bottom:10px;font-size:15px;padding:11px;border-width:1px}
+.result svg{flex:none;width:22px;height:22px}
+footer{font-size:14px;color:#59708b;padding:14px 5px 25px}
+footer button{font-size:inherit;padding:0 4px;gap:3px}
+footer svg,footer [data-icon]{width:16px;height:16px}
+dialog{color:inherit;border:0;border-radius:24px;width:min(470px,93%);padding:26px;max-height:90dvh;box-shadow:0 20px 70px #04172f30}
+dialog::backdrop{background:#152e53a3;backdrop-filter:blur(3px)}
+#close{position:absolute;top:12px;right:12px}
+dialog h2{margin:0 30px 18px 0;font-size:23px}
+dialog h4{margin:17px 0 4px}
+dialog p{margin:6px 0 13px;color:#415976;line-height:1.65}
+dialog a{color:#1454ca}
+dialog .choices button{font-size:16px}
+dialog .choices button>svg:first-child{margin:0;width:25px;height:25px}
+dialog .choices button>span:last-child{margin-left:auto;font-size:14px;color:#187259}
+@media(min-width:891px) and (max-height:850px){
+ .wrap{max-width:1120px}header .wrap{height:66px}nav{margin:15px 0}
+ .mapTop,.mapBottom{padding-block:10px;min-height:62px}
+ #steps{margin-bottom:12px}.taskhead{min-height:91px}.taskhead svg{max-width:100px}
+}
+@media(max-width:890px){
+ .wrap{max-width:740px;width:95%}
+ header .wrap{height:61px}h1{font-size:22px;gap:4px}h1 svg{width:48px;height:47px}
+ .actions{gap:6px}nav{margin:14px 0;gap:7px}
+ #seasons{gap:6px}#seasons button{min-width:0;font-size:16px;min-height:43px}
+ .workspace{grid-template-columns:1fr;gap:15px}
+ .mapTop,.mapBottom{padding:8px 15px;min-height:55px}
+ #mission{padding:0 17px 17px}
+ #steps{padding:10px 0;gap:4px;margin-bottom:10px}
+ #steps:before{display:none}#steps button{flex-direction:row;min-height:34px;font-size:14px;white-space:nowrap}
+ #steps b{width:24px;height:24px;box-shadow:none;font-size:13px}
+ .taskhead{min-height:0;margin:0 0 7px}.taskhead svg{width:80px}
+ h3{font-size:21px}.eyebrow{font-size:13px;margin-bottom:3px}
+ .desc{font-size:15px;margin-bottom:11px}.choices{gap:7px}.choices button{min-height:48px;padding:8px 12px;font-size:15px}
+ .choices.observe{grid-template-columns:repeat(3,1fr)}.observe button{justify-content:center;gap:6px}
+ .observe button>svg{display:none}.observe .letter{width:27px;height:27px}
+ .hint,.next,.note{margin-top:11px}footer{padding-top:8px}
+}
+@media(max-width:590px){
+ .wide{display:none}.actions button,#cases,#shuffle{padding:0 9px;font-size:14px;gap:4px;min-height:40px}
+ #cases{width:36px;padding:0}#seasons{flex:1}
+ #seasons button{flex:1;min-height:40px;padding:0 3px;gap:4px;border-radius:12px;font-size:15px}
+ #seasons svg{width:20px;height:20px}nav{margin:11px 0 13px;gap:6px}
+ #shuffle svg,#shuffle [data-icon]{width:17px}
+ .mapTop,.mapBottom{padding:7px 10px;gap:6px;min-height:0}
+ h2{font-size:16px;gap:5px}.switch button{font-size:14px;min-height:34px;padding:0 10px}
+ #zoom{width:39px;min-height:39px}
+ #answer{font-size:14px;padding:0 9px;min-height:40px;gap:4px}
+ #legend{font-size:12px;gap:5px}
+ .dot{width:8px;height:8px}.rule{width:14px;margin-left:4px}
+ .card{border-radius:18px}
+ #tools{gap:5px;padding:6px}
+ #tools button,#review button{font-size:13px;min-height:40px;min-width:36px;padding:0 7px}
+ #tools button svg{width:18px;height:18px}
+ #tools select{padding:0;min-height:40px;font-size:14px}
+ #inspect,#review{padding:10px 12px;font-size:14px}
+ .workspace{gap:12px}#mission{padding:0 13px 15px}
+ .taskhead svg{width:73px}.observe button{padding:7px 3px;font-size:14px}
+ #steps{gap:0;padding:7px 0}.desc{font-size:14px}
+ footer{font-size:12px;gap:12px}
+}
+@media(max-width:385px){
+ #seasons svg{width:17px;height:17px}#seasons button{gap:2px;font-size:14px}
+ .mapTop h2 [data-icon],#shuffle [data-icon]{display:none}
+ #legend{gap:4px;font-size:11px}#steps button{font-size:13px;gap:3px}
+ h3{font-size:19px}#answer svg{width:17px}
+}
+@media(max-width:340px){
+ #seasons svg,.rule,.dot{display:none}.actions button{padding:0 6px}#cases{width:31px}
+ .switch button{padding:0 6px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:590px){
+  #mission.drawing .eyebrow{display:none}
+  #mission.drawing .taskhead{display:none}
+  .drawitem{margin:6px 0;padding:7px 10px;font-size:14px}
+  .drawitem span{font-size:13px;margin-top:2px}
+  #mission.drawing .next{min-height:44px;margin-top:9px}
+  #tools .spacer{display:none}
+  #tools{justify-content:center}
+  #tools button{min-width:38px}
+  #review .row{gap:5px}
+  #review .row button{padding:3px}
+}
+@supports not (aspect-ratio:1){
+  #seasons button+button,.actions button+button,#cases,#shuffle,#zoom{margin-left:5px}
+  #legend i,button svg,button .letter,#tools button{margin-right:4px}
+  #tools button{margin-block:2px}
+}
+
+
+@media(max-width:590px){
+  .observe button{font-size:13px;gap:4px}
+  #tools button{padding:0 6px}
+  .mapTop h2{font-size:17px}
+}
+@media(max-width:385px){
+  .observe button{font-size:12px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="sunshine" x2="0" y2="1"><stop stop-color="#ffdf50"/><stop offset="1" stop-color="#ffae36"/></linearGradient>
+ <linearGradient id="cloud" x2="0" y2="1"><stop offset=".65" stop-color="white"/><stop offset="1" stop-color="#cbeaff"/></linearGradient>
+ <symbol id="logo" viewBox="0 0 82 68">
+  <g stroke="#f99c19" stroke-width="4.2" stroke-linecap="round">
+   <path d="M48 4v5M69 12l-4 4m12 14h-5M28 12l4 4M74 46l-5-3"/>
+   <circle cx="48" cy="31" r="18" fill="url(#sunshine)" stroke-width="2.7"/>
+  </g>
+  <path d="M18 60C1 60 0 36 16 34 17 13 46 10 53 32 75 26 81 60 60 60Z" fill="url(#cloud)" stroke="#1760c9" stroke-width="3.7"/>
+  <g fill="#183b75"><ellipse cx="28" cy="39" rx="2.7" ry="3.7"/><ellipse cx="46" cy="39" rx="2.7" ry="3.7"/></g>
+  <g fill="#ff9986"><ellipse cx="21" cy="45" rx="4.5" ry="2.7"/><ellipse cx="53" cy="45" rx="4.5" ry="2.7"/></g>
+  <path d="M33 45q4 6 8 0" stroke="#183b75" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+ </symbol>
+ <symbol id="detective" viewBox="0 0 170 140">
+  <g stroke-linejoin="round" stroke-linecap="round">
+   <path fill="#ffd642" d="M19 49q2 10 10 12-9 1-10 12-2-11-11-12 9-2 11-12M144 18q2 11 12 12-10 2-12 13-2-11-11-13 9-2 11-12"/>
+   <path d="M20 121q58-13 125 0-72 17-125 0" fill="#c1ddff"/>
+   <path d="M37 108C10 99 19 70 36 67 34 25 101 18 111 61 145 53 150 108 116 109Z" fill="url(#cloud)" stroke="#245299" stroke-width="3.5"/>
+   <path d="M57 108l-5 10 17-3m21-6 4 9 10-2" stroke="#22519b" fill="none" stroke-width="4"/>
+   <g transform="rotate(-12 66 33)" stroke="#694534" stroke-width="3">
+    <path d="M35 42C35 2 96 4 100 42Z" fill="#ffbe51"/>
+    <path d="M54 39Q54 16 68 13 85 20 85 39" fill="#ffd976"/>
+    <path d="M32 41q35-12 70 0l12 9q-42-6-85 2-14 0 3-11" fill="#fca937"/>
+    <path d="M64 13q0-10 10-5l2 5Z" fill="#bc6c37"/>
+   </g>
+   <ellipse cx="55" cy="73" rx="4" ry="6" fill="#17386a"/>
+   <ellipse cx="45" cy="83" rx="8" ry="4" fill="#ffaea4"/>
+   <path d="M65 80q6 10 12 0" fill="none" stroke="#17386a" stroke-width="3.5"/>
+   <path d="M113 91l27 29" stroke="#1b4078" stroke-width="14"/>
+   <path d="M116 94l24 26" stroke="#f89b35" stroke-width="8"/>
+   <circle cx="98" cy="73" r="25" fill="#66bbff" stroke="#1b4078" stroke-width="4"/>
+   <circle cx="98" cy="73" r="20" fill="#ddf9ff" stroke="#3670b4" stroke-width="2"/>
+   <ellipse cx="93" cy="73" rx="6" ry="8" fill="#193d79"/>
+   <path d="M99 59q9 0 13 10" stroke="white" stroke-width="5" fill="none"/>
+   <path d="M120 105c-9-12 4-21 12-12 10 12-5 19-12 12Z" fill="white" stroke="#23519a" stroke-width="3"/>
+  </g>
+ </symbol>
+ <symbol id="spring" viewBox="0 0 32 32">
+ <g fill="#ff9cb6" stroke="#ea638a" stroke-width="1.2">
+ <path d="M11 11a5.8 5.8 0 1 1 10 0 5.8 5.8 0 1 1 4 10 5.8 5.8 0 1 1-9 6 5.8 5.8 0 1 1-9-6 5.8 5.8 0 1 1 4-10Z"/></g><circle cx="16" cy="17" r="5" fill="#ffe884"/>
+ </symbol>
+ <symbol id="summer" viewBox="0 0 32 32"><path stroke="#ff9d08" stroke-width="3" stroke-linecap="round" d="M16 2v3m0 22v3M2 16h3m22 0h3M6 6l2 2m16 16 2 2M6 26l2-2M24 8l2-2"/><circle cx="16" cy="16" r="8" fill="#ffd542" stroke="#ffac17" stroke-width="2"/></symbol>
+ <symbol id="autumn" viewBox="0 0 32 32"><path fill="#ff8d38" stroke="#ee672c" stroke-width="1.3" stroke-linejoin="round" d="M15 26 4 27l2-5-5-4 5-1-2-7 8 5-1-9 3 2 3-7 4 8 3-1-3 8 9-5-2 7 3 2-7 3 1 4-8-1"/><path stroke="#bd5627" stroke-width="2" d="M16 31l1-16m0 8 6-4m-6 4-7-4"/></symbol>
+ <symbol id="winter" viewBox="0 0 32 32"><path stroke="#3fa8ed" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M16 2v28M4 9l24 14M4 23 28 9M12 5l4 4 4-4M12 27l4-4 4 4M4 14l6-1-2-6M8 25l2-6-6-1M28 14l-6-1 2-6M24 25l-2-6 6-1"/></symbol>
+</defs></svg>
+<header><div class="wrap">
+ <h1><svg aria-hidden="true"><use href="#logo"/></svg>날씨 탐정단</h1>
+ <div class="actions"><button id="badges" aria-label="내 배지 보기"><span data-icon="medal"></span><span class="wide">내 배지</span><b id="total">0/6</b></button>
+ <button id="help" aria-label="도움말"><span data-icon="help"></span><span class="wide">도움말</span></button></div>
+</div></header>
+<main class="wrap">
+ <nav aria-label="계절과 문제 선택">
+  <div id="seasons"></div>
+  <button id="cases" aria-label="여섯 가지 연습 문제 선택"><span data-icon="grid"></span><span class="wide">문제 선택</span></button>
+  <button id="shuffle"><span data-icon="shuffle"></span>새 문제</button>
+ </nav>
+ <div class="workspace">
+  <section class="card board" id="board" aria-label="동북아시아 연습 일기도">
+   <div class="mapTop">
+    <h2><span data-icon="map"></span><span><span class="wide">동북아시아 </span>일기도</span></h2>
+    <div id="layers" class="switch"><button data-layer="p">기압</button><button data-layer="t">기온 · 바람</button></div>
+    <button id="zoom" aria-label="지도 확대" title="지도 확대"><span data-icon="zoom"></span></button>
+   </div>
+   <div id="frame">
+    <canvas id="map" width="960" height="660" role="img" aria-label="중국 동부, 한반도, 일본의 연습 일기도"></canvas>
+   </div>
+   <div id="tools" hidden></div>
+   <div class="mapBottom">
+    <div id="legend"></div>
+    <button id="answer"><span data-icon="eye"></span>정답 보기</button>
+   </div>
+   <div id="inspect" role="status" hidden></div>
+   <div id="review" hidden></div>
+  </section>
+  <section id="mission" class="card" aria-label="오늘의 미션">
+   <div id="steps" aria-label="학습 순서"></div>
+   <div id="task" aria-live="polite"></div>
+  </section>
+ </div>
+ <footer><span>동북아시아 · 학습용 모의 관측 자료</span><button id="sources">자료와 학습 원리 <span data-icon="arrow"></span></button></footer>
+</main>
+<dialog id="modal"><div id="modalBody"></div><button id="close" aria-label="닫기"><span data-icon="x"></span></button></dialog>
+<script id="weather-model">
+'use strict';
+// All coordinates use the map viewBox. Pressure is continuous, in hPa.
+const Weather = (() => {
+  const W=960, H=660, {sin,cos,exp,hypot,round,PI}=Math;
+  const dist=(a,b)=>hypot(a.x-b.x,a.y-b.y);
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const point=(x,y)=>({x,y});
+  const names=['가을 이동성 고기압','봄 이동성 저기압','봄 기압골','여름 장마전선','여름 태풍','겨울 서고동저'];
+  const keys=['high','cyclone','trough','rain','typhoon','winter'];
+
+  // One scalar field supplies measurements, contour intersections and wind.
+  // No station is rounded until display. These are idealised teaching cases.
+  function field(key,random){
+    const pick=(min,max)=>min+(max-min)*random();
+    const b=round(pick(-1.45,1.45)), phase=pick(-1,1);
+    const centers=[], features=[];
+    let p, temp, target, important=[];
+    const center=(type,x,y)=>centers.push({type,x,y});
+    function line(type,fn){
+      features.push({type,points:Array.from({length:181},(_,i)=>fn(i/180))});
+    }
+    if(key==='high'||key==='cyclone'||key==='typhoon'){
+      const high=key==='high', ty=key==='typhoon';
+      const cx=ty?pick(438,494):high?pick(303,438):pick(360,480);
+      const cy=ty?pick(489,498):high?pick(270,365):pick(221,265);
+      const width=ty?pick(115,124):pick(252,298);
+      const height=ty?width*pick(.94,1.04):width*pick(.69,.8);
+      const base=(ty?1014:high?1009:1019)+b*.65;
+      const peak=(ty?pick(980.6,981.5):high?pick(1025.3,1027.2):pick(997.4,998.9))+(random()<.5?0:4);
+      const slope=pick(-.22,.2);
+      // Let the broad pressure background vary away from a tropical cyclone.
+      // The taper and its gradient vanish at the centre.
+      const north=ty?pick(2,7):0,east=ty?pick(-3,5):0;
+      function offset(y){return slope*(y-cy)+.09*width*(1-cos((y-cy)/height))}
+      const warm=x=>cy+.39*(x-cx)+26*sin((x-cx)/130);
+      const cold=y=>cx-.58*(y-cy)-.00042*(y-cy)**2;
+      p=(x,y)=>{
+        const v=(y-cy)/height, u=(x-cx-offset(y))/width;
+        let r2=u*u+v*v;
+        if(key==='cyclone'){
+          // Gentle pressure troughs along the fronts in the warm-sector case.
+          const a=x>cx?exp(-(((y-warm(x))/60)**2)):0;
+          const c=y>cy?exp(-(((x-cold(y))/65)**2)):0;
+          r2/=1+.33*(a*clamp((x-cx)/95,0,1)+c*clamp((y-cy)/95,0,1));
+        }
+        const background=ty?(1-exp(-r2/3))*(north*(cy-y)/H+east*(x-cx)/W):0;
+        return base+(peak-base)*exp(-r2)+background;
+      };
+      center(ty?'T':high?'H':'L',cx,cy);
+      target=ty?1004:high?1020:1008;
+      if(key==='cyclone'){
+        line('cold',t=>point(cold(cy+t*(H-cy)),cy+t*(H-cy)));
+        line('warm',t=>point(cx+(W-cx)*t,warm(cx+(W-cx)*t)));
+        const air=d=>.5+.5*Math.tanh(d/32);
+        temp=(x,y)=>6+6*y/H+10*air(x-cold(y))*air(y-warm(x))+b;
+        important=[point(cold(460)-86,460),point(cx+110,460),point(cx+230,warm(cx+230)-90)];
+      }else{
+        temp=(x,y)=>(ty?21:10)+10*y/H+b;
+        important=[point(cx-223,cy+48),point(cx,cy),point(cx+337,cy-125)];
+      }
+    }else if(key==='trough'){
+      const m=pick(390,550), axis=y=>m-.26*(y-315)+41*sin(y/163+phase);
+      const width=pick(145,203);
+      p=(x,y)=>1012+b+12*y/H-10*exp(-(((x-axis(y))/width)**2));
+      temp=(x,y)=>6+12*y/H+2*sin(x/140)+b;
+      target=1012;
+      line('trough',t=>point(axis(H*t),H*t));
+      important=[-256,0,256].map(dx=>point(axis(325)+dx,325));
+    }else if(key==='rain'){
+      const m=pick(340,433), front=x=>m+38*sin(x/166+phase)+.047*(x-480);
+      const d=(x,y)=>y-front(x);
+      p=(x,y)=>1006.6+.5*b+1.4*x/W+11*(1-exp(-((d(x,y)/190)**2)));
+      temp=(x,y)=>23+b+4*Math.tanh(d(x,y)/36)+2*d(x,y)/300;
+      target=1012;
+      line('stationary',t=>point(W*t,front(W*t)));
+      important=[point(240,front(240)-136),point(480,front(480)),point(720,front(720)+136)];
+    }else{
+      const x1=pick(114,210),y1=pick(116,230),x2=pick(751,839),y2=pick(165,302);
+      const a=pick(17.5,22), c=pick(16.5,21);
+      const side=(x,y)=>clamp((x-x1-.77*(y-y1))/(x2-x1-.77*(y2-y1)),0,1);
+      // Taper the opposite lobe to zero, with zero derivative at each centre.
+      p=(x,y)=>{
+        const t=side(x,y), s=t*t*(3-2*t);
+        return 1017+b+a*(1-s)*exp(-(((x-x1)/475)**2+((y-y1)/457)**2))
+                      -c*s*exp(-(((x-x2)/437)**2+((y-y2)/427)**2));
+      };
+      temp=(x,y)=>-15+18*y/H+8*x/W+b;
+      target=1016;
+      center('H',x1,y1);center('L',x2,y2);
+      important=[point(x1,y1),point(480,355),point(x2,y2)];
+    }
+    function measure({x,y}){
+      const gx=p(x+1,y)-p(x-1,y), gy=p(x,y+1)-p(x,y-1);
+      // In screen coordinates y increases southward. The arrow points downwind.
+      const u=gy-.34*gx,v=-gx-.34*gy;
+      return {x,y,p:p(x,y),t:round(temp(x,y)),wind:hypot(u,v)<.006?null:Math.atan2(v,u)};
+    }
+    return {key,centers,features,p,measure,target,important};
+  }
+
+  // Marching squares, with shared edge indices, interpolation and a centre
+  // test at ambiguous cells. Join edges into paths before labelling or scoring.
+  function contours(p){
+    const step=4,n=W/step,m=H/step,s=n+1;
+    const values=Float64Array.from({length:s*(m+1)},(_,i)=>p((i%s)*step,Math.floor(i/s)*step));
+    let min=Infinity,max=-Infinity;
+    for(const v of values){min=Math.min(v,min);max=Math.max(v,max)}
+    const result=[];
+    for(let level=Math.ceil(min/4)*4;level<=max;level+=4){
+      const nodes=new Map();
+      function edge(k,i,j){
+        if(!nodes.has(k)){
+          const t=(level-values[i])/(values[j]-values[i]);
+          const x=(i%s)+(j===i+1?t:0),y=Math.floor(i/s)+(j===i+1?0:t);
+          nodes.set(k,{x:x*step,y:y*step,adj:[]});
+        }
+        return nodes.get(k);
+      }
+      function link(a,b){a.adj.push(b);b.adj.push(a)}
+      for(let y=0;y<m;y++)for(let x=0;x<n;x++){
+        const i=y*s+x;
+        const a=values[i]>=level,b=values[i+1]>=level,c=values[i+s+1]>=level,d=values[i+s]>=level;
+        if(a===b&&a===c&&a===d)continue;
+        const e=[];
+        if(a!==b)e.push(edge(2*i,i,i+1));
+        if(b!==c)e.push(edge(2*i+3,i+1,i+s+1));
+        if(c!==d)e.push(edge(2*(i+s),i+s,i+s+1));
+        if(d!==a)e.push(edge(2*i+1,i,i+s));
+        if(e.length===4){
+          if((p(step*(x+.5),step*(y+.5))>=level)!==a)e.unshift(e.pop());
+          link(e[2],e[3]);
+        }
+        link(e[0],e[1]);
+      }
+      function walk(start){
+        if(start.done)return;
+        const points=[];
+        let u=start,closed=false;
+        while(u){
+          points.push(point(u.x,u.y));u.done=true;
+          const next=u.adj.find(v=>!v.done);
+          if(!next&&u.adj.includes(start)&&start.adj.length===2){
+            points.push(points[0]);closed=true;
+          }
+          u=next;
+        }
+        result.push({level,points,closed,length:length(points)});
+      }
+      for(const a of nodes.values())if(a.adj.length===1)walk(a);
+      for(const a of nodes.values())walk(a);
+    }
+    return result;
+  }
+  function length(points){
+    let len=0;
+    for(let i=1;i<points.length;i++)len+=dist(points[i-1],points[i]);
+    return len;
+  }
+  function sample(points,step){
+    const out=[points[0]];
+    let want=step;
+    for(let i=1;i<points.length;i++){
+      const a=points[i-1],b=points[i],d=dist(a,b);
+      if(!d)continue;
+      while(want<=d){
+        out.push(point(a.x+(b.x-a.x)*want/d,a.y+(b.y-a.y)*want/d));
+        want+=step;
+      }
+      want-=d;
+    }
+    if(dist(out[out.length-1],points[points.length-1])>.5)out.push(points[points.length-1]);
+    return out;
+  }
+  function make(key,random=Math.random){
+    const f=field(key,random);
+    f.lines=contours(f.p);
+    f.goal=f.lines.filter(l=>l.level===f.target).sort((a,b)=>b.length-a.length)[0];
+    if(key==='rain')f.goal=f.lines.find(l=>l.level===f.target&&l.points[0].y<f.features[0].points[0].y);
+    const sites=[];
+    function add(pt,extra={},gap=1){
+      if(pt.x<55||pt.x>905||pt.y<64||pt.y>620)return;
+      if(sites.some(v=>hypot2(v,pt)<gap))return;
+      sites.push({...f.measure(pt),...extra});
+    }
+    function hypot2(a,b){return hypot((a.x-b.x)/142,(a.y-b.y)/116)}
+    for(const pt of f.important)add(pt,{quiz:true},.72);
+    for(const pt of sample(f.goal.points,46))add(pt,{anchor:true},.8);
+    for(const line of f.lines.slice().sort((a,b)=>b.length-a.length)){
+      for(const pt of sample(line.points,46))add(pt,{},1.15);
+    }
+    for(let y=85;y<615;y+=129)for(let x=76;x<902;x+=133)add(point(x,y),{},.96);
+    const abc=sites.filter(o=>o.quiz);
+    for(let i=abc.length-1;i>0;i--){
+      const j=Math.floor(random()*(i+1));
+      [abc[i],abc[j]]=[abc[j],abc[i]];
+    }
+    abc.forEach((o,i)=>o.tag='ABC'[i]);
+    return {...f,sites,abc};
+  }
+  function compare(reference,strokes,tol=37){
+    const ref=sample(reference,8), user=strokes.flatMap(s=>sample(s.points,8));
+    const within=(point,other)=>other.some(q=>dist(point,q)<=tol);
+    const missing=ref.filter(q=>!within(q,user));
+    const errors=user.filter(q=>!within(q,ref));
+    const coverage=1-missing.length/ref.length;
+    const precision=user.length?1-errors.length/user.length:0;
+    const ratio=strokes.reduce((sum,s)=>sum+length(s.points),0)/Math.max(1,length(reference));
+    const ok=coverage>=.79&&precision>=.79&&ratio<1.85&&ratio>.61;
+    return {ok,coverage,precision,ratio,miss:missing[Math.floor(missing.length/2)],error:errors[Math.floor(errors.length/2)]};
+  }
+  return {W,H,keys,names,dist,clamp,point,make,length,sample,compare};
+})();
+</script>
+<script>
+const coast = new Path2D('M914.1,-5 912.9,-1.2 912.5,-5 876.6,-5 876.3,-3.8 872.3,3.6 868.8,-0.6 867.9,-5ZM924.7,80 933,80.6 944.5,87 951.5,87.9 956.2,85.6 965,77.1 965,87.6 963.8,90.3 963,94.7 964.2,98.9 965,100.9 965,122 957.6,126.2 948.9,128.4 935.9,127.3 929.1,131.1 917.4,142.6 912.9,150 909.4,163.5 907.1,166.9 885.2,156.5 865.5,143.4 852.2,144.7 839.6,153.1 831.3,144.4 824.4,144.2 820.5,149.3 819.8,155 825.8,161.6 832,162.2 844.5,174.8 840,177.5 829.8,174.4 821.5,186.2 818.1,188.8 814.5,190.1 811.1,188.1 809.9,184 813.3,170.4 811.7,164.2 805.1,155.7 805.8,143.3 806.7,140.6 813.4,137.2 823,128.1 824.6,124.2 821.9,119.4 821.8,113.8 824.6,112.3 834.6,117.8 844.1,118.8 848.9,118 851.2,114.7 852.4,110.5 851.9,99.7 859.3,84.1 859.8,73.8 862.8,64.7 863.5,54.8 861.6,45.3 857.5,36.2 860,25.7 868.1,21.1 896.5,56.8 908.7,68.3ZM846.9,192.1 853.7,190.8 852,203.1 852.9,217.9 853.9,222.4 863.9,235 869.7,254.6 869.3,268.7 867,281 859.8,286.3 856.4,294.4 854,308.2 843.3,310.7 838.9,318 837.8,325.6 841.1,343.9 840.1,357.1 839.1,361.4 831.9,371.5 827.2,390.2 828.7,396.6 836.2,409 829.2,411.3 823.7,416.9 822.5,425.8 820.6,429 811.8,434.2 807.6,439.3 805.3,438.7 804,437.2 805.3,435.3 804.8,424.7 812.9,414.1 809.6,411.1 805,411.4 803,417.5 799.5,420.6 800,423.9 802.3,426.4 800.3,430.2 794.2,424.7 787.5,425.4 784,430 782.6,441.5 779.5,446.7 775.1,449.5 772.8,446.6 774.1,436.6 777.1,434.7 771.6,431.1 767.3,432.5 757.6,445.4 755.7,450.4 736.3,447.9 721.9,450.9 728.6,446.5 728.3,443.9 721,444.2 718.9,441.7 718.3,445.8 716.1,445.4 715.6,436.4 716.9,434.3 714.1,433.8 710.7,436.2 706,447.4 716.4,456.3 715.6,460.3 699.9,465.6 687.5,487.9 680.9,490.5 673.6,488.2 663.8,471.8 663,461.6 669.3,456.9 672.5,449.6 670.7,448.3 661.3,449.1 652.2,444.2 637.4,446.1 629,452.9 613.4,456.3 604.3,461.1 600.6,460.1 589.7,463.1 582.6,459.2 579.4,460.2 577.1,463.8 574.4,477.9 562.2,470.1 547,473.9 542.2,471.3 537.6,472.9 536.7,462.5 540.1,457.8 550.6,457 577.8,434.8 590.9,420.3 597.7,416.8 608,415.2 611.3,418.8 618.5,416.8 629.4,417 665.2,408.1 668,409.1 667,413.9 669.8,416.3 680.4,417.1 687.1,413.3 692.9,407.4 690.2,399.1 692,394.4 700.8,385.3 710.9,371.1 712.5,363.3 711.6,354 715.3,347.1 729.7,341.8 730.1,345 717,357 719.8,360.5 720.5,367.6 727.4,370.7 730.3,370.1 735.4,363.3 759.6,353.2 769,343.7 776.6,329.6 790.9,319.9 795.6,304.4 804.1,289.9 807.4,276.5 811.1,269.4 811.9,261.1 809.8,252.1 802.2,249.5 807.2,245.6 810.3,236.2 807.7,225.4 809,219.9 818.4,213.1 820.3,206.7 819.5,200.6 821.6,197.8 828.8,199.2 830.4,211.2 832.5,213.7 838.1,209.3 843.6,211.6 846.8,207.4 847.3,198.8 846,197.3 834,201.5 834.1,196.9 835.8,190 838.1,186.8ZM640.7,462.7 649.1,463.8 650.2,477.5 652.2,478.5 641.3,486.2 637.3,492.2 635.4,499.2 628.8,491.9 619,489.7 608.6,495.1 604.4,505 600.5,508.6 599.3,513.7 594.1,516.9 589.3,516.5 591.3,511.5 584.9,511 584.8,507.7 582.8,505.9 585.3,497.5 582.2,496.1 582.4,492.6 571,495.8 589.3,483.2 593.5,472.3 598.1,468.6 599.7,468.8 604,474.7 605.8,474.4 617.5,471.4 619.3,467.2 618.1,463.2 621.2,463.4 628.4,459.4 632.3,459ZM545.2,486.4 551,487.5 557.5,484.6 560.9,486.4 561.3,490 556.1,498.2 566.9,498.9 565.4,503.8 568.5,506.3 567.3,509 570.3,510.9 570.1,512.2 559.8,527.1 553.8,547.7 553.8,555.2 550.1,564.6 542.1,563.4 541.1,565.5 543,569.8 530.6,578.2 533.7,569.3 531.1,558.5 533.9,556.9 533.3,554 529.7,553.5 526.7,559 526.2,564.6 529.3,569.4 527.7,572.5 516,568.5 514.4,564.4 518.8,563 519.7,557.6 515.6,551.7 515.8,540.4 521.8,535.8 529.2,521.6 524.9,520.3 527.1,517.5 526.4,514 521.5,504.7 517.1,501.7 513.8,504.3 515.3,513.3 519.8,513.3 520.2,518.7 517.4,519.5 511.6,516.2 503.1,523.3 504.8,517.8 500.7,512.5 500.4,505.9 504.8,511.8 509.8,513.3 506.9,507.2 497.4,499.5 498.3,495.7 505.3,496.5 504.8,492.3 515,486.5 521,485.2 524.5,478 531.5,474.6 538.6,476.7 541.7,483.8ZM412.6,459.6 413.1,461.3 410.7,461 409.6,457.9ZM640.6,454.5 637.6,456.7 635.5,453.2 639.8,452.6 641.2,453.1ZM499.9,665 500.7,664.6 500.8,665ZM528.7,604.5 523.4,604.4 521.6,600.1 524.9,597.4 529.3,600.1 530.2,600.9ZM538.8,599.8 536.2,600.2 536.1,598.2 538.4,590.3 541.8,584.8 541.7,591.3ZM470,515.7 475.2,516.5 476.8,520.4 472.5,522.8 470.8,522.1 469.5,520.1ZM512.5,535.4 510.1,536.7 508.8,534.9 510.5,533.2 509.4,531.3 510.3,525.1 515,524.4 516,531.5ZM521.4,528.6 517.3,527.2 521,524.9 523.8,525.3ZM611.1,391.2 607.2,392.1 605.7,390.1 606.2,387.9 608.9,386.1ZM760.3,330.4 756.8,330.1 758.5,329.2 759.7,324.8 757.4,323.8 757.5,320.7 765.1,311.6 763.6,320.8 767.3,321.1 764.9,327.3ZM794.4,163.6 793,163.5 792.9,158.8 796.8,157.4ZM842.2,28.6 841,31.4 839.2,23 841.7,23.7ZM848.9,37.7 844.4,36.3 844.1,34 847.6,32.9 849.9,36.4ZM805.2,506 803.3,505.2 803.3,503.5 806.2,504.7ZM793.7,445.6 793.4,447.3 791.8,447 791.1,443.8ZM658,461.6 654.7,464.7 651.9,464.5 650,461.4 655,454.9 660.1,452.3 657.2,457.6ZM482.3,513.7 479.9,509.7 483.3,503.3 485.5,508.3ZM494.8,500 491.1,501.7 493.9,496.1 497.1,495.1ZM503.9,481.1 501.8,482.6 500.2,481.4 501.5,477.2 503.3,478.2ZM488.4,467.6 486.4,469 485.6,466.8 486.4,460.4 490.1,461.7ZM491.6,459.2 491,461 488,458.6 489.8,450 493.5,447.1 494.3,452.4 491.4,456.9ZM587.4,467.9 586.5,469.3 583.8,468.9 586.3,465.8ZM578,474 583.3,475.2 580.8,477.6 576.3,476.6 576.2,473.9ZM472.2,443 469.4,445.2 464.7,440.6 471.7,435.1ZM452,442.7 451.6,446.3 449.5,446.5 448.3,444.2 446.2,445.3 445,440.2 447.5,438.5 451.1,440.1ZM444,449.7 443.6,450.8 442.1,449.1 443.6,447.2ZM399.8,500 397.2,500.3 395,496.8 400.1,491.5 410.9,488.3 417,489.5 417.9,492.1 416.2,495.8 407.5,499.5ZM397,458.6 395.1,459.2 393.3,457.6 393.7,455.9 397.4,451.6 400.3,452.3 401.4,454 400.1,456.6ZM405.6,333.6 405.5,338.7 403.8,338.4 401.1,332.3 402.3,330.4ZM265.9,561.5 263.4,562.5 255.6,559.5 250.1,556.2 246.3,550.5 253.9,552.2 257.3,556.4ZM278.9,614.9 270.7,613.1 269.1,608.6 278.5,611.2 279.7,612.5ZM275.2,624.7 271.3,622.7 271.9,621.4 273.6,621.1ZM282.1,617.3 281,618.7 280,615.8 282,615.3ZM501.5,555.7 500.6,556.3 501.2,553.5 503.6,551.1ZM402.5,380.5 402.1,382.9 400.1,381.3 399.6,376ZM357.2,264.5 355.5,265.6 355.4,263.6 358,261.7ZM395.2,445.5 393.5,446.1 390.2,440.5 392.4,438.7 395.1,441.9ZM537.5,343.4 536.1,344.6 534.5,343.4 534.3,342.2 535.2,341.2 537.1,340.6 538,341.5ZM-5,665 -5,-5 749.2,-5 740.6,7.8 714.1,35.5 697.5,56.9 694.3,64.4 686.2,69.2 676,86.1 674.5,91.7 667.8,98 663.9,104.6 630.3,128.4 604.8,138.6 601.8,137.6 599.9,134.1 595.9,134.7 591.3,131.3 579.1,131 579.3,113.3 568.4,122.3 566,122.3 570.4,114.7 568.2,113.8 563.8,115.7 544.7,141.5 531.3,140.3 535,145.7 531.9,153.7 529.1,155.8 523.7,154.7 517.1,159.5 502.7,178.5 500.6,183.2 500.5,187.3 503,194.9 501.4,202.1 502.3,209.7 501.3,212.6 490.2,217.8 483.3,227.1 471,234 465.3,241.3 459.1,245 449,246.6 446,250.5 437,255 435.8,258.3 436.5,267.4 435.7,270.7 432.7,270.8 431.8,277.3 443.6,282.1 449.2,289.2 459.9,297.6 468.6,316.9 490.1,351.1 492.5,359.2 494.2,371.1 491.8,386.8 492.1,396.8 493.7,398.5 497.2,396.9 496.9,400.7 492.6,417.3 486.4,429 479.4,431.9 465.3,431.9 462.6,435.1 463.3,440.4 452.8,438.1 451.1,434.8 441.4,437.3 439.2,439.7 442.3,443.6 441.5,445.8 439,447 435.7,441.5 432.1,442.1 431.7,445 434.4,449.3 429.7,455.2 425.2,452.2 427.8,448 427.4,444.6 420.9,450 416.9,456.1 412.6,453.5 408.3,457.4 407.5,460.5 405.9,460.6 404.5,454.1 397.9,447.6 399,445.9 405.7,446.7 404.2,444.5 407.8,442.1 402.6,442.1 398.7,430 404.8,417.2 408.4,414.6 404.6,413.3 404.7,411.8 411.5,407.3 412.6,403.5 409.4,401.7 410.8,398.3 406.2,392.6 406.4,381 404.6,372.9 401.7,374.5 395.4,373 394.8,370 396.5,366.3 404.6,361.2 413.5,363.4 416.2,368 419.3,363.7 416.1,362.4 412.4,354.2 413.7,350.4 409.5,344.6 409.7,340.7 406.9,334.4 409,331.9 401.1,328.3 396.1,330.2 393.5,333.4 391.5,328.6 388.3,328.4 383.1,324.2 373.5,333.9 370.7,334.1 369.3,329.6 359.7,326.3 367.4,321.5 366.2,320.5 350.7,318.7 356.2,314.7 356.4,310.6 362,302.4 369.3,298.2 376.6,297.4 365.1,292.8 364.7,290.3 372.3,274.2 370.8,264.9 363,262.4 353.3,255.9 352,260 349.1,261.5 346.7,254.6 340.5,250.1 340.5,246 333.2,252.6 322.8,253.4 319.5,251.1 317.4,254.8 310.4,255.7 306.8,258.7 295.2,262 280,271.1 269.5,283.3 265.9,285.4 260.3,285.2 259,287.1 259.5,290.5 249.6,292.7 244.9,295.6 243.2,288.4 260.4,281.1 258.8,276.8 264.6,270.3 248.3,270.4 248,264.2 255.5,260.5 254.2,256 255.5,252.5 264,248.4 275.7,232.4 277.9,226.8 278.3,225.1 274.2,219.3 265.8,213.2 265,208 261.9,213.1 245.2,210.9 233.1,223.3 224.4,237.4 197.7,250.2 191.7,256.1 187.8,263.6 186.7,269.5 179.3,278.2 168.8,278.5 158.9,282.7 151.2,276.5 143.5,280.1 136.6,297.2 139.7,307.4 143,311.8 150.4,316.7 166.3,320 174,318.8 178.2,322 182.7,335 179.7,337.3 178.6,349 183.4,353.9 188.6,356.3 202.8,355.6 206.6,351.9 206.5,348.2 219.3,338 217.7,335.8 232.5,330 241.5,334.1 246.6,338.8 251.6,339.6 259.2,344.1 268.9,344.7 271.7,341.5 280.1,346.2 290,346.3 287.2,349.5 287.6,354.6 283.4,358.9 285.7,361.4 285.6,363.5 280.2,367.8 277.3,367.1 274.9,363 268,363 241.6,376 234.3,375.2 236.9,382.3 233.3,381.8 231.3,383.4 230.4,392.5 229.1,394 221.8,396.8 219.9,394.7 219.8,390.3 215.5,391.3 212.8,394.4 215.4,398.1 218.5,399.4 211.6,403.9 209.4,408.4 201.6,414 192.9,424.6 190.6,431.5 186.5,435.2 185,441.2 186,444.8 190.5,444.8 197.5,450.9 208.9,455.8 218,462.1 225.1,485.1 236.1,507.4 236.9,513.6 235.6,520.1 250.3,528.5 252,530.4 252.1,536.3 262.5,543.8 265.7,550.1 266,554 260.4,553.7 250.6,548.6 239.2,548.2 233.8,542.5 225.6,539.8 211.1,545.8 215.7,546.9 224.9,542.9 231.5,544.2 233.6,549.9 241.7,553.5 250.5,561.7 259.8,567.6 263.6,573.1 266.3,581.7 252.6,586.1 239.9,594.2 236.9,600 234.6,601.3 223.5,600.1 215.8,605.2 224.8,603.1 229,609 237.1,608 244.8,603.1 247.7,603 253,605.7 260.3,614.3 272.5,618.1 255.2,631.4 260.7,630.5 266.6,626.5 268.2,627.2 269.1,631.2 267.5,643.4 265.6,643.6 261.5,639.3 256,639.9 253.4,643.5 259.9,647.7 260.4,649.7 259.2,650.9 256.2,650.4 259.9,653.1 258.9,656 254.3,660.3 255.8,665ZM352.3,324.4 350.9,326.7 348.8,325.7 349.1,324.4ZM565.8,352.3 565.9,352.3 565.9,352.4 565.8,352.3Z');
+const $=id=>document.getElementById(id);
+const {W,H,keys,names,dist,point,clamp,sample,make,compare}=Weather;
+const blue='#155ce5',red='#e6344c',ink='#112c50';
+const colors={iso:'#192430',cold:blue,warm:red,stationary:blue,trough:'#913893',H:blue,L:red,T:'#bc2575'};
+const labels={iso:'등압선',cold:'한랭',warm:'온난',stationary:'정체',trough:'기압골',H:'고',L:'저',T:'태'};
+const paths={
+  help:'<circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4 2.8Q12 12 12 14m0 3v.2"/>',
+  medal:'<path d="M5 2h5l2 4 2-4h5l-4 8H9Z" fill="#57a7ff" stroke="#2265c9"/><circle cx="12" cy="14.5" r="7" fill="#ffdf57" stroke="#f3a323"/><path d="m12 10 1.3 2.8 3.2.3-2.3 2 .5 3-2.7-1.5-2.7 1.5.5-3-2.3-2 3.2-.3Z" fill="#ef8e09" stroke="none"/>',
+  map:'<path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2Zm6-2v16m6-14v16"/>',
+  eye:'<path d="M2 12q10-16 20 0-10 16-20 0Z"/><circle cx="12" cy="12" r="3.2"/>',
+  zoom:'<circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6M7 10h6M10 7v6"/>',
+  shrink:'<circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6M7 10h6"/>',
+  grid:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+  shuffle:'<path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3q2 0 3-2m6-9 2-1h4m-4-4 4 4-4 4"/>',
+  arrow:'<path d="m9 5 7 7-7 7"/>',x:'<path d="m6 6 12 12M6 18 18 6"/>',
+  bulb:'<path fill="#ffda40" stroke="#c3870a" d="M9 17c0-3-4-3-4-9a7 7 0 0 1 14 0c0 6-4 6-4 9Z"/><path d="M10 21h4m-2-5v-5"/>',
+  ok:'<path d="m4 13 5 5L20 6"/>',undo:'<path d="M9 4 3 10l6 6M4 10h11q7 0 6 9"/>',
+  redo:'<path d="m15 4 6 6-6 6m5-6H9q-7 0-6 9"/>',
+  eraser:'<path d="m3 14 11-11 7 7-10 10H9Zm4-4 7 7m-4 3h11"/>',
+  move:'<path d="M12 2v20M2 12h20M9 5l3-3 3 3M5 9l-3 3 3 3m14-6 3 3-3 3M9 19l3 3 3-3"/>',
+  trash:'<path d="M3 6h18M5 6l1 15h12l1-15M9 5V3h6v2m-5 5v6m4-6v6"/>',
+  retry:'<path d="M4 5v6h6m-6 0a8.5 8.5 0 1 1 1 6"/>'
+};
+function icon(name){
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||'<use href="#'+name+'" width="24" height="24" stroke="none"/>')+'</svg>';
+}
+for(const el of document.querySelectorAll('[data-icon]'))el.innerHTML=icon(el.dataset.icon);
+const canvas=$('map'),ctx=canvas.getContext('2d');
+const camera={x:0,y:0,z:1};
+let f,stage,layer,guess,reason,shown,overlay,guide,clue,tool,level,marks,redo,selection,issue,live,analysis;
+let small=false,scale=1;
+const round=Math.round;
+function disk(x,y,r,fill,stroke,width=2){
+  ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);
+  if(fill){ctx.fillStyle=fill;ctx.fill()}
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()}
+}
+function box(x,y,w,h,r,color,edge){
+  ctx.beginPath();
+  if(ctx.roundRect)ctx.roundRect(x-w/2,y-h/2,w,h,r);
+  else {
+    const a=x-w/2,b=y-h/2,c=x+w/2,d=y+h/2;
+    ctx.moveTo(a+r,b);ctx.arcTo(c,b,c,d,r);ctx.arcTo(c,d,a,d,r);
+    ctx.arcTo(a,d,a,b,r);ctx.arcTo(a,b,c,b,r);ctx.closePath();
+  }
+  ctx.fillStyle=color;ctx.fill();
+  if(edge){ctx.lineWidth=1.7;ctx.strokeStyle=edge;ctx.stroke()}
+}
+function textAt(s,x,y,size,color,halo=0){
+  ctx.font='bold '+size+'px Arial, "Noto Sans CJK KR", sans-serif' ;ctx.textAlign='center';ctx.textBaseline='middle';
+  if(halo){ctx.strokeStyle='#ffffffed';ctx.lineWidth=halo;ctx.strokeText(s,x,y)}
+  ctx.fillStyle=color;ctx.fillText(s,x,y);
+}
+function path(pts,color,width,dash=[]){
+  ctx.beginPath();ctx.moveTo(pts[0].x,pts[0].y);
+  for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i].x,pts[i].y);
+  ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([]);
+}
+function geography(){
+  ctx.fillStyle='#c9e8fb';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#fff9e9';ctx.strokeStyle='#89adbb';ctx.lineWidth=1.65;
+  ctx.fill(coast);ctx.stroke(coast);
+  const merc=lat=>Math.log(Math.tan(Math.PI/4+lat*Math.PI/360))*5400/Math.PI;
+  const ll=(lon,lat)=>point((lon-113)*30,merc(46)-merc(lat));
+  for(let lat=30;lat<=45;lat+=5)path([ll(113,lat),ll(145,lat)],'#6d9abb55',1.5,[6,7]);
+  for(let lon=115;lon<=145;lon+=5)path([ll(lon,46),ll(lon,27)],'#6d9abb55',1.5,[6,7]);
+  for(const [s,lon,lat] of [['중 국',116.7,36.2],['한반도',127.7,38.9],['일 본',137.3,36.1],['동 해',134.1,39.8],['서 해',124.1,35.4]]){
+    const v=ll(lon,lat);
+    const spot=[0,26,-26,48,-48].map(dy=>point(v.x,v.y+dy)).find(p=>
+      (shown||f.sites.every(o=>Math.abs(p.x-o.x)>91||Math.abs(p.y-o.y+13)>46))&&
+      (!shown||f.centers.every(o=>dist(o,p)>85)));
+    if(spot)textAt(s,spot.x,spot.y,s.endsWith('해')?21:25,'#5d7e94',3);
+  }
+}
+function drawFront({type,points},width){
+  if(type==='trough'){path(points,colors.trough,width,[19,12]);return}
+  const cold=type==='cold',both=type==='stationary';
+  // Standardise the direction so reversing a stroke keeps symbols on the same side.
+  const start=points[0],end=points[points.length-1];
+  if(cold?start.y>end.y:start.x>end.x)points=points.slice().reverse();
+  const spacing=small?53:45;
+  if(!both)path(points,colors[type],width);
+  const a=sample(points,spacing/2);
+  if(both)for(let i=0;i<a.length-1;i++)path([a[i],a[i+1]],i%4<2?red:blue,width);
+  for(let i=1;i<a.length-1;i+=2){
+    const pt=a[i],triangle=cold||(both&&i%4===3);
+    const angle=Math.atan2(a[i+1].y-a[i-1].y,a[i+1].x-a[i-1].x);
+    ctx.save();ctx.translate(pt.x,pt.y);ctx.rotate(angle);
+    ctx.fillStyle=triangle?blue:red;
+    ctx.beginPath();
+    if(triangle){
+      ctx.moveTo(-13,0);ctx.lineTo(0,both?18:-18);ctx.lineTo(13,0);
+    }else ctx.arc(0,0,13,Math.PI,2*Math.PI);
+    ctx.fill();ctx.restore();
+  }
+}
+function stamp(m,answer){
+  const r=m.type==='T'?25:small?31:25;
+  disk(m.x,m.y,r,colors[m.type],'white',4);
+  textAt(labels[m.type],m.x,m.y,r*1.2,'#fff');
+  if(answer)textAt(round(f.p(m.x,m.y)),m.x,m.y+r+16,small?26:21,ink,7);
+}
+function drawMark(m){
+  if(m.points){
+    if(m.type==='iso'){
+      const pts=m.points;
+      ctx.beginPath();ctx.moveTo(pts[0].x,pts[0].y);
+      for(let i=1;i<pts.length-1;i++){
+        const a=pts[i],b=pts[i+1];
+        ctx.quadraticCurveTo(a.x,a.y,(a.x+b.x)/2,(a.y+b.y)/2);
+      }
+      const last=pts[pts.length-1];
+      ctx.lineTo(last.x,last.y);ctx.lineWidth=small?6:4;ctx.strokeStyle=colors.iso;ctx.stroke();
+      if(m!==live&&Weather.length(m.points)>90){
+        const pt=m.points.find(p=>p.x>45&&p.x<915&&p.y>25&&p.y<635&&
+          f.sites.every(o=>Math.abs(o.x-p.x)>83||Math.abs(o.y-p.y-15)>47));
+        if(pt)textAt(m.level,pt.x,pt.y,small?28:21,colors.iso,8);
+      }
+    }
+    else drawFront(m,small?6:5);
+  }else stamp(m,false);
+}
+function site(o,marked){
+  const {x,y}=o,quiz=marked&&o.tag,tt=layer==='t';
+  const anchor=!tt&&stage===2&&guide&&o.anchor;
+  const size=small?34:23;
+  if(tt&&o.wind!==null){
+    ctx.save();ctx.translate(x,y);ctx.rotate(o.wind);
+    path([point(-20,0),point(22,0)],ink,3.8);
+    path([point(11,-9),point(23,0),point(11,9)],ink,4);
+    ctx.restore();
+  }
+  if(!tt||o.wind===null)disk(x,y,anchor?9:6.3,anchor?'#f69c00':ink,'#fff',2.8);
+  if(anchor)disk(x,y,15,null,'#eb8500',2.6);
+  if(selection===o)disk(x,y,20,null,blue,3);
+  const v=tt?o.t+'°':round(o.p),ty=y-(tt?38:small?29:24);
+  const color=tt?(o.t>=20?'#ad2c19':'#114daa'):ink;
+  if(quiz){
+    const a=guess===o?(o===answerSite()?'#0a805d':'#c75317'):blue;
+    const w=small?135:108,h=small?49:40;
+    const xx=clamp(x, w/2+5,W-w/2-5),yy=Math.max(ty-6,h/2+6);
+    ctx.save();ctx.shadowColor='#1e4c8133';ctx.shadowBlur=10;ctx.shadowOffsetY=3;
+    box(xx,yy,w,h,h/2,'white',a);ctx.restore();
+    disk(xx-w/2+h/2,yy,h/2-4,a);
+    textAt(o.tag,xx-w/2+h/2,yy,size*.85,'white');
+    textAt(v,xx+h/2-1,yy,size*.99,color);
+  }else{
+    textAt(v,x,ty,size,anchor?'#954805':color,small?7.5:6);
+  }
+}
+function annotated(lines,obstacles,answer){
+  const size=small?27:19;
+  const blocked=[...obstacles];
+  const spaced=(q,p)=>Math.hypot((q.x-p.x)/(size*3.18),(q.y-p.y)/(size*1.7));
+  for(const l of lines.slice().sort((a,b)=>a.length-b.length)){
+    const choices=sample(l.points,16).filter(p=>p.x>size*1.55&&p.x<W-size*1.55&&p.y>size*.9&&p.y<H-size*.9);
+    let best,score=-1;
+    for(const p of choices){
+      let s=Math.min(2.6,...blocked.map(o=>spaced(p,o)));
+      if(s>score){score=s;best=p}
+    }
+    if(!best||score<(answer ? 1.04 : 1.14))continue;
+    const {x,y}=best;
+    box(x,y,size*2.95,size*1.38,size*.52,answer?'#234d7c':'#f6fbff','#7ba5c8');
+    textAt(l.level,x,y,size,answer?'white':'#295578');
+    blocked.push(best);
+  }
+}
+// Cache the map while a pen moves. Only the active stroke changes per frame.
+const background=document.createElement('canvas');
+function paint(){
+  if(live?.points&&live.ready&&canvas.clientWidth===live.width){
+    ctx.save();ctx.resetTransform();ctx.drawImage(background,0,0);ctx.restore();
+    drawMark(live);return;
+  }
+  const {z,x,y}=camera;
+  const w=canvas.clientWidth;
+  small=w*z<570;
+  const res=Math.min(3,Math.max(1.5,window.devicePixelRatio*w/W));
+  if(canvas.width!==round(W*res)){canvas.width=round(W*res);canvas.height=round(H*res)}
+  scale=canvas.width/W;
+  ctx.setTransform(scale*z,0,0,scale*z,-scale*x*z,-scale*y*z);
+  ctx.lineJoin='round';ctx.lineCap='round';
+  geography();
+  const obs=!shown||overlay==='obs',user=!shown||overlay==='mine';
+  const lines=shown?f.lines:guide&&layer==='p'?f.lines.filter(l=>stage<2||l!==f.goal):[];
+  for(const l of lines)path(l.points,shown?'#234a78':'#48759b', (small?3.4:2.3)+(l.level%20===0?1:0));
+  const obstacles=obs?f.sites.flatMap(o=>[o,point(o.x,o.y-31)]):[];
+  if(shown){
+    for(const a of f.features)obstacles.push(...sample(a.points,40));
+    for(const a of f.features)drawFront(a,small?7:5);
+  }
+  if(!shown&&clue&&stage===2){
+    for(const a of [f.goal,...f.features])path(a.points,'#ba6600',small?6:4,[4,15]);
+    for(const c of f.centers)disk(c.x,c.y,43,null,'#ba6600',4);
+  }
+  const stamps=shown?f.centers:stage>=2?marks.filter(m=>!m.points):[];
+  for(const c of stamps)obstacles.push(c,point(c.x,c.y+44));
+  if(obs)for(const o of f.sites){
+    if(stamps.some(c=>dist(o,c)<49)){
+      if(!shown)textAt(layer==='p'?round(o.p):o.t+'°',o.x,o.y+58,small?27:23,ink,7);
+    }else site(o,stage===0&&!shown);
+  }
+  if(layer==='p'||shown)annotated(lines,obstacles,shown);
+  if(user&&(stage>=2||shown)){
+    ctx.globalAlpha=shown ? .67 : 1;
+    for(const m of marks)drawMark(m);
+    ctx.globalAlpha=1;
+  }
+  if(shown)for(const c of f.centers)stamp(c,true);
+  if(issue&&!shown){
+    disk(issue.x,issue.y,33,'#ffbb412d','#f38215',5);
+    textAt('!',issue.x,issue.y,33,'#be4800',6);
+  }
+  if(live?.points){
+    background.width=canvas.width;background.height=canvas.height;
+    background.getContext('2d').drawImage(canvas,0,0);
+    live.ready=true;live.width=w;drawMark(live);
+  }
+
+}
+const seasonIcons={봄:'spring',여름:'summer',가을:'autumn',겨울:'winter'};
+const season=()=>topic().split(" ")[0];
+const topic=()=>names[keys.indexOf(f.key)];
+const seasonIcon=s=>'<svg viewBox="0 0 32 32" aria-hidden="true"><use href="#'+seasonIcons[s]+'"/></svg>';
+const lessons={
+  high:{
+    ask:'기압이 가장 높은 곳은?',why:'가운데는 어떤 곳일까요?',
+    clue:'가운데로 갈수록 숫자가 커져요. 주변보다 기압이 높은 곳을 뭐라고 할까요?',
+    options:['주변보다 기압이 높은 고기압','공기가 모여드는 저기압','찬 공기와 더운 공기가 만난 전선'],
+    explain:'중심으로 갈수록 기압이 높아져요. 북반구의 지표 부근에서는 바람이 시계 방향으로 돌며 바깥으로 퍼져요.',
+    earth:'가을에 이동성 고기압이 지나면 공기가 내려오면서 구름이 줄어들기 쉬워요. 맑은 밤에는 땅이 빨리 식어 일교차가 커질 수 있어요.',
+    task:'고기압 중심에 ‘고’를 찍어요.',feature:'높은 값을 중심으로 등압선이 둥글게 둘러싸요.'
+  },
+  cyclone:{
+    ask:'기온이 가장 높은 곳은?',why:'따뜻한 공기는 어디에 있나요?',
+    clue:'저기압 남쪽에서 따뜻한 공기가 쐐기처럼 들어와요. 양옆의 기온과 바람도 비교해 보세요.',
+    options:['한랭 전선과 온난 전선 사이','저기압 북쪽의 찬 공기 속','한랭 전선이 지나간 서쪽'],
+    explain:'이 모형에서는 서쪽의 찬 공기가 동쪽으로 밀고, 동쪽에선 따뜻한 공기가 북쪽으로 나아가요. 두 전선 사이가 따뜻해요.',
+    earth:'따뜻하고 습한 공기가 찬 공기를 타고 올라가면 식으면서 구름이 생겨요. 전선이 우리나라를 지날 때 비가 올 수 있어요.',
+    task:'‘저’를 찍고 두 전선을 이어요.',feature:'저기압에서 남서쪽은 파란 삼각형, 동쪽은 빨간 반원으로 그려요.'
+  },
+  trough:{
+    ask:'기압이 가장 낮은 곳은?',why:'낮은 기압이 길게 이어지면?',
+    clue:'지도에서 가로로 나란히 놓인 세 숫자를 비교해요. 등압선이 남쪽으로 휘어 나온 곳을 찾아봐요.',
+    options:['기압골이 길게 뻗어 있어요','둥근 고기압이 있어요','반드시 태풍이 있어요'],
+    explain:'양옆보다 기압이 낮은 곳이 길게 이어져 있어요. 등압선이 휘는 곳을 따라 기압골의 축을 그려요.',
+    earth:'산골짜기는 땅의 높이가 낮은 곳이고, 기압골은 양옆보다 기압이 낮은 곳이에요. 기압골 주변에 습한 공기가 모여 올라가면 비가 올 수 있어요.',
+    task:'보라색 점선으로 기압골을 그려요.',feature:'북쪽부터 남쪽까지, 양옆보다 기압이 낮은 곳을 따라가요.'
+  },
+  rain:{
+    ask:'기온이 가장 높은 곳은?',why:'어떤 전선을 그릴까요?',
+    clue:'여러 시간 동안 경계가 거의 같은 자리에 있어요. 남쪽은 따뜻하고 습하며 북쪽은 더 서늘해요.',
+    options:['제자리에 머무는 정체 전선','찬 공기가 밀고 가는 한랭 전선','따뜻한 공기가 밀고 가는 온난 전선'],
+    explain:'기온과 바람이 바뀌는 경계가 오래 머물러요. 따뜻한 쪽에 파란 삼각형을, 서늘한 쪽에 빨간 반원을 번갈아 그려요.',
+    earth:'여름 장마전선에 남쪽 바다의 수증기가 계속 들어오면 좁은 지역에도 많은 비가 내릴 수 있어요. 실제로는 습도와 상층 바람도 살펴요.',
+    task:'정체 전선을 서쪽에서 동쪽으로 그려요.',feature:'남북의 기온과 바람이 달라지는 경계예요. 북쪽의 1012 선도 이어요.'
+  },
+  typhoon:{
+    ask:'기압이 가장 낮은 곳은?',why:'남쪽 바다에서 무엇이 왔나요?',
+    clue:'열대 바다에서 생긴 저기압이에요. 중심 부근 최대 풍속이 초속 25 m이고 전선이 없어요.',
+    options:['강한 바람을 동반한 태풍','맑은 날의 대륙 고기압','오래 머무는 정체 전선'],
+    explain:'북서태평양의 열대저기압이 중심 부근 최대 풍속 초속 17 m 이상으로 강해지면 태풍으로 불러요. 낮은 기압만으로는 알 수 없어요.',
+    earth:'따뜻한 바다에서 증발한 수증기가 구름으로 바뀔 때 열이 나와 태풍에 에너지를 줘요. 육지에 올라가면 이 공급이 줄어들어요.',
+    task:'태풍 중심에 ‘태’를 찍어요.',feature:'가장 낮은 기압을 찾아요. 이 열대저기압에는 전선이 없어요.'
+  },
+  winter:{
+    ask:'기압이 가장 높은 곳은?',why:'겨울 한반도에는 어떤 바람이 불까요?',
+    clue:'서쪽 기압이 높고 동쪽이 낮아요. 한반도 근처에서 화살표가 어디서 오는지 살펴봐요.',
+    options:['대륙에서 오는 차가운 북서풍','남쪽 바다에서 오는 따뜻한 남풍','바람이 전혀 불지 않아요'],
+    explain:'서쪽 고기압과 동쪽 저기압 사이에서 대체로 북서풍이 불어요. 화살표가 남동쪽으로 향하면 북서쪽에서 온 바람이에요.',
+    earth:'차고 건조한 공기가 상대적으로 따뜻한 서해를 지나며 열과 수증기를 얻어요. 이때 눈구름이 자라면 서해안에 눈이 내릴 수 있어요.',
+    task:'서쪽에 ‘고’, 동쪽에 ‘저’를 찍어요.',feature:'서쪽 고기압과 동쪽 저기압 사이의 등압선을 따라가요.'
+  }
+};
+const lesson=()=>lessons[f.key];
+const isTemp=()=>['rain','cyclone'].includes(f.key);
+const low=()=>['typhoon','trough'].includes(f.key);
+const value=o=>isTemp()?o.t:round(o.p);
+function answerSite(){
+  return f.abc.reduce((a,b)=>(low()?value(a)<value(b):value(a)>value(b))?a:b);
+}
+const unit=()=>isTemp()?'℃':' hPa';
+const btn=(act,body,cls='',attr='')=>'<button data-act="'+act+'" class="'+cls+'" '+attr+'>'+body+'</button>';
+const pressed=v=>'aria-pressed="'+!!v+'"';
+const note=(type,title,msg)=>'<div class="note '+type+'"><strong>'+icon(type==='good'?'ok':type==='retry'?'retry':'bulb')+title+'</strong>'+msg+'</div>';
+const next=(act,title)=>btn(act,title+icon('arrow'),'next primary');
+const head=(title,mascot=true)=>'<div class="taskhead"><div><div class="eyebrow">'+season()+' · 미션 '+(stage+1)+'/4</div><h3>'+title+'</h3></div>'+(mascot?'<svg viewBox="0 0 170 140" aria-hidden="true"><use href="#detective"/></svg>':'')+'</div>';
+const practiceKey='weather-forecast.badges.v1';
+let medals=new Set(),answers,inspectTimer;
+try{medals=new Set(JSON.parse(localStorage.getItem(practiceKey)||'[]').filter(x=>keys.includes(x)))}catch{}
+function award(){
+  medals.add(f.key);
+  try{localStorage.setItem(practiceKey,JSON.stringify([...medals]))}catch{}
+}
+function loadCase(key){
+  const prev=f;
+  for(let i=0;i<20;i++){
+    f=make(key);
+    if(!prev||key!==prev.key||prev.sites.length!==f.sites.length||
+      prev.sites.some((o,i)=>round(o.p)!==round(f.sites[i].p)))break;
+  }
+  answers=[0,1,2];
+  for(let i=2;i>0;i--){const j=Math.floor(Math.random()*(i+1));[answers[i],answers[j]]=[answers[j],answers[i]]}
+  guess=reason=analysis=live=null;
+  marks=[];redo=[];guide=true;
+  level=f.target;tool='iso';go(0);
+}
+function resetCamera(){Object.assign(camera,{x:0,y:0,z:1})}
+function go(i){
+  stage=i;shown=clue=false;overlay='off';issue=selection=live=null;
+  if(tool==='move')tool='iso';
+  resetCamera();
+  layer=(i===0&&isTemp())||(i===1&&(isTemp()||f.key==='winter'))?'t':'p';
+  render();
+}
+function choose(n){
+  if(stage===0)guess=f.abc[n];
+  if(stage===1)reason=n;
+  clue=false;analysis=null;selection=null;
+  render();
+}
+function mcq(){
+  const q=lesson(),first=stage===0, chosen=first?guess:reason;
+  const right=first?answerSite():0;
+  const options=first?f.abc:answers;
+  const hint=isTemp()?'기온은 공기의 따뜻한 정도예요. 숫자가 클수록 따뜻해요.':
+    '같은 넓이를 공기가 세게 누를수록 기압이 높아요. hPa는 기압의 단위예요. '+(low()?'가장 작은':'가장 큰')+' 숫자를 찾아요.';
+  let s=head(first?q.ask:q.why);
+  s+='<p class="desc">'+(first?'지도에서 A, B, C의 '+(isTemp()?'기온':'기압')+'을 비교하고 한 곳을 골라요.':q.clue)+'</p>';
+  s+='<div class="choices '+(first?'observe':'')+'">';
+  options.forEach((opt,i)=>{
+    const sel=opt===chosen;
+    const label=first?opt.tag:String(i+1);
+    const t=first?(sel||chosen===right?value(opt)+(isTemp()?'℃':''):'관측소'):q.options[opt];
+    s+=btn('pick-'+(first?i:opt),'<span class="letter">'+label+'</span>'+t+icon(sel&&opt===right?'ok':'arrow'),sel?(opt===right?'correct':'incorrect'):'',pressed(sel)+(first?' aria-label="'+label+' 관측소 '+value(opt)+unit()+'"':''));
+  });
+  s+='</div>';
+  if(chosen===right){
+    const why=first?right.tag+' 지점은 '+value(right)+unit()+'로 '+f.abc.filter(o=>o!==right).map(o=>o.tag+'의 '+value(o)+unit()).join(', ')+'보다 '+(low()?'낮아요.':'높아요.'):q.explain;
+    s+=note('good','잘 찾았어요!',why)+next('go-'+(stage+1),first?'단서로 추리하기':'일기도 그리기');
+  }else if(chosen!==null){
+    const wrong=first?chosen.tag+' 지점은 '+value(chosen)+unit()+'예요. 이보다 '+(low()?'낮은':'높은')+' 곳을 한 번 더 찾아볼까요?':q.explain;
+    s+=note('retry','다시 살펴봐요',wrong);
+  }else if(first){
+    s+=clue?note('','탐정의 힌트',hint):btn('hint',icon('bulb')+'힌트 보기','hint');
+  }else{
+    s+=btn('hint',icon('bulb')+'힌트 보기','hint');
+    if(clue)s+=note('','관측 단서',q.explain);
+  }
+  return s;
+}
+function task(){
+  if(stage<2)return mcq();
+  if(stage===2){
+    let s=head('일기도를 완성해요',false);
+    const goal=f.goal.closed?'한 바퀴 돌고 출발점으로 돌아와요.':f.key==='rain'?'북쪽의 선을 양쪽 끝까지 이어요.':'지도 가장자리까지 선을 이어요.';
+    s+=btn('iso','<div><b>1</b>　'+levelText()+' 등압선 그리기<span>'+goal+'</span></div>','drawitem');
+    s+=btn('suggest','<div><b>2</b>　'+lesson().task+'<span>'+lesson().feature+'</span></div>','drawitem');
+    s+='<div class="row">'+btn('guide',guide?'도움선 켜짐':'도움선 꺼짐','plain','id="guide" '+pressed(guide))+btn('hint',icon('bulb')+(clue?'힌트 끄기':'힌트'),'plain',pressed(clue))+'</div>';
+    s+=next('score','그림 확인하기');
+    s+='<p class="note blue">'+(analysis&&!analysis.ok?'주황색 ! 표시를 살펴봐요. '+analysis.tip:guide?(layer==='t'?'기온과 화살표가 달라지는 곳을 찾아요. 전선의 기호는 펜을 움직이면 자동으로 붙어요.':'주황색 점을 검정펜으로 이어요. 점 사이에서는 기압이 같은 곳을 짐작해 보세요.'):'관측값만 보고 도전해요. 4 hPa 간격으로 더 그려도 좋아요.')+'</p>';
+    return s;
+  }
+  if(!analysis)return head('무엇을 알아냈나요?')+'<p class="desc">그린 선과 기호를 확인해 볼까요?</p>'+next('score','지금 확인하기');
+  const done=analysis.ok&&guess===answerSite()&&reason===0;
+  let s=head(done?'날씨 배지를 얻었어요!':'한 번 더 살펴볼까요?',false);
+  const parts=[[guess===answerSite(),'관측',guess===answerSite()?'세 곳의 값을 비교했어요.':'세 곳의 숫자를 먼저 비교해요.',0],
+    [reason===0,'추리',reason===0?'관측 단서로 날씨를 알아냈어요.':'단서를 읽고 알맞은 설명을 골라요.',1],
+    ...analysis.parts];
+  for(const [ok,k,t,i] of parts)s+=btn('fix-'+i,icon(ok?'ok':'retry')+'<div><strong>'+k+'</strong>　'+t+'</div>','result '+(ok?'good':'retry'));
+  if(done){
+    s+=note('good',topic(),lesson().earth);
+    s+=next('shuffle','다음 문제 도전');
+  }else{
+    const retry=parts.find(a=>!a[0])[3];
+    s+=next('fix-'+retry,'다시 도전하기');
+  }
+  return s;
+}
+const levelText=()=>f.target+' hPa';
+function tools(){
+  $('tools').hidden=stage!==2||shown;
+  if($('tools').hidden)return;
+  let h='';
+  const types=['iso',...f.centers.map(c=>c.type),...f.features.map(c=>c.type)];
+  const more=['iso','H','L','T','cold','warm','stationary','trough'].filter(k=>!types.includes(k));
+  if(more.includes(tool)){types.push(tool);more.splice(more.indexOf(tool),1)}
+  for(const k of types){
+    const color=k==='stationary'?'<span class="color split"></span>':'<span class="color" style="background:'+colors[k]+'"></span>';
+    const label=k.length===1?'<b class="sign" style="color:'+colors[k]+'">'+labels[k]+'</b>':color+labels[k];
+    h+=btn('pen-'+k,label,'',pressed(tool===k)+' aria-label="'+labels[k]+(k.length===1?' 도장':' 펜')+'"');
+    if(k==='iso')h+='<select id="levels" aria-label="등압선 기압값">'+Array.from(new Set(f.lines.map(l=>l.level))).map(v=>'<option '+(level===v?'selected':'')+'>'+v+'</option>').join('')+'</select>';
+  }
+  h+=btn('more','＋','','aria-label="다른 펜과 도장"')+'<i class="spacer"></i>';
+  for(const [key,title] of [['eraser','지우개'],['undo','실행 취소'],['redo','다시 실행'],['trash','모두 지우기']]){
+    const disabled=(key==='redo'?!redo.length:key==='undo'?!undoStack.length:key==='eraser'?false:!marks.length);
+    h+=btn(key,icon(key),'','aria-label="'+title+'" title="'+title+'" '+pressed(tool===key)+(disabled?' disabled':''));
+  }
+  $('tools').innerHTML=h;
+}
+function render(){
+  $('total').textContent=medals.size+'/6';
+  $('seasons').innerHTML=Object.keys(seasonIcons).map(s=>btn('season-'+s,seasonIcon(s)+s,'',pressed(s===season()))).join('');
+  for(const b of document.querySelectorAll('[data-layer]'))b.setAttribute('aria-pressed',b.dataset.layer===layer);
+  $('zoom').innerHTML=icon(camera.z>1?'shrink':'zoom');
+  $('zoom').setAttribute('aria-label',camera.z>1?'지도 원래 크기':'지도 확대');
+  const canDraw=stage===2&&!shown;
+  $('map').className=tool==='move'||(camera.z>1&&!canDraw)?'move':canDraw?'pen':'';
+  $('map').setAttribute('aria-label','동북아시아 '+season()+' 일기도. '+f.abc.map(o=>o.tag+' 기압 '+round(o.p)+' hPa, 기온 '+o.t+'도').join('. '));
+  $('steps').innerHTML=['관측','추리','그리기','확인'].map((s,i)=>{
+    const ok=[guess===answerSite(),reason===0,analysis?.ok,false][i];
+    return btn('go-'+i,'<b>'+(ok?'✓':i+1)+'</b>'+s,stage===i?'current':ok?'done':'',stage===i?'aria-current="step"':'');
+  }).join('');
+  $('mission').className='card'+(stage===2?' drawing':'');
+  $('task').innerHTML=task();
+  tools();
+  if(camera.z>1&&canDraw)$('tools').insertAdjacentHTML('afterbegin',btn('move',icon('move')+'이동','',pressed(tool==='move')));
+  $('legend').innerHTML=shown?'모범 답안 · 4 hPa 간격':layer==='p'?'<i class="dot"></i> 기압 (hPa)'+(guide?'<i class="rule"></i> 등압선 4 hPa':''):'기온 (℃)　→ 바람이 가는 쪽';
+  $('answer').innerHTML=icon(shown?'x':'eye')+(shown?'정답 닫기':'정답 보기');
+  $('answer').setAttribute('aria-pressed',shown);
+  $('review').hidden=!shown;
+  if(shown)$('review').innerHTML='<div class="row">'+['정답만','관측값 겹치기','내 그림 비교'].map((s,i)=>btn('overlay-'+['off','obs','mine'][i],s,'plain',pressed(overlay===['off','obs','mine'][i]))).join('')+'</div><p><b>'+topic()+'</b> · '+lesson().explain+'</p><p>등압선 '+[...new Set(f.lines.map(l=>l.level))].join(' · ')+' hPa</p>';
+  clearTimeout(inspectTimer);
+  $('inspect').hidden=true;
+  
+  if(selection&&!shown){
+    const o=selection,from=o.wind===null?'바람 약함':['서','북서','북','북동','동','남동','남','남서'][(round(o.wind*4/Math.PI)+8)%8]+'풍';
+    info('이 지점의 기압 '+round(o.p)+' hPa · 기온 '+o.t+'℃ · '+from);
+    inspectTimer=setTimeout(()=>{selection=null;$('inspect').hidden=true;paint()},4500);
+  }
+  paint();
+}
+function info(msg){$('inspect').textContent=msg;$('inspect').hidden=false}
+function showMap(){
+  const rect=$('board').getBoundingClientRect();
+  if(rect.top<0||rect.top>innerHeight*.38)$('board').scrollIntoView({block:'start'});
+}
+
+// Feedback checks both the part of the target covered and the part of the
+// drawing supported by that target. Blank work receives no credit.
+function assess(){
+  const parts=[];
+  let fault=null;
+  const strokes=marks.filter(m=>m.type==='iso');
+  // The summer boundary has two distinct 1012 hPa branches. Drawing
+  // the southern one as an extra must not count against the northern task.
+  const alternatives=f.lines.filter(l=>l!==f.goal&&l.level===f.target);
+  const matching=strokes.filter(m=>m.level===f.target&&
+    !alternatives.some(l=>compare(l.points,[m],30).ok));
+  const c=compare(f.goal.points,matching,f.key==='typhoon'?28:37);
+  let message='기압이 같은 곳을 잘 이었어요.';
+  const closing=f.goal.closed&&matching.length===1&&dist(matching[0].points[0],matching[0].points[matching[0].points.length-1])>54;
+  const samples=matching.flatMap(m=>sample(m.points,10));
+  const offLevel=samples.filter(o=>Math.abs(f.p(o.x,o.y)-f.target)>=3.6);
+  const wrongLevel=offLevel.length>samples.length*.55;
+  let ok=c.ok&&!closing&&!wrongLevel;
+  if(!matching.length)message=levelText()+'를 골라 검정펜으로 그려요.';
+  else if(c.precision<.79||c.ratio>1.85)message='선이 다른 기압까지 지나가요. '+f.target+' 근처로 좁혀 보세요.';
+  else if(wrongLevel)message='옆 등압선에 더 가까워요. '+f.target+'인 지점을 다시 이어요.';
+  else if(closing)message='중심을 감싼 선의 양 끝을 만나게 해요.';
+  else if(!ok)message='선이 짧아요. 표시한 곳까지 '+f.target+' 선을 더 이어요.';
+  if(!ok)fault=c.error||c.miss||offLevel[0]||matching[0]?.points[0];
+  for(const m of strokes.filter(s=>s.level!==f.target)){
+    const ref=f.lines.filter(l=>l.level===m.level);
+    if(!ref.some(l=>compare(l.points,[m],30).ok)){
+      if(ok){message=m.level+' 선도 확인해요. 지우개로 그 선만 지워도 돼요.';fault=m.points[0]}
+      ok=false;
+    }
+  }
+  parts.push([ok,'등압선',message,2]);
+  const stamps=marks.filter(m=>!m.points);
+  const missing=f.centers.find(c=>!stamps.some(m=>m.type===c.type&&dist(m,c)<=54));
+  const stampOk=!missing&&stamps.length===f.centers.length;
+  if(f.centers.length||stamps.length){
+    const tip=missing?labels[missing.type]+' 도장을 '+(missing.type==='H'?'높은':'낮은')+' 기압의 중심에 찍어요.':stampOk?'기압의 중심을 잘 짚었어요.':'필요 없는 도장을 지워요.';
+    parts.push([stampOk,'중심',tip,2]);
+    if(!stampOk)fault=fault||missing||stamps[0];
+  }
+  const extra=marks.find(m=>m.points&&m.type!=='iso'&&!f.features.some(a=>a.type===m.type));
+  if(extra){parts.push([false,'전선·기압골','이 문제에서는 '+labels[extra.type]+' 표시를 지워요.',2]);fault=fault||extra.points[0]}
+  for(const a of f.features){
+    const m=marks.filter(m=>m.type===a.type);
+    const cmp=compare(a.points,m,56);
+    const tip=a.type==='trough'?'등압선이 꺾이는 곳을 남북으로 이어요.':a.type==='stationary'?'남북의 기온 차가 큰 경계를 이어요.':a.type==='cold'?'저기압에서 남서쪽으로 이어요.':'저기압에서 동쪽으로 이어요.';
+    parts.push([cmp.ok,labels[a.type]+(a.type==='trough'?'':' 전선'),cmp.ok?'경계를 잘 찾았어요.':tip,2]);
+    if(!cmp.ok)fault=fault||cmp.error||cmp.miss||a.points[0];
+  }
+  const bad=parts.find(a=>!a[0]);
+  return {parts,ok:!bad,fault,tip:bad?.[2]};
+}
+function evaluate(){
+  analysis=assess();
+  if(analysis.ok&&guess===answerSite()&&reason===0)award();
+  go(3);issue=analysis.fault;paint();
+  if(innerWidth<=890)$('mission').scrollIntoView({block:'nearest'});
+}
+function changed(){
+  analysis=null;issue=null;selection=null;redo=[];render();
+}
+function edit(newMarks){
+  undoStack.push(marks);marks=newMarks;changed();
+}
+let undoStack=[];
+function setTool(k){
+  if(['warm','cold','stationary'].includes(k))layer='t';
+  if(['iso','H','L','T','trough'].includes(k))layer='p';
+  tool=k;selection=null;issue=null;render();
+}
+function more(){
+  modal('펜과 도장','<div class="choices">'+Object.keys(labels).map(k=>btn('pen-'+k,'<span style="color:'+colors[k]+'">●</span> '+({H:'고기압 도장',L:'저기압 도장',T:'태풍 도장',iso:'등압선 · 검정',cold:'한랭 전선 · 파랑',warm:'온난 전선 · 빨강',stationary:'정체 전선 · 빨강과 파랑',trough:'기압골 · 보라 점선'}[k]))).join('')+'</div>');
+}
+function modal(title,html){
+  $('modalBody').innerHTML='<h2>'+title+'</h2>'+html;
+  $('modal').showModal();
+}
+function caseMenu(badges=false){
+  modal(badges?'내 배지 · '+medals.size+'/6':'문제 선택','<p>'+(badges?'네 단계를 모두 마치면 배지를 얻어요. 한 번 더 연습할 문제를 골라요.':'같은 유형도 누를 때마다 관측값과 선의 위치가 바뀌어요.')+'</p><div class="choices">'+keys.map((key,i)=>btn('case-'+key,seasonIcon(names[i].split(" ")[0])+names[i]+'<span>'+(medals.has(key)?'✓ 획득':'도전')+'</span>')).join('')+'</div>');
+}
+$('help').onclick=()=>modal('일기도를 읽는 법','<h4>① 관측 · 지도 숫자 읽기</h4><p>일기도는 같은 시각 여러 곳의 날씨를 그린 지도예요. 같은 넓이를 공기가 세게 누를수록 기압이 높아요. 검은 점 위의 수는 바닷물 높이를 기준으로 맞춘 기압이에요. hPa는 헥토파스칼이라고 읽어요.</p><h4>② 추리 · 단서 모으기</h4><p>관측점을 누르면 기온과 풍향도 나와요. 화살표는 바람이 가는 쪽을 가리켜요. 위쪽이 북쪽이에요. 전선은 성질이 다른 공기의 경계예요. 기온, 풍향, 시간이 지날 때의 변화도 살펴요.</p><h4>③ 그리기 · 선 잇기</h4><p>같은 기압을 이은 선을 등압선이라고 해요. 1008, 1012, 1016처럼 4씩 높여요. 예를 들어 1010과 1014 사이의 중간쯤에 1012 선이 지나갈 수 있어요. 선끼리는 만나거나 갈라지지 않아요.</p><p>펜을 고른 뒤 손가락으로 이어요. ‘고’와 ‘저’는 중심을 눌러 찍어요. 지우개로 선을 누르면 한 획이 지워져요. 확대하고 이동한 뒤 다시 펜을 골라요.</p><h4>④ 확인 · 내 그림 비교</h4><p>정답 보기를 누르면 모범 답안과 비교할 수 있어요. 주황색 느낌표 근처를 살펴보고 고쳐 봐요. 처음엔 도움선을 켜고, 익숙해지면 꺼 보세요.</p>');
+$('sources').onclick=()=>modal('자료와 학습 원리','<p>수업을 위해 만든 가상 날씨예요. 실제 관측이나 예보에 사용할 수 없어요.</p><h4>등압선은 어떻게 그렸나요?</h4><p>같은 기압 분포에서 관측점과 4 hPa 간격의 등압선을 계산해요. 관측 숫자는 반올림하므로 점의 값과 선이 약간 달라 보일 수 있어요. 실제로는 관측 사이에 여러 해석이 가능해요.</p><p>초보용 문제는 목표 등압선 한 줄과 필요한 기호를 확인해요. 선을 얼마나 이었는지, 다른 값으로 얼마나 벗어났는지를 함께 봐요. 연습용 피드백으로 활용하세요.</p><h4>기온과 바람</h4><p>북반구 지표 부근의 바람 방향을 기압 차로 단순화했어요. 화살표 길이는 풍속과 관계없어요. 기온, 이동 단서, 태풍 풍속은 상황에 맞춰 따로 구성했어요. 산과 해안의 국지 효과는 계산하지 않아요.</p><h4>자료 출처</h4><p><a href="https://www.weather.go.kr/down/e-learning/middle/middle_02.pdf">기상청 기상 교육 자료</a> · <a href="https://www.weather.go.kr/download_01/typhoon/typwhitebook_2025.pdf">태풍백서</a> · <a href="https://www.jma.go.jp/jma/kishou/know/kurashi/sokuhou_kaisetu.html">일본 기상청 일기도 기호</a> · <a href="https://weather.metoffice.gov.uk/learn-about/weather/how-weather-works/synoptic-weather-chart">영국 기상청 일기도 읽기</a> · <a href="https://forecast.weather.gov/glossary.php?word=TROUGH">미국 기상청 기압골</a></p><p>해안선은 <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a> v5.1.2의 공개 자료를 저장소에서 가져와 동북아시아 영역으로 잘라 메르카토르 도법으로 나타냈어요.</p>');
+$('badges').onclick=()=>caseMenu(true);
+$('cases').onclick=()=>caseMenu();
+$('close').onclick=()=>$('modal').close();
+$('modal').onclick=e=>{if(e.target===$('modal')&&e.clientY<$('modal').getBoundingClientRect().top)$('modal').close()};
+$('zoom').onclick=()=>{
+  if(camera.z===1){Object.assign(camera,{x:W/4,y:H/4,z:2});if(stage===2)tool='move'}
+  else{resetCamera();if(tool==='move')tool='iso'}
+  render();
+};
+let priorLayer='p';
+$('answer').onclick=()=>{
+  shown=!shown;overlay='off';selection=live=null;
+  if(shown){priorLayer=layer;layer='p';resetCamera();if(tool==='move')tool='iso'}
+  else layer=priorLayer;
+  render();showMap();
+};
+function shuffle(){
+  const candidates=keys.filter(k=>k!==f.key);
+  begin(candidates[Math.floor(Math.random()*candidates.length)]);
+}
+$('shuffle').onclick=shuffle;
+function begin(k){
+  undoStack=[];loadCase(k);window.scrollTo(0,0);
+}
+document.addEventListener('change',e=>{
+  if(e.target.id==='levels'){level=Number(e.target.value);setTool('iso')}
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');
+  if(!b)return;
+  if(b.dataset.layer){
+    layer=b.dataset.layer;selection=null;
+    if(shown)overlay='obs';
+    render();return;
+  }
+  if(!b.dataset.act)return;
+  const [a,k]=b.dataset.act.split('-');
+  if($('modal').open)$('modal').close();
+  switch(a){
+    case 'case':begin(k);break;
+    case 'season':{
+      const list=keys.filter((key,i)=>names[i].split(" ")[0]===k&&key!==f.key);
+      begin(list[0]||f.key);break;
+    }
+    case 'pick':choose(+k);break;
+    case 'fix':case 'go':
+      if(+k===3){evaluate();break}
+      go(+k);
+      if(+k===2){issue=analysis?.fault;paint()}
+      showMap();break;
+    case 'overlay':overlay=k;if(k!=='obs')layer='p';render();break;
+    case 'hint':clue=!clue;render();if(stage===2)showMap();break;
+    case 'guide':guide=!guide;clue=false;render();break;
+    case 'iso':level=f.target;layer='p';shown=false;setTool('iso');showMap();break;
+    case 'suggest':{
+      const types=[...f.centers,...f.features].map(a=>a.type);
+      shown=false;setTool(types.find(t=>!marks.some(m=>m.type===t))||types[0]);showMap();break;
+    }
+    case 'pen':setTool(k);break;
+    case 'eraser':case 'move':setTool(a);break;
+    case 'more':more();break;
+    case 'undo':if(undoStack.length){redo.push(marks);marks=undoStack.pop();analysis=issue=null;render()}break;
+    case 'redo':if(redo.length){undoStack.push(marks);marks=redo.pop();analysis=issue=null;render()}break;
+    case 'trash':edit([]);break;
+    case 'score':evaluate();break;
+    case 'shuffle':shuffle();break;
+  }
+});
+// One captured pointer produces one stroke, even outside the canvas.
+// A short weighted smoother keeps endpoints and removes hand jitter.
+function smooth(p){
+  if(p.length<3)return p;
+  for(let pass=0;pass<2;pass++){
+    p=p.map((v,i)=>i===0||i===p.length-1?v:point(
+      (p[i-1].x+2*v.x+p[i+1].x)/4,(p[i-1].y+2*v.y+p[i+1].y)/4
+    ));
+  }
+  return p;
+}
+let pointer=null,start,pan,dragged,raf;
+function pos(e){
+  const r=canvas.getBoundingClientRect();
+  return point(clamp(camera.x+(e.clientX-r.left)*W/r.width/camera.z,0,W),
+               clamp(camera.y+(e.clientY-r.top)*H/r.height/camera.z,0,H));
+}
+function schedule(){
+  if(!raf)raf=requestAnimationFrame(()=>{raf=null;paint()});
+}
+function collect(e){
+  const p=pos(e);
+  if(dist(p,start)>13)dragged=true;
+  if(pan){
+    const r=canvas.getBoundingClientRect();
+    camera.x=clamp(pan.x-(e.clientX-pan.cx)*W/r.width/camera.z,0,W-W/camera.z);
+    camera.y=clamp(pan.y-(e.clientY-pan.cy)*H/r.height/camera.z,0,H-H/camera.z);
+  }else if(live?.points&&dist(p,live.points[live.points.length-1])>=2)live.points.push(p);
+}
+canvas.addEventListener('pointerdown',e=>{
+  if(pointer!==null||e.button!==0)return;
+  pointer=e.pointerId;start=pos(e);dragged=false;
+  canvas.setPointerCapture(pointer);
+  const drawing=stage===2&&!shown;
+  pan=camera.z>1&&(!drawing||tool==='move')?{...camera,cx:e.clientX,cy:e.clientY}:null;
+  if(!drawing||pan)return;
+  issue=null;
+  if(tool!=='eraser'&&tool.length>1)live={type:tool,level,points:[start]};
+});
+canvas.addEventListener('pointermove',e=>{
+  if(e.pointerId!==pointer)return;
+  for(const ev of e.getCoalescedEvents?.()||[])collect(ev);
+  collect(e);schedule();
+});
+canvas.addEventListener('pointerup',e=>{
+  if(e.pointerId!==pointer)return;
+  collect(e);pointer=null;
+  if(stage!==2||shown||pan){
+    if(dragged||shown)return;
+    const o=f.sites.find(o=>o.tag&&stage===0&&Math.abs(o.x-start.x)<68&&start.y>o.y-70&&start.y<o.y+20)
+      ||f.sites.slice().sort((a,b)=>dist(a,start)-dist(b,start))[0];
+    if(dist(o,start)>90)return;
+    if(o.tag&&stage===0)choose(f.abc.indexOf(o));
+    else{selection=selection===o?null:o;render()}
+    return;
+  }
+  if(tool==='eraser'){
+    const i=marks.map(m=>m.points?sample(m.points,8).some(o=>dist(o,start)<31):dist(m,start)<45).lastIndexOf(true);
+    if(i>=0)edit(marks.filter((_,j)=>j!==i));
+  }else if(tool.length===1){
+    edit([...marks.filter(m=>m.type!==tool),{type:tool,...start}]);
+  }else if(live){
+    const m=live;live=null;delete m.ready;delete m.width;
+    if(m.points.length<2||Weather.length(m.points)<15){paint();return}
+    m.points=smooth(m.points);
+    if(m.type==='iso'&&Weather.length(m.points)>140&&dist(m.points[0],m.points[m.points.length-1])<42)m.points.push(m.points[0]);
+    edit([...marks,m]);
+  }
+});
+function cancelPointer(e){if(e.pointerId===pointer){pointer=live=null;paint()}}
+canvas.addEventListener('pointercancel',cancelPointer);
+canvas.addEventListener('lostpointercapture',cancelPointer);
+window.addEventListener('resize',schedule);
+loadCase('high');
+</script>
+</body></html>
