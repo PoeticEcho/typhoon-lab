@@ -6,7 +6,8 @@ import { runInNewContext } from 'node:vm';
 // Run the exact offline model shipped to a phone. There is no second data set.
 const page = readFileSync(new URL('../public/weather-forecast/index.html', import.meta.url), 'utf8');
 const [, source] = page.match(/<script id="weather-model">([\s\S]*?)<\/script>/);
-const { keys, make, W, H, compare, dist } = runInNewContext(source + '\nWeather');
+const Weather = runInNewContext(source + '\nWeather');
+const { keys, make, W, H, compare, dist } = Weather;
 const edge = ({x,y}) => x===0 || x===W || y===0 || y===H;
 function seeded(seed) {
   return () => (seed = seed * 16807 % 2147483647) / 2147483647;
@@ -79,5 +80,54 @@ test('Weather map / tracing accepts either direction but rejects blanks, fragmen
       assert.ok(!compare(points,[{points:points.slice(0,8)}]).ok);
       assert.ok(!compare(points,[{points:[{x:0,y:0},{x:W,y:H},{x:W,y:0}]}]).ok);
     }
+  }
+});
+
+test('Playground / moving centres preserves extrema and all pressure labels', () => {
+  for (const [high,low] of [
+    [{x:102,y:433},{x:726,y:210}],
+    [{x:408,y:388},{x:700,y:492}],
+    [{x:438,y:101},{x:453,y:525}],
+  ]) {
+    for (const diff of [12,20,28,36]) {
+      const m = Weather.windModel(high,low,diff);
+      assert.equal(m.p(high.x,high.y)-m.p(low.x,low.y),diff);
+      assert.ok(m.wind(high.x,high.y).power < .0001);
+      assert.ok(m.wind(low.x,low.y).power < .0001);
+      for (const {level,points} of m.lines) {
+        assert.equal(level%4,0);
+        assert.ok(points.every(p=>Math.abs(m.p(p.x,p.y)-level)<.03));
+      }
+    }
+  }
+});
+
+test('Playground / pressure, flow reversal and calm city missions are attainable', () => {
+  const city = Weather.seoul;
+  const west = {x:170,y:395};
+  const east = {x:682,y:2*city.y-395};
+  const weak = Weather.windModel(west,east,12).local;
+  const strong = Weather.windModel(west,east,28).local;
+  assert.ok(weak.power<.085 && strong.power>=.085);
+  assert.equal(strong.from,'북서');
+  const reversed = Weather.windModel(east,west,28).local;
+  assert.equal(reversed.from,'남동');
+  assert.ok(Math.abs(strong.u+reversed.u)+Math.abs(strong.v+reversed.v)<1e-8);
+  assert.ok(Weather.windModel(city,west,28).local.power < .015);
+});
+
+test('Playground / cloud forms before rain and the wet slope follows the wind', () => {
+  const {cloudModel} = Weather;
+  assert.equal(cloudModel(35,55,1).sky,'맑음');
+  assert.equal(cloudModel(55,60,1).sky,'구름');
+  assert.equal(cloudModel(90,60,1).sky,'비');
+  assert.equal(cloudModel(90,60,1).side,'왼쪽');
+  assert.equal(cloudModel(90,60,-1).side,'오른쪽');
+  for(let h=15;h<=95;h+=5) for(let water=5;water<=95;water+=5){
+    const m=cloudModel(water,h,1);
+    assert.ok(m.cloud>=0 && m.cloud<=1 && m.rain>=0 && m.rain<=1);
+    assert.ok(!m.rain || m.cloud>0);
+    assert.ok(m.rain>=cloudModel(water-5,h,1).rain);
+    assert.ok(m.rain>=cloudModel(water,h-5,1).rain);
   }
 });

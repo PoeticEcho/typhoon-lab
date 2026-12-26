@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ebf6ff">
-<title>날씨 탐정단 · 어린이 일기도 교실</title>
+<title>날씨 놀이터 · 일기도 탐정과 기상 실험</title>
 <meta name="description" content="동북아시아의 사계절 일기도를 읽고 기압과 바람을 비교해 등압선과 전선을 직접 그려 보세요.">
 <style>
 :root{--ink:#173359;--muted:#526985;--blue:#205ce3;--tint:#edf5ff;--line:#dce7f3;--good:#08785d;--bad:#a44113;--paper:white;--shadow:0 5px 0 #d8e7f5,0 12px 30px #285fa20b}
@@ -200,6 +200,96 @@ dialog .choices button>span:last-child{margin-left:auto;font-size:14px;color:#18
 @media(max-width:385px){
   .observe button{font-size:12px}
 }
+/* Independent play areas share the original observation board. */
+#areas{display:flex;gap:6px;align-items:center}
+#areas button{color:#526985;font-size:16px;position:relative}
+#areas button[aria-pressed=true]{background:#e8f1ff;color:#1652d2}
+#areas [data-area=wind][aria-pressed=true]{background:#d7f8f3;color:#006656}
+#areas [data-area=cloud][aria-pressed=true]{background:#ede9ff;color:#613ec9}
+#lab{margin-top:24px;--accent:#047766;--soft:#ddf7f1}
+#lab.violet{--accent:#6543ce;--soft:#f0ecff}
+#lab button.primary{background:var(--accent);box-shadow:none}
+#lab .mapTop button{font-size:14px}
+#lab .mapTop h2{color:var(--accent)}
+#world{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#world.wind{touch-action:none;cursor:grab}
+#world.wind:active{cursor:grabbing}
+#readings{display:grid;grid-template-columns:repeat(3,1fr);padding:14px 5px}
+#readings div{text-align:center;display:grid;gap:2px;font-size:14px;color:var(--muted);font-weight:650}
+#readings div+div{border-left:1px solid var(--line)}
+#readings b{font-size:21px;color:var(--ink)}
+.panel{padding:20px}
+#controls p{font-size:15px;margin:0 0 14px;color:#465c76}
+#controls .row{margin-bottom:10px}
+#controls button{border:1px solid var(--line);font-size:15px;border-radius:12px;padding:0 6px;background:#f6f9fe}
+#controls button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:var(--soft)}
+#controls button[data-pick="H"]{color:#155ce5}
+#controls button[data-pick="L"]{color:#d42440}
+#controls button[data-pick="H"][aria-pressed=true]{border:2px solid #155ce5;background:#edf4ff}
+#controls button[data-pick="L"][aria-pressed=true]{border:2px solid #d42440;background:#fff2ef}
+#controls label{display:flex;align-items:center;justify-content:space-between;font-weight:750;font-size:16px}
+#controls output{font-size:15px;color:var(--accent);font-weight:800}
+#controls input{width:100%;margin:0;min-height:39px;accent-color:var(--accent);cursor:pointer}
+#experiment{border-top:1px solid var(--line);margin-top:12px;padding-top:14px}
+#experiment h3{font-size:21px;margin-bottom:7px}
+#experiment p{font-size:15px;color:#385575}
+#experiment .labStatus{display:flex;align-items:center;justify-content:space-between;color:var(--accent);font-weight:800;margin-bottom:9px}
+#experiment .labStatus span{letter-spacing:3px;color:#687c97;font-size:22px}
+#experiment em{font-style:normal;color:#efa618}
+#experiment .choices{margin-top:12px}
+#experiment .choices button{font-size:15px;min-height:46px}
+#experiment .note{margin-top:10px;padding:10px 14px}
+#experiment .next{margin-top:10px}
+#experiment .plain{width:100%;margin-top:8px}
+@media(max-width:1000px){
+ #areas button{font-size:15px;padding-inline:9px}
+ .actions .wide{display:none}
+}
+@media(max-width:890px){
+ header .wrap{flex-wrap:wrap;height:auto;padding:5px 0 7px}
+ #areas{order:3;width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:2px}
+ #areas button{font-size:14px;min-height:42px;gap:5px;padding:0 2px}
+ #areas button svg,#areas button [data-icon]{width:18px;height:18px}
+ #lab{margin-top:12px}
+ .panel{padding:13px 15px 17px}
+ #lab .mapTop button{font-size:13px;padding:0 9px;min-height:39px}
+ #lab .mapTop button svg,#lab .mapTop button [data-icon]{width:16px;height:16px}
+ #readings{padding:8px 0}#readings div{font-size:12px}#readings b{font-size:16px}
+ #controls p{margin-bottom:9px;font-size:14px}
+ #experiment{margin-top:6px;padding-top:8px}
+ #experiment h3{font-size:19px}
+ #experiment .labStatus{font-size:14px;margin-bottom:4px}
+ #experiment .choices{gap:5px}
+ #experiment .choices button{font-size:14px}
+ #controls label{font-size:15px}
+ #controls .row{gap:7px;margin-bottom:7px}
+}
+@media(max-width:380px){
+ #areas button{font-size:13px;gap:3px}
+ #lab .mapTop button{padding:0 7px}
+ #lab .mapTop h2{font-size:16px}
+ #lab #reset [data-icon]{display:none}
+ #readings b{font-size:15px}
+ .panel{padding:11px}
+}
+
+#compare{display:flex;align-items:center;background:var(--soft);padding:10px 18px;gap:7px}
+#compare>div{flex:1;font-size:14px;color:#35526d}
+#compare strong{color:var(--accent);margin-right:9px}
+#compare button{font-size:14px;padding-inline:10px}
+#compare button:last-child{padding:0 5px}
+#controls input[type=range]{appearance:none;-webkit-appearance:none;display:block;min-height:42px;background:transparent}
+#controls input::-webkit-slider-runnable-track{height:9px;background:linear-gradient(90deg,var(--soft),var(--accent));border-radius:15px}
+#controls input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:26px;height:26px;border:4px solid white;margin-top:-9px;background:var(--accent);border-radius:50%;box-shadow:0 1px 5px #143d68a8}
+#controls input:focus-visible{outline:2px solid var(--accent)}
+@media(max-width:590px){
+  #compare{padding:6px 10px;gap:3px}
+  #compare>div{font-size:12px}
+  #compare strong{display:block}
+  #compare button{font-size:13px;min-height:39px}
+  #controls p{font-size:13px;margin-bottom:7px}
+  #controls input[type=range]{min-height:36px}
+}
 </style>
 </head>
 <body>
@@ -250,11 +340,17 @@ dialog .choices button>span:last-child{margin-left:auto;font-size:14px;color:#18
  <symbol id="winter" viewBox="0 0 32 32"><path stroke="#3fa8ed" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M16 2v28M4 9l24 14M4 23 28 9M12 5l4 4 4-4M12 27l4-4 4 4M4 14l6-1-2-6M8 25l2-6-6-1M28 14l-6-1 2-6M24 25l-2-6 6-1"/></symbol>
 </defs></svg>
 <header><div class="wrap">
- <h1><svg aria-hidden="true"><use href="#logo"/></svg>날씨 탐정단</h1>
+ <h1><svg aria-hidden="true"><use href="#logo"/></svg>날씨 놀이터</h1>
+ <div id="areas" role="group" aria-label="놀이 선택">
+  <button data-area="map" aria-pressed="true"><span data-icon="map"></span>일기도 탐정</button>
+  <button data-area="wind" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h11a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M4 16h10a3 3 0 1 1-3 3" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>바람 실험실</button>
+  <button data-area="cloud" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16a4 4 0 0 1 0-8 6 6 0 0 1 12 0 4 4 0 0 1 0 8ZM9 19l-1 2m8-2-1 2" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" fill="none"/></svg>구름 공장</button>
+ </div>
  <div class="actions"><button id="badges" aria-label="내 배지 보기"><span data-icon="medal"></span><span class="wide">내 배지</span><b id="total">0/6</b></button>
  <button id="help" aria-label="도움말"><span data-icon="help"></span><span class="wide">도움말</span></button></div>
 </div></header>
 <main class="wrap">
+ <div id="study">
  <nav aria-label="계절과 문제 선택">
   <div id="seasons"></div>
   <button id="cases" aria-label="여섯 가지 연습 문제 선택"><span data-icon="grid"></span><span class="wide">문제 선택</span></button>
@@ -283,7 +379,29 @@ dialog .choices button>span:last-child{margin-left:auto;font-size:14px;color:#18
    <div id="task" aria-live="polite"></div>
   </section>
  </div>
- <footer><span>동북아시아 · 학습용 모의 관측 자료</span><button id="sources">자료와 학습 원리 <span data-icon="arrow"></span></button></footer>
+ </div>
+ <section id="lab" class="workspace" aria-label="날씨 실험" hidden>
+  <div class="card board">
+   <div class="mapTop">
+    <h2 id="labTitle"></h2>
+    <button id="motion" class="plain">멈춤</button>
+    <button id="reset" class="plain"><span data-icon="retry"></span>처음으로</button>
+   </div>
+   <canvas id="world" width="960" height="660" role="img" aria-label="날씨 실험 모형"></canvas>
+   <div id="readings"></div>
+   <div id="compare" aria-label="실험 노트">
+    <div><strong>실험 노트</strong><span id="memory">지금 날씨를 남기고 비교해요.</span></div>
+    <button class="plain" data-lab="save">기록하기</button>
+    <button class="plain" data-lab="exchange" hidden>바꿔 보기</button>
+    <button data-lab="clear" aria-label="이 실험 기록 지우기" hidden><span data-icon="x"></span></button>
+   </div>
+  </div>
+  <div class="card panel">
+    <div id="controls"></div>
+    <div id="experiment" aria-live="polite"></div>
+  </div>
+ </section>
+ <footer><span id="caption">동북아시아 · 학습용 모의 관측 자료</span><button id="sources">자료와 학습 원리 <span data-icon="arrow"></span></button></footer>
 </main>
 <dialog id="modal"><div id="modalBody"></div><button id="close" aria-label="닫기"><span data-icon="x"></span></button></dialog>
 <script id="weather-model">
@@ -497,7 +615,38 @@ const Weather = (() => {
     const ok=coverage>=.79&&precision>=.79&&ratio<1.85&&ratio>.61;
     return {ok,coverage,precision,ratio,miss:missing[Math.floor(missing.length/2)],error:errors[Math.floor(errors.length/2)]};
   }
-  return {W,H,keys,names,dist,clamp,point,make,length,sample,compare};
+  // Two smooth extrema. The pressure at each centre stays fixed when the
+  // handles move. Distances are measured on the teaching map, not in km.
+  const seoul=llPoint(126.98,37.57);
+  function llPoint(lon,lat){
+    const north=y=>Math.log(Math.tan(PI/4+y*PI/360))*5400/PI;
+    return point((lon-113)*30,north(46)-north(lat));
+  }
+  function windModel(high,low,contrast){
+    const square=(x,y,o)=>(x-o.x)**2+(y-o.y)**2;
+    const p=(x,y)=>{
+      const h=square(x,y,high),l=square(x,y,low);
+      return 1012+contrast*.5*(l-h)/(l+h);
+    };
+    function wind(x,y){
+      const gx=(p(x+1,y)-p(x-1,y))/2,gy=(p(x,y+1)-p(x,y-1))/2;
+      const u=gy-.34*gx,v=-gx-.34*gy;
+      const power=hypot(u,v), angle=Math.atan2(v,u);
+      const from=['서','북서','북','북동','동','남동','남','남서'][(round(angle*4/PI)+8)%8];
+      return {u,v,power,angle,from};
+    }
+    return {p,wind,local:wind(seoul.x,seoul.y),lines:contours(p).filter(l=>l.length>10)};
+  }
+  // Qualitative orographic lift. A moisture-dependent cloud base and
+  // a second illustrative threshold distinguish cloud from precipitation.
+  function cloudModel(moisture,height,direction){
+    const lift=height-(105-1.08*moisture);
+    const cloud=clamp(lift/27,0,1);
+    const rain=clamp((lift-24)/36,0,1);
+    return {cloud,rain,side:direction===1?'왼쪽':'오른쪽',
+      sky:rain>0?'비':cloud>0?'구름':'맑음'};
+  }
+  return {seoul,llPoint,windModel,cloudModel,W,H,keys,names,dist,clamp,point,make,length,sample,compare};
 })();
 </script>
 <script>
@@ -564,16 +713,30 @@ function geography(){
   ctx.fillStyle='#c9e8fb';ctx.fillRect(0,0,W,H);
   ctx.fillStyle='#fff9e9';ctx.strokeStyle='#89adbb';ctx.lineWidth=1.65;
   ctx.fill(coast);ctx.stroke(coast);
-  const merc=lat=>Math.log(Math.tan(Math.PI/4+lat*Math.PI/360))*5400/Math.PI;
-  const ll=(lon,lat)=>point((lon-113)*30,merc(46)-merc(lat));
   for(let lat=30;lat<=45;lat+=5)path([ll(113,lat),ll(145,lat)],'#6d9abb55',1.5,[6,7]);
   for(let lon=115;lon<=145;lon+=5)path([ll(lon,46),ll(lon,27)],'#6d9abb55',1.5,[6,7]);
-  for(const [s,lon,lat] of [['중 국',116.7,36.2],['한반도',127.7,38.9],['일 본',137.3,36.1],['동 해',134.1,39.8],['서 해',124.1,35.4]]){
-    const v=ll(lon,lat);
-    const spot=[0,26,-26,48,-48].map(dy=>point(v.x,v.y+dy)).find(p=>
-      (shown||f.sites.every(o=>Math.abs(p.x-o.x)>91||Math.abs(p.y-o.y+13)>46))&&
-      (!shown||f.centers.every(o=>dist(o,p)>85)));
-    if(spot)textAt(s,spot.x,spot.y,s.endsWith('해')?21:25,'#5d7e94',3);
+}
+// Candidate positions stay on the same peninsula, island group or sea.
+// Place names are kept clear of station readings and pressure labels.
+const ll=Weather.llPoint;
+const regions=[
+  ['중 국',[[116.7,36.2],[115.2,35.1],[116.4,38.4],[117.5,34.1],[115.4,32.8],[118.6,40.4],[119.6,42.1]]],
+  ['한반도',[[127.7,38.9],[127.6,37.5],[126.4,39.9],[128.1,36.3],[128.6,40.8],[127.5,35.4]]],
+  ['일 본',[[137.3,36.1],[138.7,35.6],[139.8,36.7],[140.5,38.8],[135.3,35.1],[140.6,40.2],[133.6,34.2]]],
+  ['동 해',[[134.1,39.8],[133.1,38.4],[135.9,40.2],[135.3,37.4]]],
+  ['서 해',[[124.1,35.4],[123.5,34.4],[124.4,36.5]]]
+];
+function placeNames(blocked,lines){
+  const curves=lines.flatMap(l=>sample(l.points,17));
+  for(const [name,locations] of regions){
+    const places=locations.map(([lon,lat])=>ll(lon,lat)).filter(p=>
+      blocked.every(o=>Math.abs(p.x-o.x)>(small?104:87)||Math.abs(p.y-o.y)>(small?39:33)));
+    const clear=places.find(p=>curves.every(o=>Math.abs(p.x-o.x)>36||Math.abs(p.y-o.y)>13));
+    const spot=clear||places[0];
+    if(spot){
+      textAt(name,spot.x,spot.y,name.endsWith('해')?21:25,'#55768c',5);
+      blocked.push(spot);
+    }
   }
 }
 function drawFront({type,points},width){
@@ -669,6 +832,7 @@ function annotated(lines,obstacles,answer){
     textAt(l.level,x,y,size,answer?'white':'#295578');
     blocked.push(best);
   }
+  return blocked;
 }
 // Cache the map while a pen moves. Only the active stroke changes per frame.
 const background=document.createElement('canvas');
@@ -705,7 +869,9 @@ function paint(){
       if(!shown)textAt(layer==='p'?round(o.p):o.t+'°',o.x,o.y+58,small?27:23,ink,7);
     }else site(o,stage===0&&!shown);
   }
-  if(layer==='p'||shown)annotated(lines,obstacles,shown);
+  const blocked=layer==='p'||shown?annotated(lines,obstacles,shown):obstacles;
+  if(obs&&layer==='t')for(const o of f.sites)blocked.push(point(o.x,o.y-47));
+  placeNames(blocked,lines);
   if(user&&(stage>=2||shown)){
     ctx.globalAlpha=shown ? .67 : 1;
     for(const m of marks)drawMark(m);
@@ -1165,5 +1331,472 @@ canvas.addEventListener('pointercancel',cancelPointer);
 canvas.addEventListener('lostpointercapture',cancelPointer);
 window.addEventListener('resize',schedule);
 loadCase('high');
+
+// Weather playground. Its two scenes never replace a learner's worksheet.
+(() => {
+  const world=$('world'),g=world.getContext('2d');
+  const {PI,cos,sin,abs,hypot}=Math, tau=2*PI, city=Weather.seoul;
+  const art=document.createElement('canvas');
+  const bg=art.getContext('2d');
+  const places=[point(170,395),point(682,city.y*2-395)];
+  const defaults=()=>({H:{...places[0]},L:{...places[1]},contrast:12,pick:'H',moisture:35,height:55,direction:1});
+  const notes={};
+  const variables=()=>isWind()?['H','L','contrast','pick']:['moisture','height','direction'];
+  function snapshot(){
+    const values={};
+    for(const k of variables())values[k]=typeof s[k]==='object'?{...s[k]}:s[k];
+    const [,second,third]=Array.from($('readings').querySelectorAll('b'),b=>b.textContent);
+    const description=isWind()?'기압 차 '+s.contrast+' hPa · '+second+' · '+third:
+      '수증기 '+s.moisture+' · 산 '+s.height+' · '+(model.rain>0?third+' 비':second);
+    return {values,description};
+  }
+  function notebook(){
+    const saved=notes[mode];
+    $('memory').textContent=saved?saved.description:'지금 날씨를 남기고 비교해요.';
+    for(const b of $('compare').querySelectorAll('button'))b.hidden=(b.dataset.lab==='save')===!!saved;
+  }
+  const storeKey='weather-forecast.play.v1';
+  let stars=new Set();
+  try{stars=new Set(JSON.parse(localStorage.getItem(storeKey)||'[]').filter(k=>/^(wind|cloud)[012]$/.test(k)))}catch{}
+  const tabs=['map','wind','cloud'];
+  let mode='map',s=defaults(),model,sceneTime=0,prev=0,frameId,dirty=true;
+  let paused=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let pointer=null,offset,active,tip=false,question=false,mistake=false,won=false,previousReady;
+  const isWind=()=>mode==='wind';
+  const playHelp=$('help').onclick,studySources=$('sources').onclick,studyBadges=$('badges').onclick;
+  function shape(c,d,fill,stroke,width=2){
+    const p=new Path2D(d);
+    if(fill){c.fillStyle=fill;c.fill(p)}
+    if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke(p)}
+  }
+  function circle(c,x,y,r,fill,stroke,width=3){
+    c.beginPath();c.arc(x,y,r,0,tau);
+    if(fill){c.fillStyle=fill;c.fill()}
+    if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke()}
+  }
+  function label(c,txt,x,y,size,color,outline=0){
+    c.textAlign='center';c.textBaseline='middle';
+    c.font='bold '+size+'px Arial, "Noto Sans CJK KR", sans-serif';
+    c.lineJoin='round';
+    if(outline){c.strokeStyle='#fffffff2';c.lineWidth=outline;c.strokeText(txt,x,y)}
+    c.fillStyle=color;c.fillText(txt,x,y);
+  }
+  function gradient(c,a,b,top,bottom){
+    const f=c.createLinearGradient(0,a,0,b);
+    f.addColorStop(0,top);f.addColorStop(1,bottom);return f;
+  }
+  function arrow(c,x,y,a,len,color){
+    c.save();c.translate(x,y);c.rotate(a);c.scale(len/44,len/44);
+    c.strokeStyle=color;c.lineWidth=5;c.lineCap='round';c.lineJoin='round';
+    c.beginPath();c.moveTo(-22,0);c.lineTo(22,0);c.moveTo(9,-11);c.lineTo(22,0);c.lineTo(9,11);c.stroke();c.restore();
+  }
+  const particles=Array.from({length:210},(_,i)=>({x:i*233.3%W,y:i*151.9%H,t:i*43%170/100}));
+  function windMap(c){
+    c.fillStyle='#bce7fb';c.fillRect(0,0,W,H);
+    c.fillStyle='#f9f8db';c.fill(coast);c.strokeStyle='#7ea9ac';c.lineWidth=2;c.stroke(coast);
+    for(let y=50;y<H;y+=83)for(let x=52;x<W;x+=96){
+      const v=model.wind(x,y);
+      if(v.power>.004)arrow(c,x,y,v.angle,clamp(27+v.power*240,31,52),'#007f79c0');
+    }
+    const occupied=[s.H,s.L,city];
+    for(const l of model.lines){
+      const pts=l.points;c.beginPath();c.moveTo(pts[0].x,pts[0].y);
+      for(const p of pts)c.lineTo(p.x,p.y);
+      c.strokeStyle='#254b78b8';c.lineWidth=l.level%20===0?3.8:2.6;c.stroke();
+      const spot=pts.find(p=>p.y>32&&p.y<H-32&&p.x>58&&p.x<W-58&&
+        occupied.every(o=>Math.hypot((o.x-p.x)/119,(o.y-p.y)/103)>1));
+      if(spot){
+        label(c,l.level,spot.x,spot.y,29,'#1e506f',9);
+        occupied.push(spot);
+      }
+    }
+
+  }
+  function breezes(dt){
+    if(!paused){
+      g.lineCap='round';g.lineWidth=4.6;
+      for(const v of particles){
+        const w=model.wind(v.x,v.y);
+        v.t+=dt;
+        if(v.t>1.7||v.x<0||v.x>W||v.y<0||v.y>H){
+          v.x=Math.random()*W;v.y=Math.random()*H;v.t=0;continue;
+        }
+        const k=Math.min(1450,200/(w.power+.0001)),dx=w.u*k,dy=w.v*k;
+        v.x+=dx*dt;v.y+=dy*dt;
+        g.globalAlpha=.76*sin(PI*v.t/1.7);
+        g.strokeStyle='#008b92';g.beginPath();g.moveTo(v.x-dx*.17,v.y-dy*.17);g.lineTo(v.x,v.y);g.stroke();
+      }
+      g.globalAlpha=1;
+    }
+    const nearby=dist(s.H,city)<100||dist(s.L,city)<100;
+    if(!nearby){
+      circle(g,city.x,city.y,27,'white','#1e3d6a',4);
+      if(model.local.power>.008)arrow(g,city.x,city.y,model.local.angle,32,'#163763');
+      else circle(g,city.x,city.y,7,ink);
+      label(g,'서울',city.x,city.y+52,30,ink,9);
+    }
+    for(const type of ['H','L']){
+      const p=s[type],color=colors[type];
+      if(type===s.pick)circle(g,p.x,p.y,55,null,color,4);
+      circle(g,p.x,p.y,45,color,'#fff',6);
+      label(g,labels[type],p.x,p.y,47,'white');
+      label(g,round(model.p(p.x,p.y)),p.x,p.y+77,31,ink,9);
+    }
+    if(nearby){
+      const near=dist(s.H,city)<100?s.H:s.L;
+      const side=near.x>city.x?-1:1;
+      label(g,'서울',city.x+side*99,city.y,29,ink,9);
+      circle(g,city.x,city.y,6,'#ffd844','#17396c',3);
+    }
+  }
+
+  // Cross section of an island. The cloud and the rain follow the upwind slope.
+  const peak=()=>400-s.height*2.45;
+  const landY=x=>{
+    const t=clamp((x-98)/764,0,1);
+    return 552-(552-peak())*sin(t*PI)**2;
+  };
+  function tree(c,x,y,k){
+    c.save();c.translate(x,y);c.scale(k,k);
+    shape(c,'M-5 0V-28H5V0Z','#80513c');
+    shape(c,'M0 -86L-21 -48H-12L-29 -19Q0 -10 29 -19L12 -48H21Z','#187762');
+    shape(c,'M0 -86L-21 -48H-12L-29 -19L0 -15Z','#39a565');
+    c.restore();
+  }
+  function village(c,x,y,k){
+    c.save();c.translate(x,y);c.scale(k,k);
+    shape(c,'M-30 0V-40L0 -68L30 -40V0Z','#fff2c7');
+    shape(c,'M-38 -37L0 -74L38 -37H29L0 -60L-29 -37Z','#e16146');
+    shape(c,'M-13 0V-24H1V0ZM9 -32H22V-18H9Z','#578398');
+    c.restore();
+  }
+  function mountain(c){
+    c.fillStyle=gradient(c,0,560,'#69c8ff','#effdff');c.fillRect(0,0,W,H);
+    c.fillStyle=gradient(c,514,660,'#51c8e2','#238aca');c.fillRect(0,514,W,146);
+    const xSun=s.direction===1?827:133;
+    c.save();c.translate(xSun,100);
+    for(let i=0;i<12;i++){
+      c.rotate(PI/6);shape(c,'M0 -63V-80',null,'#fff19a',8);
+    }
+    circle(c,0,0,51,gradient(c,-50,50,'#ffed7d','#ffb72e'),'#fffaad',4);
+    circle(c,-18,-4,4,'#73512d');circle(c,18,-4,4,'#73512d');
+    shape(c,'M-9 8Q0 22 9 8',null,'#73512d',4);c.restore();
+    shape(c,'M0 497Q79 406 202 466Q309 351 430 478Q590 364 701 472Q850 383 960 485V514H0Z','#86c8bb');
+    shape(c,'M0 504Q116 446 232 495Q403 398 650 490Q850 446 960 506V515H0Z','#5bb7aa');
+    for(let i=0;i<44;i++){
+      const x=(i*181)%960,y=526+(i*43)%125;
+      shape(c,'M'+x+' '+y+'q8 6 16 0t16 0',null,'#b7f4f5',3);
+    }
+    let d='M60 561';
+    for(let x=98;x<=862;x+=4)d+='L'+x+' '+landY(x);
+    d+='L900 561Z';
+    c.lineJoin='round';
+    shape(c,d,gradient(c,peak(),556,'#9cd65d','#41995d'),'#d9f899',8);
+    c.save();c.clip(new Path2D(d));
+    shape(c,'M478 '+peak()+' Q544 311 486 380T640 560H926V81H480Z','#287f674d');
+    shape(c,'M120 566Q203 442 347 462T617 467T875 551V581H120Z','#80c557');
+    c.restore();
+    for(const x of [212,248,286,315,650,678,712,748])tree(c,x,landY(x)+16,.54+x%13*.02);
+    shape(c,'M44 566Q140 539 227 552Q326 503 440 529T734 543Q833 534 916 566Q471 602 44 566Z','#ffdc8f');
+    shape(c,'M82 556Q174 497 303 517Q401 435 540 521Q738 478 880 554Q533 583 82 556Z','#6fbe54');
+    for(const x of [193,294,636,754])village(c,x,x===294?525:546,x===636?1.05:.77);
+    for(const x of [143,245,352,575,698,802])tree(c,x,x===352?514:553,.75+x%7*.06);
+    for(const [x,name] of [[233,'왼쪽 마을'],[725,'오른쪽 마을']])label(c,name,x,608,31,'#114378',9);
+  }
+  function puff(x,y,k,shade){
+    g.save();g.translate(x,y);g.scale(k,k);
+    const d='M-102 28C-151 28 -151 -35 -95 -37C-82 -87 -20 -82 -7 -52C26 -114 103 -77 98 -34C164 -34 160 28 120 28Z';
+    shape(g,d,gradient(g,-72,28,'#fff',shade>0?'#aac4dd':'#dcf5ff'),'#ffffff',4);
+    g.restore();
+  }
+  function weather(){
+    const dir=s.direction,t=sceneTime,cy=peak(),cx=480-dir*112;
+    const yBase=cy+3;
+    const curve=x=>landY(x)-140;
+    g.save();g.lineWidth=5;g.strokeStyle='#ffffffda';g.lineCap='round';g.setLineDash([12,18]);g.lineDashOffset=-dir*t*40;
+    g.beginPath();
+    for(let x=28;x<=932;x+=4)g.lineTo(x,curve(x));
+    g.stroke();g.restore();
+    for(let i=0;i<6;i++){
+      let x=40+(i*146+((t*72)%146))%876;
+      if(dir<0)x=960-x;
+      const a=Math.atan2(curve(x+3)-curve(x-3),6)+(dir<0?PI:0);
+      arrow(g,x,curve(x),a,44,'#126bb4');
+    }
+    if(model.cloud>0){
+      if(model.rain>0)for(let i=0;i<Math.ceil(85*model.rain);i++){
+        const x=cx+((i*41.3)%202-101)*dir;
+        const y=yBase+19+((i*.23+t*(1.1+i%3*.18))%1)*Math.max(0,landY(x)-yBase-32);
+        if(y>landY(x)-14)continue;
+        g.strokeStyle='#216fc5';g.lineWidth=4;g.beginPath();g.moveTo(x,y);g.lineTo(x-3*dir,y+10);g.stroke();
+      }
+      puff(cx+6*sin(t*2),yBase,.42+.65*model.cloud,model.rain);
+      if(model.cloud>.48)puff(cx-dir*109, yBase+18,.45+model.cloud*.21,model.rain);
+    }
+    const up=dir===1?165:795,down=960-up;
+    label(g,'올라가며 식어요',up,295,31,'#105c9d',9);
+    label(g,'내려가며 따뜻해져요',down,295,30,'#995220',9);
+    for(const x of [392,530]){
+      const y=468;
+      shape(g,'M'+x+' '+y+'v54',null,'#fffdf2',8);
+      g.save();g.translate(x,y);g.rotate(t*dir*2.5);
+      for(const col of ['#ef7267','#ffcc46','#52accb','#fff']){
+        g.rotate(PI/2);shape(g,'M0 0L-9 -36L9 -25Z',col);
+      }
+      circle(g,0,0,6,'#275975');g.restore();
+    }
+  }
+
+  // Each discovery requires a change in the experiment and an explanation.
+  const tasks={
+    wind:[
+      {title:'서울에 센 바람을 보내요',instruction:'기압 차를 키워 서울의 바람을 ‘강함’으로 바꿔 보세요.',hint:'처음 위치에서 기압 차를 28 hPa까지 올려 봐요.',
+       ready:()=>s.contrast>=28&&model.local.power>=.085,
+       ask:'같은 거리에서 기압 차를 키우면 왜 바람이 강해질까요?',
+       choices:['공기를 미는 힘이 커져요','공기를 미는 힘이 사라져요'],right:0,
+       why:'같은 거리에서 기압 차이가 커지면 공기를 미는 힘도 커져요. 4 hPa 간격의 선이 촘촘해지는지 살펴보세요.'},
+      {title:'바람을 반대로 돌려요',instruction:'고기압과 저기압을 바꿔 서울에서 북서쪽 ↖ 으로 바람을 보내요.',hint:'처음으로 돌아가 ‘자리 바꾸기’를 눌러 봐요.',
+       ready:()=>model.local.from==='남동'&&model.local.power>.008,
+       ask:'북서쪽으로 가는 바람은 어디에서 왔나요?',
+       choices:['북서쪽에서 왔어요','남동쪽에서 왔어요'],right:1,
+       why:'바람 이름은 불어오는 쪽으로 정해요. 남동쪽에서 북서쪽으로 부는 바람은 남동풍이에요.'},
+      {title:'고기압 한가운데로',instruction:'‘고’를 서울에 놓고 바람이 잔잔해지는지 관찰해요.',hint:'고기압을 선택한 뒤 ‘서울에 놓기’를 눌러도 돼요.',
+       ready:()=>dist(s.H,city)<38&&model.local.power<.015,
+       ask:'고기압 중심에서 바람이 잔잔한 까닭은 무엇일까요?',
+       choices:['가까운 곳끼리 기압 차가 작아요','공기가 전혀 없어요'],right:0,
+       why:'중심 부근에는 공기가 있어도 짧은 거리의 기압 차가 작아요. 이 모형에서는 공기를 미는 힘이 약해져요.'}
+    ],
+    cloud:[
+      {title:'산에 구름 모자를 씌워요',instruction:'수증기를 늘리거나 산을 높여 비가 내리지 않는 구름을 만들어요.',hint:'산 높이를 60으로, 수증기를 55로 맞춰 보세요.',
+       ready:()=>model.sky==='구름',
+       ask:'구름 속 작은 물방울은 어떻게 만들어졌나요?',
+       choices:['산이 물방울을 뿜어냈어요','공기가 올라가며 식어 수증기가 물방울이 됐어요'],right:1,
+       why:'공기가 산을 타고 오르면 팽창하면서 식어요. 충분히 식으면 보이지 않던 수증기가 작은 물방울로 변해요.'},
+      {title:'왼쪽 산비탈에 비를 내려요',instruction:'왼쪽에서 바람이 오게 하고 수증기와 산 높이를 바꿔 보세요.',hint:'화살표가 오른쪽으로 가게 하고 두 막대를 거의 끝까지 밀어요.',
+       ready:()=>model.rain>0&&s.direction===1,
+       ask:'구름이 생기면 항상 비가 내릴까요?',
+       choices:['아니요. 물방울이 충분히 커져야 해요','네. 모든 구름에서 비가 내려요'],right:0,
+       why:'작은 구름 방울이 서로 합쳐져 충분히 커지면 떨어져요. 이 실험은 따뜻한 구름에서 내리는 비를 단순하게 그렸어요.'},
+      {title:'오른쪽 산비탈에도 비를!',instruction:'이번엔 바람이 오는 쪽을 바꿔 오른쪽에 비를 내려요.',hint:'수증기와 산 높이를 크게 한 채 ‘← 오른쪽에서’를 눌러요.',
+       ready:()=>model.rain>0&&s.direction===-1,
+       ask:'비가 내리는 쪽이 바뀐 까닭은 무엇인가요?',
+       choices:['해가 사라졌기 때문이에요','습한 공기가 산을 오르는 쪽이 바뀌었어요'],right:1,
+       why:'바람을 맞는 산비탈에서 공기가 올라가며 식어요. 산을 넘어 내려오는 공기는 따뜻해져 상대습도가 낮아져요.'}
+    ]
+  };
+  function axis(id,title,min,max,step){
+    return '<label for="'+id+'">'+title+'<output id="'+id+'Value"></output></label><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+s[id]+'">';
+  }
+  function controls(){
+    $('controls').innerHTML=isWind()?
+      '<p>고기압과 저기압을 끌어 보세요. 기호를 고르고 지도 위를 눌러도 돼요.</p>'+
+      '<div class="row"><button data-pick="H">고기압</button><button data-pick="L">저기압</button></div>'+
+      '<div class="row"><button data-lab="swap">자리 바꾸기</button><button data-lab="city">서울에 놓기</button></div>'+
+      axis('contrast','두 중심의 기압 차',12,36,8):
+      '<p>바다에서 불어오는 바람이 산을 넘어가요. 두 막대를 천천히 움직여 보세요.</p>'+
+      '<div class="row"><button data-dir="1">왼쪽에서 →</button><button data-dir="-1">← 오른쪽에서</button></div>'+
+      axis('moisture','공기 속 수증기',5,95,5)+axis('height','산 높이',15,95,5);
+  }
+  function updateInputs(){
+    for(const b of $('controls').querySelectorAll('button[data-pick],button[data-dir]')){
+      b.setAttribute('aria-pressed',b.dataset.pick?b.dataset.pick===s.pick:Number(b.dataset.dir)===s.direction);
+    }
+    for(const el of $('controls').querySelectorAll('input')){
+      const n=s[el.id];
+      el.value=n;
+      $(el.id+'Value').textContent=el.id==='contrast'?n+' hPa':n+' / 100';
+    }
+  }
+  function status(){
+    const v=model.local;
+    const strength=isWind()?v.power>=.085?'강함':v.power>=.034?'보통':v.power>=.015?'약함':'잔잔함':'';
+    const readings=isWind()?
+      [['서울 기압',round(model.p(city.x,city.y))+' hPa'],['바람이 오는 쪽',v.power<.008?'거의 없음':v.from+'쪽'],['바람 세기',strength]]:
+      [['바람이 오는 쪽',model.side],['산의 날씨',model.sky],['비 내리는 곳',model.rain>0?model.side+' 비탈':'없음']];
+    $('readings').innerHTML=readings.map(([k,v])=>'<div>'+k+'<b>'+v+'</b></div>').join('');
+    world.setAttribute('aria-label',readings.map(r=>r.join(' ')).join(', '));
+    const readiness=active===3?false:tasks[mode][active].ready();
+    if(readiness!==previousReady){
+      previousReady=readiness;challenge();
+    }
+  }
+  function progress(){
+    const count=mode==='map'?medals.size:stars.size;
+    $('total').textContent=count+'/6';
+    $('badges').querySelector('.wide').textContent=mode==='map'?'내 배지':'실험 별';
+    $('badges').setAttribute('aria-label',mode==='map'?'내 배지 보기':'실험 별 보기');
+  }
+  function challenge(){
+    const all=active===3;
+    const t=tasks[mode][active];
+    const n=tasks[mode].filter((_,i)=>stars.has(mode+i)).length;
+    let html='<div class="labStatus">'+(all?'자유 실험':'발견 미션 '+(active+1)+'/3')+'<span aria-label="별 '+n+'개"><em>'+'★'.repeat(n)+'</em>'+'☆'.repeat(3-n)+'</span></div>';
+    if(all){
+      html+='<h3>세 가지 발견을 모두 해냈어요!</h3><p>'+(isWind()?'이제 고기압을 동쪽으로 옮겨 봐요. 서울에 어떤 바람이 불까요?':'같은 높이의 산에 더 건조한 공기가 오면 비는 어떻게 될까요?')+'</p>'+
+        '<button class="primary next" data-area="'+(isWind()?'cloud':'wind')+'">'+(isWind()?'구름 공장':'바람 실험실')+' 가기 '+icon('arrow')+'</button>'+
+        '<button class="plain" data-lab="repeat">미션 다시 하기</button>';
+    }else if(won){
+      html+='<h3>★ 발견 성공!</h3>'+note('good',t.title,t.why)+'<button data-lab="next" class="primary next">'+(active===2?'자유롭게 놀기':'다음 미션')+icon('arrow')+'</button>';
+    }else if(question){
+      html+='<h3>'+t.ask+'</h3><div class="choices">'+t.choices.map((v,i)=>'<button data-reply="'+i+'"><span class="letter">'+(i+1)+'</span>'+v+'</button>').join('')+'</div>';
+      if(mistake)html+=note('retry','다시 생각해 봐요',t.why);
+    }else{
+      html+='<h3>'+t.title+'</h3><p>'+t.instruction+'</p>';
+      if(previousReady)html+='<button class="primary next" data-lab="why">성공! 왜 그럴까요? '+icon('arrow')+'</button>';
+      else html+='<button class="hint" data-lab="tip">'+icon('bulb')+(tip?'힌트 닫기':'힌트 보기')+'</button>'+(tip?note('','이렇게 해 볼까요?',t.hint):'');
+    }
+    $('experiment').innerHTML=html;
+  }
+  function invalidate(){
+    dirty=true;
+    if(question){question=false;mistake=false;previousReady=null}
+    updateInputs();scheduleScene();
+  }
+  function scheduleScene(){
+    if(!frameId&&mode!=='map'&&!document.hidden)frameId=requestAnimationFrame(drawScene);
+  }
+  function drawScene(now){
+    frameId=null;
+    if(mode==='map'||document.hidden)return;
+    const dt=!paused&&prev?Math.min(.07,(now-prev)*.001):0;
+    prev=now;sceneTime+=dt;
+    if(dirty){
+      const width=round(W*clamp(world.clientWidth*(window.devicePixelRatio||1)/W,1.4,2.4));
+      if(world.width!==width){
+        art.width=world.width=width;art.height=world.height=round(width*H/W);
+      }
+      for(const c of [g,bg]){c.setTransform(width/W,0,0,world.height/H,0,0);c.lineCap='round';c.lineJoin='round'}
+      model=isWind()?Weather.windModel(s.H,s.L,s.contrast):Weather.cloudModel(s.moisture,s.height,s.direction);
+      if(isWind())windMap(bg);else mountain(bg);
+      dirty=false;status();
+    }
+    g.drawImage(art,0,0,W,H);
+    if(isWind())breezes(dt);else weather();
+    if(!paused)scheduleScene();
+  }
+  function resetTask(index){
+    active=index;previousReady=null;won=question=mistake=tip=false;
+    invalidate();
+  }
+  function enter(area){
+    if(!tabs.includes(area)||mode===area)return;
+    pointer=null;prev=0;mode=area;
+    // A teacher can share just one play area. The worksheet stays in memory.
+    if(location.hash!=='#'+area){
+      try{history.replaceState(null,'','#'+area)}catch{}
+    }
+    for(const b of $('areas').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.area===mode);
+    const study=mode==='map';
+    $('study').hidden=!study;$('lab').hidden=study;
+    $('caption').textContent=study?'동북아시아 · 학습용 모의 관측 자료':isWind()?'북반구 모형 · 등압선 간격 4 hPa':'산과 비 모형 · 막대는 비교용 눈금';
+    progress();
+    if(study)render();
+    else{
+      $('lab').className='workspace'+(isWind()?'':' violet');
+      $('labTitle').textContent=isWind()?'서울의 바람':'산을 넘는 구름';
+      world.className=mode;
+      controls();notebook();
+      const first=tasks[mode].findIndex((_,i)=>!stars.has(mode+i));
+      resetTask(first<0?3:first);
+    }
+    window.scrollTo(0,0);
+  }
+  function moveCenter(x,y){
+    let p=point(clamp(x,62,W-62),clamp(y,67,H-105));
+    const other=s.pick==='H'?'L':'H';
+    if(dist(p,s[other])<205){
+      // If the child taps directly on Seoul, make room for the selected handle.
+      if(dist(p,city)<28)s[other]={...places[other==='H'?0:1]};
+      else return;
+    }
+    s[s.pick]=p;
+    invalidate();
+  }
+  function finger(e){
+    const r=world.getBoundingClientRect();
+    return point((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height);
+  }
+  world.addEventListener('pointerdown',e=>{
+    if(!isWind()||pointer!==null||e.button!==0)return;
+    const p=finger(e);pointer=e.pointerId;world.setPointerCapture(pointer);
+    const near=['H','L'].find(k=>dist(p,s[k])<83);
+    if(near)s.pick=near;
+    offset=near?point(p.x-s[near].x,p.y-s[near].y):point(0,0);
+    moveCenter(p.x-offset.x,p.y-offset.y);
+  });
+  world.addEventListener('pointermove',e=>{
+    if(pointer===e.pointerId){
+      const p=finger(e);moveCenter(p.x-offset.x,p.y-offset.y);
+    }
+  });
+  for(const k of ['pointerup','pointercancel','lostpointercapture'])world.addEventListener(k,e=>{if(e.pointerId===pointer)pointer=null});
+  $('controls').addEventListener('input',e=>{s[e.target.id]=Number(e.target.value);invalidate()});
+  $('reset').onclick=()=>{
+    const d=defaults();
+    for(const key of variables())s[key]=d[key];
+    resetTask(active);
+  };
+  function playback(){
+    $('motion').textContent=paused?'▶ 재생':'Ⅱ 멈춤';
+    $('motion').setAttribute('aria-label',paused?'움직임 재생':'움직임 멈춤');
+  }
+  $('motion').onclick=()=>{paused=!paused;prev=0;playback();scheduleScene()};
+  playback();
+  document.addEventListener('visibilitychange',()=>{prev=0;scheduleScene()});
+  window.addEventListener('resize',()=>{if(mode!=='map'){dirty=true;scheduleScene()}});
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('button');
+    if(!b)return;
+    const {area,pick,dir,lab,reply,visit}=b.dataset;
+    if(area)return enter(area);
+    if(visit){
+      $('modal').close();enter(visit.slice(0,-1));resetTask(Number(visit.slice(-1)));return;
+    }
+    if(mode==='map')return;
+    if(pick){s.pick=pick;invalidate()}
+    if(dir){s.direction=Number(dir);invalidate()}
+    if(lab==='city')moveCenter(city.x,city.y);
+    if(lab==='swap'){[s.H,s.L]=[s.L,s.H];invalidate()}
+    if(lab==='tip'){tip=!tip;challenge()}
+    if(lab==='why'&&!dirty&&tasks[mode][active].ready()){question=true;challenge()}
+    if(lab==='next'){
+      const missed=tasks[mode].findIndex((_,i)=>!stars.has(mode+i));
+      resetTask(active<2?active+1:missed<0?3:missed);
+    }
+    if(lab==='repeat')resetTask(0);
+    if(lab==='save'&&!dirty){notes[mode]=snapshot();notebook()}
+    if(lab==='exchange'&&notes[mode]&&!dirty){
+      const past=notes[mode];
+      notes[mode]=snapshot();Object.assign(s,past.values);notebook();invalidate();
+    }
+    if(lab==='clear'){delete notes[mode];notebook()}
+    if(reply!==undefined&&question&&!dirty){
+      if(Number(reply)===tasks[mode][active].right){
+        question=false;won=true;
+        stars.add(mode+active);progress();
+        try{localStorage.setItem(storeKey,JSON.stringify([...stars]))}catch{}
+      }else mistake=true;
+      challenge();
+    }
+  });
+  $('badges').onclick=()=>{
+    if(mode==='map')return studyBadges();
+    let body='';
+    for(const type of ['wind','cloud']){
+      body+='<h4>'+(type==='wind'?'바람 실험실':'구름 공장')+'</h4><div class="choices">'+tasks[type].map((t,i)=>'<button data-visit="'+type+i+'">'+(stars.has(type+i)?'★':'☆')+' '+t.title+'</button>').join('')+'</div>';
+    }
+    modal('실험 별 · '+stars.size+'/6',body);
+  };
+  window.addEventListener('hashchange',()=>enter(location.hash.slice(1)||'map'));
+  enter(location.hash.slice(1));
+  $('help').onclick=()=>mode==='map'?playHelp():modal('실험하는 법',
+    '<p>조건을 바꾸고 그림과 관측 결과를 함께 살펴봐요. 미션에 성공하면 이유를 골라 별을 모을 수 있어요.</p>'+
+    '<h4>바람 실험실</h4><p>빨간 저기압과 파란 고기압을 움직여 보세요. 가까이 겹칠 수는 없어요. 초록 화살표는 바람이 가는 쪽을 보여 줘요. 서울에선 아래 관측 칸으로 변화를 읽어요.</p>'+
+    '<h4>구름 공장</h4><p>수증기와 산 높이를 조금씩 바꾸면서 구름이 생기고 비가 내리는지 봐요. 화살표는 공기가 가는 길이에요.</p><h4>실험 노트</h4><p>‘기록하기’를 누른 뒤 조건 하나만 바꿔요. ‘바꿔 보기’를 누를 때마다 두 실험이 자리를 바꿔요. 기록은 이 화면을 닫거나 새로 고치면 사라져요.</p><p>‘처음으로’는 지금 실험의 조건을 되돌려요. 별은 그대로 남아요.</p>');
+  $('sources').onclick=()=>mode==='map'?studySources():modal('실험 모형의 원리',
+    '<h4>기압과 바람</h4><p>북반구에서 지표 부근의 바람이 고기압에서는 시계 방향으로 퍼지고 저기압에서는 반시계 방향으로 모이는 모습을 단순화했어요. 같은 거리에서 기압 차가 클수록 바람이 강해져요. 세기는 실험 안에서 비교하는 상대적인 값이에요.</p>'+
+    '<h4>산을 타고 오르는 공기</h4><p>습한 공기가 산을 오를 때 식어 구름이 생기고 비가 내릴 수 있어요. 이해하기 쉽게 수증기와 산 높이에 따라 구름과 비가 나타나는 기준을 정했어요. 막대는 단위가 없는 연습용 눈금이에요. 실제 강수량이나 구름 높이를 예측할 수는 없어요.</p>'+
+    '<p>미국 기상청 자료 · <a href="https://www.weather.gov/jkl/education">기압과 바람</a> · <a href="https://forecast.weather.gov/glossary.php?word=orographic+lifting">지형성 상승</a></p><p>해안선은 Natural Earth의 공개 자료를 사용했어요.</p>');
+})();
 </script>
 </body></html>

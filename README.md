@@ -4,11 +4,15 @@
 
 ![갈매기 모리와 바다 위의 태풍 소용돌이](public/brand/typhoon-share-mori.jpg)
 
-## 날씨 탐정단 · 어린이 일기도 교실
+## 날씨 놀이터 · 어린이 일기도와 기상 실험
 
-[날씨 탐정단 실행하기](https://poeticecho.github.io/typhoon-lab/weather-forecast/) · [독립 실행 HTML](public/weather-forecast/index.html)
+[날씨 놀이터 실행하기](https://poeticecho.github.io/typhoon-lab/weather-forecast/) · [독립 실행 HTML](public/weather-forecast/index.html)
 
-태풍 실험실과 별개로 실행되는 사계절 일기도 연습 앱입니다. HTML 파일 하나를 내려받아 인터넷 없이 열 수도 있습니다. **문제 선택**에서 봄 이동성 저기압과 기압골, 여름 장마전선과 태풍, 가을 이동성 고기압, 겨울 서고동저를 선택합니다.
+태풍 실험실과 별개로 실행되는 사계절 일기도 연습 앱입니다. [바람 실험실](https://poeticecho.github.io/typhoon-lab/weather-forecast/#wind)에서는 기압 중심을 움직이거나 기압 차를 바꾸고 서울의 바람을 관찰합니다. [구름 공장](https://poeticecho.github.io/typhoon-lab/weather-forecast/#cloud)에서는 수증기, 산 높이, 바람 방향을 바꾸며 산비탈에 구름과 비가 나타나는 조건을 비교합니다. 두 실험의 미션은 관찰한 까닭을 맞히면 별을 줍니다. **실험 노트**에 현재 조건을 기록한 뒤 한 가지를 바꾸고 **바꿔 보기**를 눌러 두 상태를 비교할 수 있습니다. 노트는 페이지를 새로 고치면 사라지고, 별과 배지는 브라우저의 저장 기능이 허용된 경우 기기에 남습니다.
+
+### 일기도 탐정
+
+HTML 파일 하나를 내려받아 인터넷 없이 열 수도 있습니다. **문제 선택**에서 봄 이동성 저기압과 기압골, 여름 장마전선과 태풍, 가을 이동성 고기압, 겨울 서고동저를 선택합니다.
 
 1. A, B, C의 기압이나 기온을 비교하고 날씨를 추리합니다.
 2. 검정펜으로 목표 등압선을 잇고, 기압 중심이나 전선을 표시합니다. 휴대전화에서는 돋보기로 확대하고 지도를 옮긴 뒤 펜을 선택합니다.
