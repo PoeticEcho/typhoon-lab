@@ -27,6 +27,9 @@ function fitTrack(camera, points) {
 export function createWeatherMap(canvas, {onPoint, onNavigate, reduced = () => false} = {}) {
   const ctx = canvas.getContext("2d");
   const background = document.createElement("canvas");
+  const terrain = document.createElement("canvas");
+  const land = terrain.getContext("2d");
+  let terrainDirty = true;
   const fieldImage = document.createElement("canvas");
   const bg = background.getContext("2d");
   const camera = new AtlasCamera();
@@ -44,29 +47,40 @@ export function createWeatherMap(canvas, {onPoint, onNavigate, reduced = () => f
     if (alive && !raf && !document.hidden) raf = requestAnimationFrame(render);
   }
   function invalidate() {
-    dirty = true;
+    terrainDirty = dirty = true;
     particles.reset();
     queue();
   }
   function size() {
     const box = canvas.getBoundingClientRect();
     const width = Math.max(1, Math.round(box.width)), height = Math.max(1, Math.round(box.height));
-    const density = clamp(window.devicePixelRatio || 1,1,2);
+    const density = clamp(window.devicePixelRatio || 1,1,Math.min(2,Math.sqrt(2300000/(width*height))));
     if (camera.width === width && camera.height === height && ratio === density) return;
     ratio = density; camera.resize(width, height);
     canvas.width = background.width = Math.round(width*ratio);
     canvas.height = background.height = Math.round(height*ratio);
-    dirty = true; particles.reset();
+    terrainDirty = dirty = true; particles.reset();
   }
   function render(time) {
     raf = 0;
     if (!alive || !ctx || !bg || document.hidden) return;
-    size();
+    // The wind trails are decorative. Input and fresh model frames always
+    // bypass this budget, including on 90 and 120 Hz screens.
+    if(!dirty && last && time-last<32){queue();return;}
     const {width, height} = camera;
     const animating = scene.moving && scene.wind && Boolean(scene.grid) && !reduced();
     if (dirty) {
       bg.setTransform(ratio,0,0,ratio,0,0);
-      drawTerrain(bg,camera);
+      if(land) {
+        if(terrainDirty) {
+          if(terrain.width!==canvas.width)terrain.width=canvas.width;
+          if(terrain.height!==canvas.height)terrain.height=canvas.height;
+          land.setTransform(ratio,0,0,ratio,0,0);
+          drawTerrain(land,camera);
+          terrainDirty=false;
+        }
+        bg.drawImage(terrain,0,0,width,height);
+      } else drawTerrain(bg,camera);
       if (buildFieldImage(fieldImage,camera,scene.grid,scene.layer,field)) {
         bg.drawImage(fieldImage,0,0,width,height);
       }
@@ -77,11 +91,12 @@ export function createWeatherMap(canvas, {onPoint, onNavigate, reduced = () => f
       observedTrack(bg,camera,scene.observed);
       for (const storm of scene.storms) stormTrack(bg,camera,storm);
       if (scene.wind && scene.grid) windArrows(bg,camera,field,animating,scene.storms);
+      for (const storm of scene.storms) cloudBands(bg,camera,storm);
       dirty = false;
     }
     ctx.setTransform(ratio,0,0,ratio,0,0);
     ctx.drawImage(background,0,0,width,height);
-    for (const storm of scene.storms) cloudBands(ctx,camera,storm);
+
     if (animating) particles.paint(ctx,camera,field,scene.storms,last ? clamp((time-last)/1000,0,.065) : 0);
     last = animating ? time : 0;
     for (const storm of scene.storms) {
@@ -161,14 +176,16 @@ export function createWeatherMap(canvas, {onPoint, onNavigate, reduced = () => f
     else return;
     e.preventDefault(); navigate();
   },{signal});
-  const observer = typeof ResizeObserver === "function" ? new ResizeObserver(invalidate) : null;
+  function resize(){size();queue();}
+  const observer = typeof ResizeObserver === "function" ? new ResizeObserver(resize) : null;
   observer?.observe(canvas);
-  window.addEventListener("resize",invalidate,{signal});
+  window.addEventListener("resize",resize,{signal});
   document.addEventListener("visibilitychange",()=>{last=0;queue();},{signal});
   const motion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
   motion?.addEventListener?.("change",invalidate,{signal});
   size(); queue();
   return {
+    windAt(lon,lat){return field(lon,lat);},
     set(next) {
       const updated = {...scene,...next};
       updated.storms ??= empty;
@@ -176,11 +193,12 @@ export function createWeatherMap(canvas, {onPoint, onNavigate, reduced = () => f
       for (const key of ["grid","storms","effects","observed","layer","wind","moving","contours"]) {
         if (updated[key] !== scene[key]) dirty = true;
       }
+      if(updated.point!==scene.point)last=0;
       scene=updated;queue();
     },
     center(lon,lat,span){camera.center(lon,lat,span);invalidate();},
     zoom(factor){camera.zoomAt(factor);navigate();},
     fit(points){size();fitTrack(camera,points || empty);invalidate();},
-    destroy(){alive=false;events.abort();observer?.disconnect();cancelAnimationFrame(raf);particles.reset();pointers.clear();},
+    destroy(){alive=false;events.abort();observer?.disconnect();cancelAnimationFrame(raf);particles.reset();pointers.clear();terrain.width=background.width=fieldImage.width=0;},
   };
 }

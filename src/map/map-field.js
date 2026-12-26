@@ -3,7 +3,7 @@ import { clamp, DEG, lonDelta } from "./map-geometry.js";
 const mix = (a, b, t) => a + (b - a) * t;
 const smooth = (value) => { const t = clamp(value, 0, 1); return t*t*(3-2*t); };
 
-function locator(grid, lon, lat) {
+export function locator(grid, lon, lat) {
   if (!grid?.cols || !grid.rows || !grid.step || !Number.isFinite(lon + lat)) return null;
   const { cols, rows, west, south, step } = grid;
   const full = cols * step >= 359;
@@ -20,10 +20,10 @@ function locator(grid, lon, lat) {
   return { i0:y0*cols+x0,i1:y0*cols+x1,i2:y1*cols+x0,i3:y1*cols+x1,fx:cx-x0,fy:cy-y0 };
 }
 
-function valueAt(array, l) {
+export function valueAt(array, l) {
   if (!array || !l) return null;
   const v0=array[l.i0],v1=array[l.i1],v2=array[l.i2],v3=array[l.i3];
-  if ([v0,v1,v2,v3].every(Number.isFinite)) return mix(mix(v0,v1,l.fx),mix(v2,v3,l.fx),l.fy);
+  if (Number.isFinite(v0) && Number.isFinite(v1) && Number.isFinite(v2) && Number.isFinite(v3)) return mix(mix(v0,v1,l.fx),mix(v2,v3,l.fx),l.fy);
   // Ignore unavailable station/grid values instead of introducing zeros at their boundary.
   const vals=[v0,v1,v2,v3], ws=[(1-l.fx)*(1-l.fy),l.fx*(1-l.fy),(1-l.fx)*l.fy,l.fx*l.fy];
   let sum=0,weight=0;
@@ -76,8 +76,7 @@ export function makeWindField(grid, storms = []) {
       }
     }
   }
-  return (lon,lat) => {
-    const sample=locator(grid,lon,lat);
+  return (lon,lat,sample=locator(grid,lon,lat)) => {
     let u=valueAt(coarseU || grid?.u,sample), v=valueAt(coarseV || grid?.v,sample);
     // No synthetic background in an observation-only frame or beyond a regional grid.
     if (!sample && !active.length) return [0,0];
@@ -102,7 +101,8 @@ export function shade(layer,value) {
   const {min,max,stops}=scaleFor(layer);
   const x=clamp((value-min)/(max-min),0,1)*(stops.length-1);
   const i=Math.min(stops.length-2,Math.floor(x)), f=x-i;
-  return stops[i].map((v,c)=>Math.round(mix(v,stops[i+1][c],f)));
+  const a=stops[i],b=stops[i+1];
+  return [Math.round(mix(a[0],b[0],f)),Math.round(mix(a[1],b[1],f)),Math.round(mix(a[2],b[2],f))];
 }
 export function trackColor(wind) {
   if (!Number.isFinite(wind)) return "#536c80";

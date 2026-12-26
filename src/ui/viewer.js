@@ -39,11 +39,11 @@ export function createViewer(
   const slider = $("input");
   const outlet = $("output");
   function paint() {
-    if (disposed) return;
+    if (disposed || document.hidden) return;
     root.querySelectorAll("canvas").forEach((c, i) => {
       const f = current[i];
       if (!f) return;
-      drawScene(c, f, {
+      if (c.clientWidth && c.clientHeight) drawScene(c, f, {
         view,
         focusKey,
         time: animation,
@@ -85,7 +85,7 @@ export function createViewer(
     framesFor(runs.map((run) => ({ run, hour: tick / 4 }))).then((list) => {
       if (!disposed && id === token) {
         current = list;
-        paint();
+        if (!playing || reduced()) paint();
       }
     });
     onHour(tick / 4);
@@ -100,11 +100,14 @@ export function createViewer(
     if (hour >= limit) seek(0, {notify:false});
     playbackSpeed = modelHoursPerSecond;
     playing = true;
+    if(!raf) raf = requestAnimationFrame(loop);
     prev = 0;
     button();
   }
   function pause() {
     playing = false;
+    cancelAnimationFrame(raf);
+    raf = 0;
     button();
   }
   function seek(n, { notify = true } = {}) {
@@ -117,7 +120,8 @@ export function createViewer(
     }
   }
   function loop(now) {
-    if (disposed) return;
+    raf = 0;
+    if (disposed || !playing) return;
     const dt = prev ? Math.min(0.3, (now - prev) / 1000) : 0;
     prev = now;
     if (playing && !document.hidden) {
@@ -130,11 +134,11 @@ export function createViewer(
         onEnd();
       }
     }
-    if (now - lastPaint >= (playing && !reduced() ? 33 : 220)) {
+    if (!reduced() && now - lastPaint >= 32) {
       paint();
       lastPaint = now;
     }
-    raf = requestAnimationFrame(loop);
+    if (playing && !raf) raf = requestAnimationFrame(loop);
   }
   function changeView(v) {
     view = v;
@@ -214,13 +218,13 @@ export function createViewer(
     seek(Number(slider.value));
   });
   const hidden = () => {
-    if (document.hidden) pause();
+    if (document.hidden) pause(); else paint();
   };
   document.addEventListener("visibilitychange", hidden);
   const observer =
     typeof ResizeObserver === "function" ? new ResizeObserver(paint) : null;
   observer?.observe(root);
-  raf = requestAnimationFrame(loop);
+  observer?.observe($(".view-panes"));
   return {
     setup,
     action,

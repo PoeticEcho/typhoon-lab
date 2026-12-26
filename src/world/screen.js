@@ -18,10 +18,14 @@ export function mapScreen(app,{mode,title,kicker,toolbar,onPoint,onNavigate,mode
   const map=createWeatherMap(canvas,{onPoint,onNavigate,reduced:()=>window.matchMedia?.('(prefers-reduced-motion: reduce)').matches||false});
   const zoomIn=$('[data-action="geo-zoom-in"]'),zoomOut=$('[data-action="geo-zoom-out"]');
   zoomIn.setAttribute('aria-label','지도 확대');zoomOut.setAttribute('aria-label','지도 축소');
-  return {map,$,top(html){$('.geo-top-actions').innerHTML=html;},tag(text){$('.geo-map-tag span').textContent=text;},key(text){$('.geo-key').textContent=text;},
-    summary(text){$('.geo-reading').textContent=text;canvas.setAttribute('aria-label',title+' 지도. '+text);},
+  function write(selector,text){
+    const node=$(selector);
+    if(node.textContent!==text)node.textContent=text;
+  }
+  return {map,$,top(html){$('.geo-top-actions').innerHTML=html;},tag(text){write('.geo-map-tag span',text);},key(text){write('.geo-key',text);},
+    summary(text){if($('.geo-reading').textContent===text)return;write('.geo-reading',text);canvas.setAttribute('aria-label',title+' 지도. '+text);},
     time(text){const b=$('[data-time]');if(b)b.textContent=text;},
-    play(on){const b=$('[data-action="geo-play"]');if(b){b.innerHTML=icon(on?'pause':'play',18)+(on?'멈춤':'재생');b.setAttribute('aria-pressed',String(on));}},
+    play(on){const b=$('[data-action="geo-play"]');if(b&&b.getAttribute('aria-pressed')!==String(on)){b.innerHTML=icon(on?'pause':'play',18)+(on?'멈춤':'재생');b.setAttribute('aria-pressed',String(on));}},
     nav(a,home){if(a==='geo-zoom-in'){map.zoom(1.5);return true;}if(a==='geo-zoom-out'){map.zoom(1/1.5);return true;}if(a==='geo-center'){home();return true;}return false;},
     end(){map.destroy();}};
 }

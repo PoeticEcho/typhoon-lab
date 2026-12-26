@@ -434,6 +434,259 @@ dialog .choices button>span:last-child{margin-left:auto;font-size:14px;color:#18
 }
 @media(max-width:390px){.weather-name h1 svg{display:none}.weather-name h1{font-size:19px}}
 @media(max-width:350px){.weather-name .to-expedition{margin-right:5px}.weather-name h1{font-size:17px}}
+/* Each activity has a resizable scene and one active control panel. */
+html,body{margin:0;height:100%;overscroll-behavior:none}
+body{--pad:clamp(6px,1.45vh,16px);height:var(--fit,100vh);display:grid;grid-template-rows:auto minmax(0,1fr);background:#e8f3ff;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header .wrap,main.wrap{width:min(1380px,97%);max-width:none}
+header .wrap{height:68px;padding:0;flex-wrap:nowrap}
+main.wrap{margin:0 auto;height:100%;position:relative;min-height:0;padding:var(--pad) 0}
+#study{height:100%}
+main .workspace,main #lab,main #studio{height:100%;margin:0;display:grid;gap:var(--pad);grid-template-columns:minmax(0,1.8fr) minmax(340px,1fr);grid-template-rows:minmax(0,1fr);align-items:stretch}
+.workspace .card{border-radius:20px;box-shadow:0 3px #ccdef3}
+.workspace .board{display:flex;flex-direction:column;min-height:0;min-width:0}
+.board>*{flex:none}
+#frame,#labFrame,#scene{position:relative;flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#d7effe}
+#labFrame{background:#d9f3f1}
+#frame>canvas,#labFrame>canvas,#chart,#screen{flex:none;max-height:none;display:block;position:absolute;aspect-ratio:auto;min-width:0}
+#scene #town{width:100%;height:100%;object-fit:cover}
+#areas{order:0;margin:0;width:auto;display:flex;gap:4px}
+#areas button{font-size:15px;min-height:46px;padding:0 10px}
+#areas .short,#extras{display:none}
+#sources{font-size:14px}
+#extras{line-height:1.05;min-height:44px;min-width:42px;font-size:12px;font-weight:800;color:#235188;background:#edf5ff;flex-direction:column;padding:0}
+#extras span{font-weight:900;letter-spacing:1px;font-size:16px}
+#modal .wide{display:inline}
+#modal{padding:18px;max-height:calc(var(--fit,100vh) - 34px);overflow-y:auto;overscroll-behavior:contain}
+#modal #close{position:sticky;top:0;float:right;background:#ecf4ff;color:#1a4d8c;z-index:1}
+#modalBody .choices{gap:6px;clear:both}
+#modalBody .choices button{font-size:15px;min-height:44px;padding:7px 10px}
+#modalBody .palette{grid-template-columns:repeat(2,1fr)}
+#modalBody .palette button{font-size:14px;gap:6px}
+#modalBody .palette span{flex:none}
+#board .mapTop,#lab .mapTop,#studio .mapTop,.board .mapBottom{gap:6px;padding:7px 12px;min-height:0}
+#board .mapTop button,#lab .mapTop button,#studio .mapTop button,.board .mapBottom button{min-height:42px;font-size:15px;padding:0 12px}
+#board #cases{width:auto;white-space:nowrap;color:#1655ad}
+#cases svg{width:22px;height:22px}
+#layers{margin-left:auto;padding:2px}
+#study #zoom{padding:0;width:42px}
+#board #inspect{position:absolute;top:5px;left:5px;pointer-events:none;font-size:14px;background:#ffffffef;padding:6px;border-radius:8px;z-index:1}
+#mission,#lab .panel,#news,#review{display:flex;flex-direction:column;justify-content:safe center;min-width:0;padding:clamp(12px,2vw,25px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#mission>*,#lab .panel>*,#news>*,#review>*{flex-shrink:0}
+#steps{padding:0 0 10px;margin:0 0 16px}
+#steps:before{display:none}
+#steps button{flex-direction:row;min-height:44px;font-size:14px;gap:5px;white-space:nowrap}
+#steps b{width:23px;height:23px;font-size:14px;box-shadow:none}
+.taskhead{min-height:0}
+#task .observe{grid-template-columns:repeat(3,1fr)}
+#task .observe button{display:flex;flex-direction:column;padding:9px 2px;gap:3px;font-size:14px;justify-content:center;text-align:center}
+.observe button>svg{display:none}
+#task.responded .desc{display:none}
+.feedbackGrid,.drawSteps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.feedbackGrid .result{padding:6px 8px;min-height:44px;justify-content:center;margin:0;gap:5px}
+.penTip{font-size:15px;margin:10px 0 0;line-height:1.45;color:#244e85}
+.drawSteps{grid-template-columns:1fr 1.2fr}
+.drawSteps button{font-size:15px;line-height:1.25;padding:6px;min-height:48px}
+.drawSteps [aria-pressed=true],#book[aria-pressed=true]{background:#eef6ff;border-color:#2265eb;color:#164bbb}
+.drawActions{gap:6px;margin-top:14px}
+.drawActions button{padding:0 5px;white-space:nowrap;min-height:45px}
+.drawActions .primary{flex:1.45}
+#board #tools{padding:5px;gap:4px;justify-content:center}
+#tools .pencil{font-size:23px}
+#board #tools button,#board #tools select{margin:0;min-height:43px;min-width:42px;padding:0 6px}
+#review p{font-size:16px}
+#review .row{gap:4px}
+#review button{white-space:nowrap;padding:0 4px}
+#review button:last-child{flex:1.4}
+#controls .row{display:grid;grid-template-columns:1fr 1fr}
+#controls input{display:block;touch-action:pan-y;min-height:44px}
+#lab #compare{padding:8px 12px}
+#lab #readings{padding:9px 4px}
+#experiment p{line-height:1.45}
+#experiment .hint{min-height:44px}
+#lab .panel{gap:12px}
+#lab .solving #controls{display:none}
+#lab #experiment{margin:0;padding-top:12px}
+#lab.solving #experiment{border-top:0;padding:0}
+#studio #news{gap:9px}
+#news>*{margin:0}
+#news .symbols{grid-template-columns:repeat(2,1fr)}
+#news .symbols button{min-height:78px}
+#studio #advice{min-height:0;padding:9px 12px}
+#studio #guideHost{width:60px;height:60px}
+#studio #timeline{padding:7px 10px}
+#studio #news .back{font-weight:750}
+#lines p{padding:4px}
+#studio #news .next{min-height:46px}
+#labFrame #world{touch-action:none}
+header .actions{display:none}
+#extras{display:flex}
+@media(max-width:960px){
+ header h1{display:none}
+ #areas{flex:1;justify-content:center}
+ header .wrap{height:56px}
+ #areas button{padding:0 8px}
+ .weather-name .to-expedition{margin-right:0}
+}
+@media(max-width:720px){
+ #areas button{flex-direction:column;gap:2px;min-height:46px;font-size:12px;line-height:1.2;padding:0 3px}
+ #areas button svg,#areas button [data-icon]{width:22px;height:22px;margin:0}
+ #areas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:0 3px}
+ header .wrap{height:54px}
+ header .to-expedition{font-size:12px;min-height:44px}
+ #areas .long{display:none}
+ #areas .short{display:inline}
+ #extras span{line-height:1.1}
+}
+@media(orientation:portrait),(max-width:740px) and (min-height:550px){
+ main .workspace,main #studio,main #lab{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+ #mission,#lab .panel,#news,#review{padding:14px 20px}
+ #steps{margin-bottom:9px;padding-bottom:5px}
+ .taskhead{margin-bottom:7px}
+ .taskhead svg{width:58px}
+ .taskhead .eyebrow{display:none}
+ #task .desc{margin-bottom:8px}
+ #task .choices,#experiment .choices{gap:6px}
+ #task .choices button,#experiment .choices button{min-height:46px;padding:6px 9px}
+ #task .observe button{flex-direction:row}
+ #task .note,#news .note,#experiment .note{margin-top:8px;padding:9px 13px}
+ #task .next,#task .hint,#experiment .next,#experiment .hint{margin-top:9px;min-height:45px}
+ #lab .panel{display:grid;grid-template-columns:1fr 1fr;gap:17px;align-items:center}
+ #lab.solving .panel{display:block}
+ #lab #experiment{border:none;padding:0}
+ #controls p{display:none}
+ #lab .mapTop h2{margin-right:auto}
+ #experiment .labStatus{margin-bottom:1px}
+ #news .symbols{grid-template-columns:repeat(4,1fr);gap:6px}
+ #news .symbols button{min-height:74px;padding:2px}
+ #news .reasonChoices{grid-template-columns:1fr 1fr;gap:6px}
+ #news .reasonChoice{min-height:56px;padding:6px 8px}
+ #news .versus>div{display:flex;align-items:center;justify-content:center}
+ #news .versus svg{width:38px;height:38px}
+ #studio #news{display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:8px}
+ #news>*{grid-column:1/-1}
+ #news .channel{display:none}
+ #news>button{grid-column:auto;min-width:0;width:100%}
+ #news #lines p{padding:1px 6px}
+}
+@media(max-width:650px) and (orientation:portrait),(max-height:660px){
+ body{--pad:6px}
+ #mission,#lab .panel,#news,#review{padding:9px 11px}
+ #board .mapTop,#lab .mapTop,#studio .mapTop,.board .mapBottom{padding:4px 6px;gap:4px}
+ #board .mapTop button,#lab .mapTop button,#studio .mapTop button,.board .mapBottom button{min-height:40px;line-height:1.2;font-size:14px;padding:0 8px;margin:0}
+ #board #cases{padding:0 5px;gap:3px}
+ #board #shuffle span:last-child{display:none}
+ #board #shuffle{width:40px;padding:0}
+ #board .mapTop svg,.board .mapBottom svg{margin:0;width:19px;height:19px}
+ #board #legend{font-size:13px}
+ #steps{margin-bottom:6px;padding-bottom:4px}
+ #steps button{font-size:13px;min-height:38px}
+ #steps b{width:21px;height:21px;font-size:13px}
+ .taskhead{margin-bottom:5px;min-height:0}
+ .taskhead svg,.taskhead .eyebrow{display:none}
+ #task h3,#experiment h3,#news h3,#lab .mapTop h2,#studio .mapTop h2{font-size:17px;line-height:1.3}
+ #task .desc,#lab #experiment p,.penTip,#review p{font-size:14px;margin:4px 0 6px;line-height:1.35}
+ #task .observe button{padding:3px 2px;font-size:13px;gap:4px}
+ #task .choices,#experiment .choices{gap:5px}
+ #task .choices button,.feedbackGrid .result,#lab #experiment .choices button{font-size:14px;min-height:43px;padding:4px 7px;line-height:1.3;gap:5px}
+ .choices .letter{width:24px;height:24px;font-size:14px}
+ #task .note,#news .note,#experiment .note{margin-top:5px;padding:7px 9px;font-size:14px;line-height:1.35}
+ .note strong{font-size:14px;margin-bottom:1px}
+ #task .next,#task .hint,#experiment .next,#experiment .hint{margin-top:6px;min-height:42px;font-size:15px}
+ #board #tools{padding:4px;display:grid;grid-template-columns:repeat(auto-fit,minmax(41px,1fr));gap:3px}
+ #board #tools button,#board #tools select{min-width:0;min-height:41px;font-size:13px;padding:0 2px;gap:1px}
+ #board #tools select{width:100%;grid-column:span 2;font-size:15px}
+ #board #tools .penText,#board #tools .spacer{display:none}
+ #tools button svg{margin:0}
+ #study[data-phase="2"] .mapBottom{display:none}
+ #board #tools #answer{grid-column:span 2;font-size:14px}
+ #tools .color{height:10px;width:10px}
+ .drawSteps button{min-height:42px;font-size:13px;line-height:1.2;padding:4px}
+ .drawActions{margin-top:5px;gap:4px}
+ .drawActions button{font-size:14px;min-height:42px;padding:0 3px}
+ #review .row button{font-size:13px}
+ #lab .mapTop h2{font-size:16px}
+ #lab .mapTop button{font-size:13px;padding:0 5px}
+ #lab .mapTop svg{display:none}
+ #lab #readings{padding:5px 1px}
+ #readings div{font-size:12px;line-height:1.24}
+ #readings b{font-size:15px}
+ #lab .panel{display:flex;gap:5px;align-items:stretch}
+ #lab #experiment{order:-1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px}
+ #lab .labStatus{grid-column:1;line-height:1.15;font-size:12px}
+ #lab .labStatus span{font-size:13px}
+ #experiment h3{grid-column:1;margin:0}
+ #lab #experiment p{grid-column:1/-1;margin:1px 0}
+ #lab #experiment button.hint,#lab #experiment .next{grid-column:2;grid-row:1/3;font-size:13px;padding:0 9px;margin-top:0;max-width:112px;line-height:1.2}
+ #lab #experiment .choices,#lab #experiment .note,#lab #experiment .plain{grid-column:1/-1;margin:3px 0}
+ #lab.solving #experiment{display:block}
+ #lab.solving #experiment .next{max-width:none;margin-top:5px}
+ #controls{display:grid;grid-template-columns:125px 1fr;align-items:center;gap:4px}
+ #controls .row{grid-column:1/-1;margin:0;gap:5px}
+ #controls button{font-size:14px;min-height:41px}
+ #controls label{display:block;font-size:13px;line-height:1.3}
+ #controls output{display:block;font-size:13px}
+ #controls input{min-height:38px}
+ #lab #controls p{display:none}
+ #studio #news{gap:6px}
+ #studio #advice{padding:6px 10px;font-size:13px;line-height:1.34}
+ #studio #timeline{padding:4px;gap:4px}
+ #studio #timeline button{font-size:13px;padding:0 4px}
+ #studio .measurement{font-size:12px}
+ #studio .bandKey{font-size:12px;margin-bottom:3px}
+ #guideHost{display:none}
+ #news .placeTemp{padding:4px 8px;font-size:14px;margin:0}
+ #news .symbols button{min-height:57px;font-size:14px;gap:0}
+ #news .symbols svg{width:34px;height:32px}
+ #studio #news>button{font-size:14px;min-height:43px;line-height:1.25;padding:0 5px}
+ #studio .reasonChoice{padding:5px 6px;line-height:1.32;font-size:14px}
+ #studio .reasonChoice span{display:none}
+ #news .versus>div{font-size:13px;gap:3px;padding:4px}
+ #news .versus svg{width:27px;height:27px}
+ #news .versus b{font-size:14px}
+ #news .yourReason{font-size:13px}
+ #lines{font-size:15px;line-height:1.39;padding:8px}
+ #news .note{margin:0}
+}
+@media(max-width:370px){
+ #board #cases svg{display:none}
+ #board .mapTop button{font-size:13px;padding:0 6px}
+ #board #tools{grid-template-columns:repeat(7,minmax(0,1fr))}
+ #lab .mapTop h2{font-size:15px}
+ #lab .mapTop button{padding:0 4px}
+ #task .observe button{padding:2px;font-size:12px}
+}
+@media(max-height:680px) and (orientation:portrait){
+ #lab .labStatus,#study[data-phase="0"] #task .desc{display:none}
+ #lab #experiment h3{grid-row:1/3}
+ #studio[data-phase="reason"] #advice{display:none}
+ #studio[data-phase="result"] .yourReason{display:none}
+}
+@media(min-width:741px) and (orientation:landscape){
+ #task .choices button{min-height:48px;font-size:15px;padding:7px}
+ #news .reasonChoice{padding:7px 10px}
+ #board #tools{gap:4px}
+ #board #tools .penText{display:none}
+}
+#board #shuffle [data-icon]{display:inline-flex}
+
+@media(max-width:650px) and (orientation:portrait) and (min-height:710px){
+ body{--pad:9px}
+ #board .mapTop button,#lab .mapTop button,#studio .mapTop button,.board .mapBottom button,
+ #steps button,#task .choices button,#controls button,#controls input,#task .next,#task .hint,
+ .drawActions button,#board #tools button,#board #tools select{min-height:44px}
+ #board #shuffle,#study #zoom{width:44px}
+ #task h3,#experiment h3,#news h3{font-size:19px}
+ #task .choices button,#experiment .choices button,#task .desc,#lab #experiment p,.penTip{font-size:15px}
+ #lab #controls p{display:block;grid-column:1/-1;font-size:13px;margin:1px 0}
+ #mission,#lab .panel,#news,#review{padding:12px}
+ #steps{margin-bottom:10px}
+}
+/* Keep the three possible interpretations beside one another and the map in view. */
+@media(orientation:portrait){
+ #study[data-phase="1"] #task .choices{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #study[data-phase="1"] #task .choices button{min-height:58px;justify-content:center;text-align:center;word-break:keep-all;padding:7px 5px}
+ #study[data-phase="1"] .choices .letter,#study[data-phase="1"] .choices button svg{display:none}
+}
 </style>
 </head>
 <body>
@@ -489,25 +742,25 @@ dialog .choices button>span:last-child{margin-left:auto;font-size:14px;color:#18
   <h1><svg aria-hidden="true"><use href="#logo"/></svg>날씨 놀이터</h1>
  </div>
  <div id="areas" role="group" aria-label="놀이 선택">
-  <button data-area="map" aria-pressed="true"><span data-icon="map"></span>일기도 탐정</button>
-  <button data-area="wind" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h11a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M4 16h10a3 3 0 1 1-3 3" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>바람 실험실</button>
-  <button data-area="cloud" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16a4 4 0 0 1 0-8 6 6 0 0 1 12 0 4 4 0 0 1 0 8ZM9 19l-1 2m8-2-1 2" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" fill="none"/></svg>구름 공장</button>
-  <button data-area="studio" aria-pressed="false"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none" aria-hidden="true"><rect x="8" y="2" width="8" height="13" rx="4"/><path d="M5 10a7 7 0 0 0 14 0m-7 7v5m-4 0h8"/></svg>날씨 방송국</button>
+  <button data-area="map" aria-label="일기도 탐정" aria-pressed="true"><span data-icon="map"></span><span class="long">일기도 탐정</span><span class="short" aria-hidden="true">일기도</span></button>
+  <button data-area="wind" aria-label="바람 실험실" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h11a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M4 16h10a3 3 0 1 1-3 3" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg><span class="long">바람 실험실</span><span class="short" aria-hidden="true">바람</span></button>
+  <button data-area="cloud" aria-label="구름 공장" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16a4 4 0 0 1 0-8 6 6 0 0 1 12 0 4 4 0 0 1 0 8ZM9 19l-1 2m8-2-1 2" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" fill="none"/></svg><span class="long">구름 공장</span><span class="short" aria-hidden="true">구름</span></button>
+  <button data-area="studio" aria-label="날씨 방송국" aria-pressed="false"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none" aria-hidden="true"><rect x="8" y="2" width="8" height="13" rx="4"/><path d="M5 10a7 7 0 0 0 14 0m-7 7v5m-4 0h8"/></svg><span class="long">날씨 방송국</span><span class="short" aria-hidden="true">방송</span></button>
  </div>
  <div class="actions"><button id="badges" aria-label="내 배지 보기"><span data-icon="medal"></span><span class="wide">내 배지</span><b id="total">0/6</b></button>
  <button id="help" aria-label="도움말"><span data-icon="help"></span><span class="wide">도움말</span></button></div>
+ <button id="extras" aria-label="내 기록과 도움말"><span aria-hidden="true">•••</span>더보기</button>
 </div></header>
 <main class="wrap">
  <div id="study">
- <nav aria-label="계절과 문제 선택">
+ <nav aria-label="계절과 문제 선택" hidden>
   <div id="seasons"></div>
-  <button id="cases" aria-label="여섯 가지 연습 문제 선택"><span data-icon="grid"></span><span class="wide">문제 선택</span></button>
-  <button id="shuffle"><span data-icon="shuffle"></span>새 문제</button>
  </nav>
  <div class="workspace">
   <section class="card board" id="board" aria-label="동북아시아 연습 일기도">
    <div class="mapTop">
-    <h2><span data-icon="map"></span><span><span class="wide">동북아시아 </span>일기도</span></h2>
+    <button id="cases" aria-label="계절과 문제 선택"></button>
+    <button id="shuffle" aria-label="새 문제"><span data-icon="shuffle"></span><span>새 문제</span></button>
     <div id="layers" class="switch"><button data-layer="p">기압</button><button data-layer="t">기온 · 바람</button></div>
     <button id="zoom" aria-label="지도 확대" title="지도 확대"><span data-icon="zoom"></span></button>
    </div>
@@ -520,8 +773,9 @@ dialog .choices button>span:last-child{margin-left:auto;font-size:14px;color:#18
     <button id="answer"><span data-icon="eye"></span>정답 보기</button>
    </div>
    <div id="inspect" role="status" hidden></div>
-   <div id="review" hidden></div>
+
   </section>
+  <section class="card" id="review" hidden></section>
   <section id="mission" class="card" aria-label="오늘의 미션">
    <div id="steps" aria-label="학습 순서"></div>
    <div id="task" aria-live="polite"></div>
@@ -532,12 +786,13 @@ dialog .choices button>span:last-child{margin-left:auto;font-size:14px;color:#18
   <div class="card board">
    <div class="mapTop">
     <h2 id="labTitle"></h2>
+    <button id="book" class="plain" aria-pressed="false">실험 노트</button>
     <button id="motion" class="plain">멈춤</button>
     <button id="reset" class="plain"><span data-icon="retry"></span>처음으로</button>
    </div>
-   <canvas id="world" width="960" height="660" role="img" aria-label="날씨 실험 모형"></canvas>
+   <div id="labFrame"><canvas id="world" width="960" height="660" role="img" aria-label="날씨 실험 모형"></canvas></div>
    <div id="readings"></div>
-   <div id="compare" aria-label="실험 노트">
+   <div hidden id="compare" aria-label="실험 노트">
     <div><strong>실험 노트</strong><span id="memory">지금 날씨를 남기고 비교해요.</span></div>
     <button class="plain" data-lab="save">기록하기</button>
     <button class="plain" data-lab="exchange" hidden>바꿔 보기</button>
@@ -569,9 +824,9 @@ dialog .choices button>span:last-child{margin-left:auto;font-size:14px;color:#18
   </div>
   <div id="news" class="card" aria-live="polite"></div>
  </section>
- <footer><span id="caption">동북아시아 · 학습용 모의 관측 자료</span><button id="sources">자료와 학습 원리 <span data-icon="arrow"></span></button></footer>
+ <footer hidden><span id="caption">동북아시아 · 학습용 모의 관측 자료</span><button id="sources">자료와 학습 원리 <span data-icon="arrow"></span></button></footer>
 </main>
-<dialog id="modal"><div id="modalBody"></div><button id="close" aria-label="닫기"><span data-icon="x"></span></button></dialog>
+<dialog id="modal"><button id="close" aria-label="닫기"><span data-icon="x"></span></button><div id="modalBody"></div></dialog>
 <script id="weather-model">
 'use strict';
 // All coordinates use the map viewBox. Pressure is continuous, in hPa.
@@ -1200,7 +1455,7 @@ function mcq(){
   s+='</div>';
   if(chosen===right){
     const why=first?right.tag+' 지점은 '+value(right)+unit()+'로 '+f.abc.filter(o=>o!==right).map(o=>o.tag+'의 '+value(o)+unit()).join(', ')+'보다 '+(low()?'낮아요.':'높아요.'):q.explain;
-    s+=note('good','잘 찾았어요!',why)+next('go-'+(stage+1),first?'단서로 추리하기':'일기도 그리기');
+    s=head(first?q.ask:q.why)+note('good','잘 찾았어요!',why)+next('go-'+(stage+1),first?'단서로 추리하기':'일기도 그리기');
   }else if(chosen!==null){
     const wrong=first?chosen.tag+' 지점은 '+value(chosen)+unit()+'예요. 이보다 '+(low()?'낮은':'높은')+' 곳을 한 번 더 찾아볼까요?':q.explain;
     s+=note('retry','다시 살펴봐요',wrong);
@@ -1208,29 +1463,32 @@ function mcq(){
     s+=clue?note('','탐정의 힌트',hint):btn('hint',icon('bulb')+'힌트 보기','hint');
   }else{
     s+=btn('hint',icon('bulb')+'힌트 보기','hint');
-    if(clue)s+=note('','관측 단서',q.explain);
   }
   return s;
 }
+let reportParts=[];
 function task(){
   if(stage<2)return mcq();
   if(stage===2){
-    let s=head('일기도를 완성해요',false);
-    const goal=f.goal.closed?'한 바퀴 돌고 출발점으로 돌아와요.':f.key==='rain'?'북쪽의 선을 양쪽 끝까지 이어요.':'지도 가장자리까지 선을 이어요.';
-    s+=btn('iso','<div><b>1</b>　'+levelText()+' 등압선 그리기<span>'+goal+'</span></div>','drawitem');
-    s+=btn('suggest','<div><b>2</b>　'+lesson().task+'<span>'+lesson().feature+'</span></div>','drawitem');
-    s+='<div class="row">'+btn('guide',guide?'도움선 켜짐':'도움선 꺼짐','plain','id="guide" '+pressed(guide))+btn('hint',icon('bulb')+(clue?'힌트 끄기':'힌트'),'plain',pressed(clue))+'</div>';
-    s+=next('score','그림 확인하기');
-    s+='<p class="note blue">'+(analysis&&!analysis.ok?'주황색 ! 표시를 살펴봐요. '+analysis.tip:guide?(layer==='t'?'기온과 화살표가 달라지는 곳을 찾아요. 전선의 기호는 펜을 움직이면 자동으로 붙어요.':'주황색 점을 검정펜으로 이어요. 점 사이에서는 기압이 같은 곳을 짐작해 보세요.'):'관측값만 보고 도전해요. 4 hPa 간격으로 더 그려도 좋아요.')+'</p>';
+    const places=[...f.centers,...f.features];
+    const goal=f.goal.closed?'한 바퀴 그려 시작점과 만나요.':f.key==='rain'?'북쪽 선의 양쪽 끝까지 이어요.':'지도의 가장자리까지 이어요.';
+    const tip=analysis&&!analysis.ok?analysis.tip:tool==='move'?'지도를 끈 다음 펜을 골라요.':tool==='eraser'?'지울 선이나 기호를 콕 눌러요.':tool==='iso'?(level!==f.target?'미션의 등압선은 '+levelText()+'예요.':(guide?'주황 점을 따라 ':'')+goal):lesson().feature;
+    let s='<div class="drawSteps">'+btn('iso','① '+levelText()+' 잇기','plain',pressed(tool==='iso'))+
+      btn('suggest','② '+lesson().task,'plain',pressed(places.some(c=>c.type===tool)))+'</div>'+
+      '<p class="penTip">'+tip+'</p><div class="row drawActions">'+
+      btn('guide',guide?'도움선 켜짐':'도움선 꺼짐','plain','id="guide" '+pressed(guide))+
+      btn('hint',clue?'힌트 끄기':'힌트','plain',pressed(clue))+btn('score','그림 확인','primary')+'</div>';
     return s;
   }
   if(!analysis)return head('무엇을 알아냈나요?')+'<p class="desc">그린 선과 기호를 확인해 볼까요?</p>'+next('score','지금 확인하기');
   const done=analysis.ok&&guess===answerSite()&&reason===0;
   let s=head(done?'날씨 배지를 얻었어요!':'한 번 더 살펴볼까요?',false);
-  const parts=[[guess===answerSite(),'관측',guess===answerSite()?'세 곳의 값을 비교했어요.':'세 곳의 숫자를 먼저 비교해요.',0],
+  const parts=reportParts=[[guess===answerSite(),'관측',guess===answerSite()?'세 곳의 값을 비교했어요.':'세 곳의 숫자를 먼저 비교해요.',0],
     [reason===0,'추리',reason===0?'관측 단서로 날씨를 알아냈어요.':'단서를 읽고 알맞은 설명을 골라요.',1],
     ...analysis.parts];
-  for(const [ok,k,t,i] of parts)s+=btn('fix-'+i,icon(ok?'ok':'retry')+'<div><strong>'+k+'</strong>　'+t+'</div>','result '+(ok?'good':'retry'));
+  const focus=parts.find(a=>!a[0]);
+  s+='<div class="feedbackGrid">'+parts.map(([ok,k,t,i],j)=>btn('report-'+j,icon(ok?'ok':'retry')+k,'result '+(ok?'good':'retry'))).join('')+'</div>';
+  if(focus)s+='<p class="penTip">'+focus[2]+'</p>';
   if(done){
     s+=note('good',topic(),lesson().earth);
     s+=next('shuffle','다음 문제 도전');
@@ -1248,10 +1506,10 @@ function tools(){
   const types=['iso',...f.centers.map(c=>c.type),...f.features.map(c=>c.type)];
   const more=['iso','H','L','T','cold','warm','stationary','trough'].filter(k=>!types.includes(k));
   if(more.includes(tool)){types.push(tool);more.splice(more.indexOf(tool),1)}
-  for(const k of types){
+  for(const k of new Set(types)){
     const color=k==='stationary'?'<span class="color split"></span>':'<span class="color" style="background:'+colors[k]+'"></span>';
     const label=k.length===1?'<b class="sign" style="color:'+colors[k]+'">'+labels[k]+'</b>':color+labels[k];
-    h+=btn('pen-'+k,label,'',pressed(tool===k)+' aria-label="'+labels[k]+(k.length===1?' 도장':' 펜')+'"');
+    h+=btn('pen-'+k,k==='iso'?'<span class="pencil">✎</span><span class="penText">등압선</span>':label,'',pressed(tool===k)+' aria-label="'+labels[k]+(k.length===1?' 도장':' 펜')+'"');
     if(k==='iso')h+='<select id="levels" aria-label="등압선 기압값">'+Array.from(new Set(f.lines.map(l=>l.level))).map(v=>'<option '+(level===v?'selected':'')+'>'+v+'</option>').join('')+'</select>';
   }
   h+=btn('more','＋','','aria-label="다른 펜과 도장"')+'<i class="spacer"></i>';
@@ -1262,6 +1520,9 @@ function tools(){
   $('tools').innerHTML=h;
 }
 function render(){
+  $('mission').hidden=shown;
+  $('study').dataset.phase=shown?'answer':String(stage);
+  $('cases').innerHTML=seasonIcon(season())+season()+' ▾';
   $('total').textContent=medals.size+'/6';
   $('seasons').innerHTML=Object.keys(seasonIcons).map(s=>btn('season-'+s,seasonIcon(s)+s,'',pressed(s===season()))).join('');
   for(const b of document.querySelectorAll('[data-layer]'))b.setAttribute('aria-pressed',b.dataset.layer===layer);
@@ -1276,8 +1537,12 @@ function render(){
   }).join('');
   $('mission').className='card'+(stage===2?' drawing':'');
   $('task').innerHTML=task();
+  $('task').classList.toggle('responded',!!$('task').querySelector('.note'));
+  const answerButton=$('answer');
   tools();
-  if(camera.z>1&&canDraw)$('tools').insertAdjacentHTML('afterbegin',btn('move',icon('move')+'이동','',pressed(tool==='move')));
+  const toolbar=canDraw?$('tools'):document.querySelector('#board .mapBottom');
+  if(answerButton.parentElement!==toolbar)toolbar.append(answerButton);
+  if(camera.z>1&&canDraw)$('tools').insertAdjacentHTML('afterbegin',btn('move',icon('move'),'','aria-label="지도 이동" '+pressed(tool==='move')));
   $('legend').innerHTML=shown?'모범 답안 · 4 hPa 간격':layer==='p'?'<i class="dot"></i> 기압 (hPa)'+(guide?'<i class="rule"></i> 등압선 4 hPa':''):'기온 (℃)　→ 바람이 가는 쪽';
   $('answer').innerHTML=icon(shown?'x':'eye')+(shown?'정답 닫기':'정답 보기');
   $('answer').setAttribute('aria-pressed',shown);
@@ -1294,10 +1559,7 @@ function render(){
   paint();
 }
 function info(msg){$('inspect').textContent=msg;$('inspect').hidden=false}
-function showMap(){
-  const rect=$('board').getBoundingClientRect();
-  if(rect.top<0||rect.top>innerHeight*.38)$('board').scrollIntoView({block:'start'});
-}
+
 
 // Feedback checks both the part of the target covered and the part of the
 // drawing supported by that target. Blank work receives no credit.
@@ -1355,7 +1617,7 @@ function evaluate(){
   analysis=assess();
   if(analysis.ok&&guess===answerSite()&&reason===0)award();
   go(3);issue=analysis.fault;paint();
-  if(innerWidth<=890)$('mission').scrollIntoView({block:'nearest'});
+
 }
 function changed(){
   analysis=null;issue=null;selection=null;redo=[];render();
@@ -1370,11 +1632,12 @@ function setTool(k){
   tool=k;selection=null;issue=null;render();
 }
 function more(){
-  modal('펜과 도장','<div class="choices">'+Object.keys(labels).map(k=>btn('pen-'+k,'<span style="color:'+colors[k]+'">●</span> '+({H:'고기압 도장',L:'저기압 도장',T:'태풍 도장',iso:'등압선 · 검정',cold:'한랭 전선 · 파랑',warm:'온난 전선 · 빨강',stationary:'정체 전선 · 빨강과 파랑',trough:'기압골 · 보라 점선'}[k]))).join('')+'</div>');
+  modal('펜과 도장','<div class="choices palette">'+Object.keys(labels).map(k=>btn('pen-'+k,'<span style="color:'+colors[k]+'">●</span> '+({H:'고기압 도장',L:'저기압 도장',T:'태풍 도장',iso:'등압선 · 검정',cold:'한랭 전선 · 파랑',warm:'온난 전선 · 빨강',stationary:'정체 전선 · 빨강과 파랑',trough:'기압골 · 보라 점선'}[k]))).join('')+btn('redo',icon('redo')+'다시 실행','',''+(!redo.length?'disabled':''))+btn('trash',icon('trash')+'모두 지우기','',''+(!marks.length?'disabled':''))+'</div>');
 }
 function modal(title,html){
   $('modalBody').innerHTML='<h2>'+title+'</h2>'+html;
   $('modal').showModal();
+  $('modal').scrollTop=0;
 }
 function caseMenu(badges=false){
   modal(badges?'내 배지 · '+medals.size+'/6':'문제 선택','<p>'+(badges?'네 단계를 모두 마치면 배지를 얻어요. 한 번 더 연습할 문제를 골라요.':'같은 유형도 누를 때마다 관측값과 선의 위치가 바뀌어요.')+'</p><div class="choices">'+keys.map((key,i)=>btn('case-'+key,seasonIcon(names[i].split(" ")[0])+names[i]+'<span>'+(medals.has(key)?'✓ 획득':'도전')+'</span>')).join('')+'</div>');
@@ -1395,7 +1658,7 @@ $('answer').onclick=()=>{
   shown=!shown;overlay='off';selection=live=null;
   if(shown){priorLayer=layer;layer='p';resetCamera();if(tool==='move')tool='iso'}
   else layer=priorLayer;
-  render();showMap();
+  render();
 };
 function shuffle(){
   const candidates=keys.filter(k=>k!==f.key);
@@ -1420,6 +1683,11 @@ document.addEventListener('click',e=>{
   const [a,k]=b.dataset.act.split('-');
   if($('modal').open)$('modal').close();
   switch(a){
+    case 'report':{
+      const [ok,label,detail,step]=reportParts[+k];
+      modal(label,note(ok?'good':'retry',ok?'잘했어요':'이렇게 해 보세요',detail)+next('fix-'+step,'이 단계로 가기'));
+      break;
+    }
     case 'case':begin(k);break;
     case 'season':{
       const list=keys.filter((key,i)=>names[i].split(" ")[0]===k&&key!==f.key);
@@ -1430,14 +1698,14 @@ document.addEventListener('click',e=>{
       if(+k===3){evaluate();break}
       go(+k);
       if(+k===2){issue=analysis?.fault;paint()}
-      showMap();break;
+      break;
     case 'overlay':overlay=k;if(k!=='obs')layer='p';render();break;
-    case 'hint':clue=!clue;render();if(stage===2)showMap();break;
+    case 'hint':if(stage===1)modal('관측 단서','<p>'+lesson().explain+'</p>');else{clue=!clue;render()}break;
     case 'guide':guide=!guide;clue=false;render();break;
-    case 'iso':level=f.target;layer='p';shown=false;setTool('iso');showMap();break;
+    case 'iso':level=f.target;layer='p';shown=false;setTool('iso');break;
     case 'suggest':{
       const types=[...f.centers,...f.features].map(a=>a.type);
-      shown=false;setTool(types.find(t=>!marks.some(m=>m.type===t))||types[0]);showMap();break;
+      shown=false;setTool(types.find(t=>!marks.some(m=>m.type===t))||types[0]);break;
     }
     case 'pen':setTool(k);break;
     case 'eraser':case 'move':setTool(a);break;
@@ -1687,6 +1955,7 @@ const Studio=(()=>{
 
   let played=false;
   function render(){
+    $('studio').dataset.phase=phase;
     updateScore();
     const result=phase==='result',onAir=phase==='read',f=current();
     const maps=!onAir&&(!result||showTomorrow);
@@ -1765,16 +2034,14 @@ const Studio=(()=>{
       try{localStorage.setItem(store,JSON.stringify([...earned]))}catch{}
     }
   }
-  function top(){
-    if(innerWidth<=890)$('studio').scrollIntoView({block:'start'});
-  }
+
   $('towns').onclick=menu;
   document.addEventListener('click',e=>{
     const b=e.target.closest('[data-cast]');
     if(!b||$('studio').hidden)return;
     const [op,v]=b.dataset.cast.split('-');
     switch(op){
-      case 'city':$('modal').close();prepare(+v);top();return;
+      case 'city':$('modal').close();prepare(+v);return;
       case 'time':step=+v;visited.add(step);break;
       case 'tip':highlight=!highlight;break;
       case 'sky':sky=v;mismatch=false;break;
@@ -1783,19 +2050,19 @@ const Studio=(()=>{
       case 'back':phase='choose';break;
       case 'rehearse':if(!why)return;if(why!==sky){mismatch=true;break}phase='read';played=false;break;
       case 'revise':phase='reason';break;
-      case 'air':case 'audio':start(op==='audio');top();return;
+      case 'air':case 'audio':start(op==='audio');return;
       case 'stop':cancel();break;
       case 'result':case 'done':finish();break;
       case 'town':case 'map':showTomorrow=op==='map';break;
-      case 'retry':prepare(index);top();return;
+      case 'retry':prepare(index);return;
       case 'next':{
         const list=cities.map((_,i)=>(index+i+1)%cities.length);
         const next=list.find(i=>!earned.has(i)&&i!==index);
-        prepare(next===undefined?list[0]:next);top();return;
+        prepare(next===undefined?list[0]:next);return;
       }
     }
     render();
-    if(['tip','rehearse','result','done','revise'].includes(op))top();
+
   });
   window.addEventListener('pagehide',()=>{if(speaking){cancel();render()}});
   window.addEventListener('resize',()=>{if(!$('studio').hidden&&!board.hidden)chart()});
@@ -2132,6 +2399,8 @@ const Studio=(()=>{
       if(previousReady)html+='<button class="primary next" data-lab="why">성공! 왜 그럴까요? '+icon('arrow')+'</button>';
       else html+='<button class="hint" data-lab="tip">'+icon('bulb')+(tip?'힌트 닫기':'힌트 보기')+'</button>'+(tip?note('','이렇게 해 볼까요?',t.hint):'');
     }
+    $('controls').hidden=question||won;
+    $('lab').classList.toggle('solving',question||won);
     $('experiment').innerHTML=html;
   }
   function invalidate(){
@@ -2145,6 +2414,7 @@ const Studio=(()=>{
   function drawScene(now){
     frameId=null;
     if(mode==='studio'||mode==='map'||document.hidden)return;
+    if(!dirty&&prev&&now-prev<32){scheduleScene();return}
     const dt=!paused&&prev?Math.min(.07,(now-prev)*.001):0;
     prev=now;sceneTime+=dt;
     if(dirty){
@@ -2187,6 +2457,7 @@ const Studio=(()=>{
       $('lab').className='workspace'+(isWind()?'':' violet');
       $('labTitle').textContent=isWind()?'서울의 바람':'산을 넘는 구름';
       world.className=mode;
+      $('compare').hidden=true;$('readings').hidden=false;$('book').setAttribute('aria-pressed','false');
       controls();notebook();
       const first=tasks[mode].findIndex((_,i)=>!stars.has(mode+i));
       resetTask(first<0?3:first);
@@ -2209,7 +2480,7 @@ const Studio=(()=>{
     return point((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height);
   }
   world.addEventListener('pointerdown',e=>{
-    if(!isWind()||pointer!==null||e.button!==0)return;
+    if(question||won||!isWind()||pointer!==null||e.button!==0)return;
     const p=finger(e);pointer=e.pointerId;world.setPointerCapture(pointer);
     const near=['H','L'].find(k=>dist(p,s[k])<83);
     if(near)s.pick=near;
@@ -2223,6 +2494,11 @@ const Studio=(()=>{
   });
   for(const k of ['pointerup','pointercancel','lostpointercapture'])world.addEventListener(k,e=>{if(e.pointerId===pointer)pointer=null});
   $('controls').addEventListener('input',e=>{s[e.target.id]=Number(e.target.value);invalidate()});
+  $('book').onclick=()=>{
+    const open=$('compare').hidden;
+    $('compare').hidden=!open;$('readings').hidden=open;
+    $('book').setAttribute('aria-pressed',open);
+  };
   $('reset').onclick=()=>{
     const d=defaults();
     for(const key of variables())s[key]=d[key];
@@ -2249,7 +2525,7 @@ const Studio=(()=>{
     if(dir){s.direction=Number(dir);invalidate()}
     if(lab==='city')moveCenter(city.x,city.y);
     if(lab==='swap'){[s.H,s.L]=[s.L,s.H];invalidate()}
-    if(lab==='tip'){tip=!tip;challenge()}
+    if(lab==='tip')modal('실험 힌트',note('','이렇게 해 볼까요?',tasks[mode][active].hint))
     if(lab==='why'&&!dirty&&tasks[mode][active].ready()){question=true;challenge()}
     if(lab==='next'){
       const missed=tasks[mode].findIndex((_,i)=>!stars.has(mode+i));
@@ -2290,6 +2566,47 @@ const Studio=(()=>{
     '<h4>기압과 바람</h4><p>북반구에서 지표 부근의 바람이 고기압에서는 시계 방향으로 퍼지고 저기압에서는 반시계 방향으로 모이는 모습을 단순화했어요. 같은 거리에서 기압 차가 클수록 바람이 강해져요. 세기는 실험 안에서 비교하는 상대적인 값이에요.</p>'+
     '<h4>산을 타고 오르는 공기</h4><p>습한 공기가 산을 오를 때 식어 구름이 생기고 비가 내릴 수 있어요. 이해하기 쉽게 수증기와 산 높이에 따라 구름과 비가 나타나는 기준을 정했어요. 막대는 단위가 없는 연습용 눈금이에요. 실제 강수량이나 구름 높이를 예측할 수는 없어요.</p>'+
     '<p>미국 기상청 자료 · <a href="https://www.weather.gov/jkl/education">기압과 바람</a> · <a href="https://forecast.weather.gov/glossary.php?word=orographic+lifting">지형성 상승</a></p><p>해안선은 Natural Earth의 공개 자료를 사용했어요.</p>');
+})();
+// Fit the actual drawing surface instead of stretching it. Pointer coordinates
+// and pressure labels use this same rectangle, including after rotation.
+(()=>{
+  $('frame').append($('inspect'));
+  const boxes=[['frame','map'],['labFrame','world'],['scene','chart'],['scene','screen']];
+  function fit(){
+    for(const [parent,id] of boxes){
+      const area=$(parent),item=$(id);
+      if(!area.clientHeight||item.hidden)continue;
+      const ratio=id==='screen'?16/9:W/H;
+      const width=Math.floor(Math.min(area.clientWidth, area.clientHeight*ratio));
+      if(width<=0)continue;
+      const changed=item.style.width!==width+'px';
+      if(changed){
+        item.style.width=width+'px';item.style.height=Math.floor(width/ratio)+'px';
+        if(id==='map')schedule();
+      }
+    }
+  }
+  function resize(){
+    const vp=window.visualViewport;
+    const height=vp&&Math.abs(vp.scale-1)<.01?vp.height:innerHeight;
+    document.documentElement.style.setProperty('--fit',Math.floor(height)+'px');
+    fit();
+  }
+  if(typeof ResizeObserver==='function'){
+    const observer=new ResizeObserver(fit);
+    for(const id of ['frame','labFrame','scene'])observer.observe($(id));
+  }
+  new MutationObserver(fit).observe($('screen'),{attributes:true,attributeFilter:['hidden']});
+  window.addEventListener('resize',resize);
+  window.visualViewport?.addEventListener('resize',resize);
+  resize();
+  $('extras').onclick=()=>modal('날씨 놀이터','<div class="choices">'+
+    ['badges','help','sources'].map(id=>'<button data-extra="'+id+'">'+$(id).innerHTML.replace('id="total"','')+'</button>').join('')+'</div>');
+  $('modal').addEventListener('click',e=>{
+    const b=e.target.closest('[data-extra]');
+    if(!b)return;
+    $('modal').close();$(b.dataset.extra).click();
+  });
 })();
 </script>
 <script>

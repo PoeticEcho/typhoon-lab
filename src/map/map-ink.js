@@ -1,5 +1,5 @@
 import { clamp, DEG, drawCoastPath, lonDelta } from "./map-geometry.js";
-import { sampleGrid, scaleFor, shade, trackColor } from "./map-field.js";
+import { locator, valueAt, scaleFor, shade, trackColor } from "./map-field.js";
 
 const RAD = Math.PI * 2;
 const uiFont = 'system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
@@ -53,22 +53,36 @@ export function drawTerrain(ctx,camera) {
   ctx.strokeStyle="#8fac91";ctx.lineWidth=.8;ctx.stroke();
 }
 
+// Only geometry is stable between model updates. Values and land masks are
+// read from the current grid even if two simulations have identical extents.
+const projections = new WeakMap();
 export function buildFieldImage(canvas,camera,grid,layer,windAt) {
   if(!grid) return false;
   const w=clamp(Math.round(camera.width/5),20,160),h=clamp(Math.round(camera.height/5),16,110);
-  canvas.width=w;canvas.height=h;
-  const ctx=canvas.getContext("2d");
-  if(!ctx) return false;
-  const image=ctx.createImageData(w,h), data=image.data;
-  for(let y=0;y<h;y++) for(let x=0;x<w;x++) {
-    const [lon,lat]=camera.geo((x+.5)/w*camera.width,(y+.5)/h*camera.height);
-    if(Math.abs(lat)>90)continue;
-    const value=layer==="wind" ? Math.hypot(...windAt(lon,lat)) : sampleGrid(grid,layer,lon,lat);
+  const key=[camera.width,camera.height,camera.lon,camera.lat,camera.span,grid.cols,grid.rows,grid.step,grid.west,grid.south].join("/");
+  let projection=projections.get(canvas);
+  if(!projection || key!==projection.key) {
+    if(canvas.width!==w)canvas.width=w;
+    if(canvas.height!==h)canvas.height=h;
+    const ctx=canvas.getContext("2d");
+    if(!ctx)return false;
+    const cells=[];
+    for(let y=0;y<h;y++) for(let x=0;x<w;x++) {
+      const [lon,lat]=camera.geo((x+.5)/w*camera.width,(y+.5)/h*camera.height);
+      if(Math.abs(lat)<=90)cells.push({lon,lat,at:locator(grid,lon,lat),i:(y*w+x)*4});
+    }
+    projection={key,ctx,cells,image:ctx.createImageData(w,h)};
+    projections.set(canvas,projection);
+  }
+  const {ctx,cells,image}=projection, data=image.data;
+  data.fill(0);
+  for(const {lon,lat,at,i} of cells) {
+    const value=layer==="wind" ? Math.hypot(...windAt(lon,lat,at)) : valueAt(grid[layer],at);
     if(value===null)continue;
     // The temperature field is sea surface temperature and has no land colour.
-    const land=grid.land ? sampleGrid(grid,"land",lon,lat) : null;
+    const land=valueAt(grid.land,at);
     if(layer==="temp" && land!==null && land>.5)continue;
-    const c=shade(layer,value), i=(y*w+x)*4;
+    const c=shade(layer,value);
     data[i]=c[0];data[i+1]=c[1];data[i+2]=c[2];data[i+3]=layer==="wind"?(land>.5?50:112):(land>.5?125:192);
   }
   ctx.putImageData(image,0,0);return true;

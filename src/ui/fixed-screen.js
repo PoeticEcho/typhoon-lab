@@ -165,6 +165,7 @@ function missionCards(main, focusMissions) {
     list.style.setProperty("--home-cols",String(perPage));
     cards.forEach((card,i)=>card.hidden=(i<start||i>=start+perPage));
     nav.hidden = pages<=1;
+    list.parentElement.classList.toggle('is-paged', pages>1);
     count.textContent = (1+Math.floor(start/perPage))+" / "+pages;
     back.disabled=start===0; next.disabled=start+perPage>=cards.length;
   }

@@ -1,10 +1,9 @@
 import {journalList,stormReplay,ending} from "./journal.js";
-import {makeWindField} from "../map/map-field.js";
 import {worldClient} from "./client.js";
 import {mapButton, mapScreen, readingText} from "./screen.js";
 import {chooseTool, chooseDisplay, positionPanel, worldSettings} from "./panels.js";
 import {gridReading, layerNames, toolInfo} from "./tools.js";
-import {dialog} from "../ui/dom.js";
+import {dialog,icon} from "../ui/dom.js";
 import {saveBook} from "../core/storage.js";
 import {elapsedTime} from "../core/time.js";
 import {adultControls, challengeBadge, challengeDialog, challengeInfo, modeSwitch, observationCards, researchBadge, tabletConsole} from "./adult-panel.js";
@@ -18,11 +17,11 @@ export function showWorld(app, adult=false, research=false) {
   let frame,closed=false,busy=0,playing=false,timer=0,layer="wind",wind=true,tool=adult?"inspect":"formation";
   const rates = research ? [...playbackRates, 8] : playbackRates;
   let rateIndex = 0, brush = 1;
-  let sampleWind=null;
+
   let contours=adult, surveyFirst=null, focusNatural=false;
   const sessionKey = research ? "researchWorld" : adult ? "adultWorld" : "world";
   const earned = {...app.book.sessions.adultStars};
-  let point={lon:140,lat:16},note="지도에 구름 씨앗을 놓은 뒤 재생해 봐.";
+  let point={lon:140,lat:16},note="바다를 톡 눌러 씨앗을 놓고, 재생을 눌러요.";
   let impactLoading = false;
   const ui=mapScreen(app,{mode:adult?"adult":"world",title:research?"자유 연구실":"세계 태풍 실험실",kicker:research?"어른 모드":"자유 실험",onPoint:tap,modes:modeSwitch(adult),
     toolbar:mapButton("재생","geo-play","play","primary")+mapButton("<span>×1</span>","playback-rate","clock")+(adult?mapButton("+1시간","geo-step"):"")+mapButton("도구","tools","flask")+mapButton("지도 색","display","layers")});
@@ -42,15 +41,16 @@ export function showWorld(app, adult=false, research=false) {
       mapButton("해역 이동","research-basins","map")+mapButton("도구 1겹","research-brush","layers")+"</div>");
   }
   if(!adult)ui.$(".geo-extra").innerHTML='<div class="weather-tray" aria-label="태풍에 놓을 조건">'+
-    [["warm","따뜻한 물","plus"],["moisture","수증기","plus"],["cool","찬물","minus"],["high-shear","큰 바람 차이","minus"],["pair","두 씨앗","pair"]]
-      .map(([key,label,kind])=>'<button type="button" data-action="quick-'+key+'" class="'+kind+'" aria-pressed="false">'+label+'</button>').join("")+'</div>';
+    [["formation","태풍 씨앗","seed"],["warm","따뜻한 물","plus"],["moisture","수증기","plus"],["cool","찬물","minus"],["pair","두 씨앗","pair"]]
+      .map(([key,label,kind])=>'<button type="button" data-action="quick-'+key+'" class="'+kind+'" aria-pressed="false">'+icon(toolInfo[key]?.icon||'copy',22)+'<span>'+label+'</span>'+'</button>').join("")+'</div>';
   const toast=document.createElement("aside");toast.className="storm-toast";toast.setAttribute("role","status");toast.hidden=true;
   ui.$(".geo-chart").append(toast);
   const client=worldClient((tick,total)=>ui.summary("바다를 다시 그리는 중 · "+tick+" / "+total));
-  ui.top((adult?mapButton("피해 집계","impact-report","notebook")+mapButton("도전 0/5","adult-challenges","spark")+
+  const extras=(adult?mapButton("피해 집계","impact-report","notebook")+mapButton("도전 0/5","adult-challenges","spark")+
     (research?mapButton("도전 바다","lab-adult","compass"):mapButton("연구실","adult-research","lock")):
     mapButton("내 태풍 비교","regional","copy"))+
-    mapButton(adult?"경로 기록":"기록","archive","notebook")+mapButton(adult?"설정":"세계 설정","settings","globe"));
+    mapButton(adult?"경로 기록":"기록","archive","notebook")+mapButton(adult?"설정":"세계 설정","settings","globe");
+  ui.top(adult ? extras : mapButton("더보기","world-more","layers"));
   const impactButton=ui.$('[data-action="impact-report"]');
   const singleStep=ui.$('[data-action="geo-step"]');
   const badge=ui.$('[data-action="adult-challenges"]');
@@ -73,9 +73,12 @@ export function showWorld(app, adult=false, research=false) {
   function render(){
     if(!frame||closed)return;
     ui.map.set({...frame,layer,wind,moving:wind,point,contours});
-    ui.tag((tool==="pair"?"두 씨앗":toolInfo[tool].label)+" · "+elapsedTime(frame.elapsed));
+    ui.tag((tool==="pair"?"두 씨앗":!adult&&tool==="formation"?"태풍 씨앗":toolInfo[tool].label)+" · "+elapsedTime(frame.elapsed));
     ui.key("모형 "+layerNames[layer]+(contours?" · 등압선 hPa":" · 선 끝이 바람이 가는 쪽"));
-    ui.$(".weather-tray").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.action==="quick-"+tool)));
+    for(const b of ui.$(".weather-tray").children){
+      const pressed=String(b.dataset.action==="quick-"+tool);
+      if(b.getAttribute("aria-pressed")!==pressed)b.setAttribute("aria-pressed",pressed);
+    }
     if(adult){
       const value=reading(point.lon,point.lat);
       updateMeters(value,point);
@@ -93,7 +96,7 @@ export function showWorld(app, adult=false, research=false) {
     try{
       const reply=await client.send(msg);if(closed)return;
       const previous=frame;
-      frame=reply.frame;sampleWind=makeWindField(frame.grid,frame.storms);
+      frame=reply.frame;
       if(msg.type==="new"||msg.type==="undo"){latestEnd=null;toast.hidden=true;clearTimeout(toastTimer);pairFirst=null;surveyFirst=null;focusNatural=false;}
       if(focusNatural && frame.genesisSite){focusNatural=false;findNatural();}
       if(previous&&msg.type==="step"){
@@ -137,8 +140,8 @@ export function showWorld(app, adult=false, research=false) {
   }
   function reading(lon,lat){
     const data=gridReading(frame.grid,lon,lat);
-    if(!data||!sampleWind)return data;
-    const [u,v]=sampleWind(lon,lat),wind=Math.hypot(u,v);
+    if(!data)return data;
+    const [u,v]=ui.map.windAt(lon,lat),wind=Math.hypot(u,v);
     const bearing=["동","북동","북","북서","서","남서","남","남동"][(Math.round(Math.atan2(v,u)/(Math.PI/4))+8)%8];
     return {...data,wind,direction:wind>=.2?bearing+"쪽으로":"거의 고요"};
   }
@@ -280,6 +283,11 @@ export function showWorld(app, adult=false, research=false) {
   }
   return {action(a){
     if(ui.nav(a,()=>{ui.map.center(point.lon,point.lat,63);render();}))return;
+    if(a==="world-more"){
+      dialog(app,"더 해 볼까요?",'<div class="kid-options">'+extras+mapButton("큰 바람 차이 놓기","quick-high-shear","wind")+'</div>',
+        (id,el,close)=>{close();app.active?.action?.(id);});
+      return;
+    }
     if(a==="regional"){app.go("experiment");return;}
     if(a==="playback-rate"){rateIndex=(rateIndex+1)%rates.length;showRate();return;}
     if(a==="adult-challenges"){showChallenges();return;}
