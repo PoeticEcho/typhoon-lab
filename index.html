@@ -10,13 +10,13 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta
       name="description"
-      content="모리와 몽실과 함께 태풍이 생기고 이동하는 이유를 실험하고, 실제 태풍이 지나간 길을 찾아봐요."
+      content="모리와 함께 태풍을 만들고, 구름 캐스터와 함께 일기도를 그리며 내일의 날씨를 예보해 봐요."
     />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ko_KR" />
-    <meta property="og:site_name" content="태풍아 불어라!" />
-    <meta property="og:title" content="태풍아 불어라! · 어린이 바다 관측소" />
-    <meta property="og:description" content="따뜻한 바다에서 자란 태풍은 어디로 갈까요? 다섯 가지 실험과 실제 태풍의 이동 경로로 알아봐요." />
+    <meta property="og:site_name" content="태풍탐험대" />
+    <meta property="og:title" content="태풍탐험대 · 태풍아 불어라!와 날씨 놀이터" />
+    <meta property="og:description" content="태풍을 따라 바다로 떠날까요? 일기도를 그리고 날씨를 예보해 볼까요?" />
     <meta property="og:url" content="https://taepoong.vercel.app/" />
     <meta property="og:image" content="https://taepoong.vercel.app/brand/typhoon-share-mori.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
@@ -26,17 +26,47 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://taepoong.vercel.app/brand/typhoon-share-mori.jpg" />
     <meta name="twitter:image:alt" content="바다 관측소에서 망원경을 든 갈매기 모리와 바다 위의 태풍 소용돌이" />
-    <link rel="manifest" href="./manifest.webmanifest?v=mori" />
+    <link rel="manifest" href="./manifest.webmanifest?v=expedition" />
     <link rel="icon" href="./brand/mori-favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" href="./brand/mori-icon-48.png" sizes="48x48" type="image/png" />
     <link rel="apple-touch-icon" href="./brand/mori-apple-touch.png" sizes="180x180" />
-    <title>태풍아 불어라! · 어린이 바다 관측소</title>
+    <title>태풍탐험대 · 태풍아 불어라!와 날씨 놀이터</title>
   </head>
   <body>
-    <a class="skiplink" href="#main">본문으로</a>
-    <div id="app"></div>
+    <a class="skiplink" href="#expedition-title">본문으로</a>
+    <main id="expedition" aria-labelledby="expedition-title">
+      <picture>
+        <source media="(max-aspect-ratio: 7/10)" srcset="./art/expedition-tall.webp">
+        <source media="(max-aspect-ratio: 7/5)" srcset="./art/expedition-square.webp">
+        <img src="./art/expedition-wide.webp" alt="" fetchpriority="high">
+      </picture>
+      <div class="expedition-heading">
+        <h1 id="expedition-title" tabindex="-1"><img src="./art/expedition-title.svg" alt="태풍탐험대"></h1>
+        <p>오늘은 어디로 떠나 볼까요?</p>
+      </div>
+      <div class="expedition-choices">
+        <a href="#home">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path fill="#ff8044" d="M58 4C37 4 9 11 9 34a22 22 0 0 0 5 14c-1-7 0-12 2-16 0 12 11 18 21 15C31 52 22 55 6 60c22 0 49-7 49-30a22 22 0 0 0-5-14c1 7 0 12-2 16 0-12-11-18-21-15C33 12 42 9 58 4Z"/>
+            <circle cx="32" cy="32" r="8" fill="white"/>
+          </svg>
+          <span><strong>태풍아 불어라!</strong><small>태풍을 만들고 길을 따라가요</small></span>
+        </a>
+        <a href="./weather-forecast/">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <g stroke="#ffad1b" stroke-width="4" stroke-linecap="round">
+              <path d="M24 4v5M24 39v5M4 24h5M39 24h5M10 10l4 4M34 34l4 4M10 38l4-4M34 14l4-4"/>
+              <circle cx="24" cy="24" r="10" fill="#ffda46"/>
+            </g>
+            <path d="M22 55C7 55 7 35 21 35c2-17 28-18 30 1 13 1 12 19 0 19Z" fill="#dcf4ff" stroke="#2387e4" stroke-width="4"/>
+          </svg>
+          <span><strong>날씨 놀이터</strong><small>일기도를 그리고 날씨를 알려요</small></span>
+        </a>
+      </div>
+    </main>
+    <div id="app" hidden></div>
     <noscript
-      >바다 실험을 보려면 브라우저에서 자바스크립트를 켜 주세요.</noscript
+      >태풍 실험을 하려면 브라우저에서 자바스크립트를 켜 주세요.</noscript
     >
     <script src="./voyage/src/narrator.js"></script>
     <script type="module" src="/src/main.js"></script>

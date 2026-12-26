@@ -1,6 +1,7 @@
 import "./style.css";
 import "./screen.css";
 import "./world/world.css";
+import "./expedition.css";
 import {installScreen,mountScreen} from "./ui/fixed-screen.js";
 import {researchUnlocked} from "./world/challenges.js";
 import {showWorld} from "./world/room.js";
@@ -20,8 +21,11 @@ import { installRecordedVoice } from "./core/recorded-voice.js";
 import voiceTracks from "./content/voice-tracks.json";
 import { openVoiceSettings } from "./ui/voice-settings.js";
 installRecordedVoice(window, voiceTracks);
+const expedition = document.getElementById("expedition");
+const expeditionTitle = document.getElementById("expedition-title");
+const startTitle = document.title;
 const root = document.getElementById("app");
-root.innerHTML = `<header class="site-header"><div class="nav-wrap"><button class="brand" data-action="home" aria-label="태풍아 불어라! 탐험 기지"><img src="./brand/mori-icon-48.png" alt=""><span>태풍아 불어라!</span></button>
+root.innerHTML = `<header class="site-header"><div class="nav-wrap"><button class="to-expedition" data-action="start" aria-label="메인 · 태풍탐험대 체험 선택"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 11 12 2l10 9M4 9v12h5v-7h6v7h5V9"/></svg>메인</button><button class="brand" data-action="home" aria-label="태풍아 불어라! 탐험 기지"><img src="./brand/mori-icon-48.png" alt=""><span>태풍아 불어라!</span></button>
 <nav aria-label="관측소 메뉴"><button data-action="home">${icon("compass")}<span>탐험 기지</span></button><button data-action="lab">${icon("flask")}<span>자유 실험실</span></button><button data-action="notebook">${icon("notebook")}<span>관찰 일지</span></button></nav>
 <div class="sound-controls"><button class="sound-button" data-action="toggle-sound"></button><button class="voice-settings" data-action="voice-settings" title="목소리 설정" aria-label="목소리 설정" aria-haspopup="dialog">⌄</button></div></div></header><main id="main" class="shell" tabindex="-1"></main>
 <footer class="site-footer"><span>${icon("waves", 18)} 어린이 바다 관측소</span><button data-action="credits">만든 사람들 · 자료</button></footer>`;
@@ -40,7 +44,7 @@ const app = {
 };
 document.querySelector(".skiplink").addEventListener("click", (event) => {
   event.preventDefault();
-  app.main.focus();
+  (expedition.hidden ? app.main : expeditionTitle).focus();
 });
 function soundUI() {
   const b = root.querySelector(".sound-button");
@@ -68,8 +72,8 @@ function go(route, params = {}, historyMode = "push") {
     return;
   }
   const path =
-    route === "home"
-      ? "#home"
+    route === "start"
+      ? location.pathname + location.search
       : route === "mission"
         ? "#mission/" + id
         : route === "tutorial" && params.mission
@@ -78,7 +82,7 @@ function go(route, params = {}, historyMode = "push") {
             ? "#history/" + encodeURIComponent(params.recordId) + (params.impact ? "/impact" : "")
             : "#" + route;
   if (historyMode === "replace") history.replaceState({}, "", path);
-  else if (historyMode === "push" && location.hash !== path)
+  else if (historyMode === "push" && location.href !== new URL(path, location.href).href)
     history.pushState({}, "", path);
   app.closeDialog?.();
   unmountScreen();
@@ -86,6 +90,17 @@ function go(route, params = {}, historyMode = "push") {
   app.active = null;
   stopVoice();
   app.route = route;
+  const atStart = route === "start";
+  expedition.hidden = !atStart;
+  root.hidden = atStart;
+  document.querySelector(".skiplink").href = atStart ? "#expedition-title" : "#main";
+  if (atStart) {
+    unmountScreen = () => {};
+    app.main.textContent = "";
+    document.title = startTitle;
+    if (historyMode !== "replace") expeditionTitle.focus({ preventScroll: true });
+    return;
+  }
   app.main.className =
     "shell " + (route === "home" ? "home-page" : "activity-page");
   if (route === "home") showHome(app);
@@ -123,6 +138,10 @@ function go(route, params = {}, historyMode = "push") {
 }
 function locationRoute(initial = false) {
   const [slug, raw, detail] = location.hash.slice(1).split("/");
+  if (!slug || slug === "start") {
+    go("start", {}, "none");
+    return;
+  }
   const r = ["home", "tutorial", "mission", "lab", "lab-adult", "lab-research", "notebook", "history", "observatory", "column", "experiment"].includes(slug)
     ? slug
     : "home";
@@ -162,7 +181,7 @@ root.addEventListener("click", (e) => {
     credits();
     return;
   }
-  if (["home", "lab", "lab-adult", "lab-research", "tutorial", "notebook", "history", "observatory", "column", "experiment"].includes(a)) {
+  if (["start", "home", "lab", "lab-adult", "lab-research", "tutorial", "notebook", "history", "observatory", "column", "experiment"].includes(a)) {
     if (!b.classList.contains("world-mode") || app.route !== a) go(a);
     return;
   }

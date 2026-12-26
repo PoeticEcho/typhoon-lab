@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 632 161" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <title>태풍탐험대</title>
+  <defs>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#fff584"/><stop offset="1" stop-color="#ffc135"/>
+    </linearGradient>
+    <g id="storm">
+      <path transform="translate(62 43) rotate(-9 43 43)" d="M39 9H5V76H40 M5 42H35 M59 5V84 M59 40H84 M84 2V89"/>
+      <path transform="translate(167 27) rotate(-5 44 45)" d="M7 0H81 M21 1V23 M67 1V23 M8 24H80 M1 43H87 M44 43V53 M44 71a26 12 0 1 0 .1 0"/>
+    </g>
+    <g id="team">
+      <path transform="translate(276 22) rotate(-1 44 45)" d="M47 7H6V47H49 M7 27H44 M72 3V50 M72 25H90 M17 66H72V91H17Z"/>
+      <path transform="translate(381 27) rotate(5 44 45)" d="M19 -4H36 M1 13H53 M25 30a16 11 0 1 0 .1 0 M58 34H79 M79 1V51 M17 69H79V94H17Z"/>
+      <path transform="translate(487 43) rotate(10 44 43)" d="M38 10H5V76H40 M59 5V84 M59 40H84 M84 2V89"/>
+    </g>
+    <g id="letters"><use xlink:href="#storm"/><use xlink:href="#team"/></g>
+    <path id="glint" d="M0 -19Q3 -3 14 0Q3 3 0 19Q-3 3 -14 0Q-3 -3 0 -19Z" fill="#ffeb70" stroke="white" stroke-width="3"/>
+  </defs>
+  <use xlink:href="#letters" stroke="#174075" stroke-width="36" y="7"/>
+  <use xlink:href="#letters" stroke="#fffcde" stroke-width="36"/>
+  <use xlink:href="#letters" stroke="#134983" stroke-width="26"/>
+  <use xlink:href="#storm" stroke="url(#gold)" stroke-width="14"/>
+  <use xlink:href="#team" stroke="#fffdf1" stroke-width="14"/>
+  <use xlink:href="#glint" transform="translate(26 77) rotate(-12)"/>
+  <use xlink:href="#glint" transform="translate(53 29) scale(.58)"/>
+  <use xlink:href="#glint" transform="translate(604 75) rotate(10)"/>
+  <use xlink:href="#glint" transform="translate(574 25) scale(.6)"/>
+</svg>

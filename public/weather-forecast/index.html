@@ -422,6 +422,18 @@ dialog .choices button>span:last-child{margin-left:auto;font-size:14px;color:#18
  #headline{font-size:10px}
  .tag{font-size:11px}
 }
+
+.weather-name,.to-expedition{display:flex;align-items:center}.weather-name .to-expedition{margin-right:10px}
+.to-expedition{gap:5px;justify-content:center;min-height:44px;padding:0 12px;border:1px solid #c5dcff;border-radius:14px;color:#174faa;background:#eef6ff;text-decoration:none;font-weight:800;white-space:nowrap}
+.to-expedition:hover{background:#dcecff}
+@media(max-width:1180px){.actions .wide{display:none}}
+@media(max-width:1000px){.weather-name .to-expedition{margin-right:7px}h1{font-size:22px}h1 svg{width:43px}}
+@media(max-width:590px){
+ .to-expedition{flex-direction:column;gap:2px;font-size:11px;min-width:42px;line-height:1;min-height:42px;padding:2px;border-radius:11px}
+ .actions{gap:4px}
+}
+@media(max-width:390px){.weather-name h1 svg{display:none}.weather-name h1{font-size:19px}}
+@media(max-width:350px){.weather-name .to-expedition{margin-right:5px}.weather-name h1{font-size:17px}}
 </style>
 </head>
 <body>
@@ -472,7 +484,10 @@ dialog .choices button>span:last-child{margin-left:auto;font-size:14px;color:#18
  <symbol id="winter" viewBox="0 0 32 32"><path stroke="#3fa8ed" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M16 2v28M4 9l24 14M4 23 28 9M12 5l4 4 4-4M12 27l4-4 4 4M4 14l6-1-2-6M8 25l2-6-6-1M28 14l-6-1 2-6M24 25l-2-6 6-1"/></symbol>
 </defs></svg>
 <header><div class="wrap">
- <h1><svg aria-hidden="true"><use href="#logo"/></svg>날씨 놀이터</h1>
+ <div class="weather-name">
+  <a class="to-expedition" href="../" aria-label="메인 · 태풍탐험대 체험 선택"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 11 12 2l10 9M4 9v12h5v-7h6v7h5V9"/></svg>메인</a>
+  <h1><svg aria-hidden="true"><use href="#logo"/></svg>날씨 놀이터</h1>
+ </div>
  <div id="areas" role="group" aria-label="놀이 선택">
   <button data-area="map" aria-pressed="true"><span data-icon="map"></span>일기도 탐정</button>
   <button data-area="wind" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h11a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M4 16h10a3 3 0 1 1-3 3" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>바람 실험실</button>
@@ -2276,5 +2291,9 @@ const Studio=(()=>{
     '<h4>산을 타고 오르는 공기</h4><p>습한 공기가 산을 오를 때 식어 구름이 생기고 비가 내릴 수 있어요. 이해하기 쉽게 수증기와 산 높이에 따라 구름과 비가 나타나는 기준을 정했어요. 막대는 단위가 없는 연습용 눈금이에요. 실제 강수량이나 구름 높이를 예측할 수는 없어요.</p>'+
     '<p>미국 기상청 자료 · <a href="https://www.weather.gov/jkl/education">기압과 바람</a> · <a href="https://forecast.weather.gov/glossary.php?word=orographic+lifting">지형성 상승</a></p><p>해안선은 Natural Earth의 공개 자료를 사용했어요.</p>');
 })();
+</script>
+<script>
+  // A standalone HTML download has no parent site on the device.
+  if(location.protocol === 'file:') document.querySelector('.to-expedition').href='https://poeticecho.github.io/typhoon-lab/';
 </script>
 </body></html>

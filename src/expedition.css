@@ -1,0 +1,196 @@
+/* Keep the two choices beneath their guides, even on a short landscape phone. */
+#expedition {
+  position: relative;
+  width: 100%;
+  height: var(--screen-height, 100vh);
+  isolation: isolate;
+  overflow: hidden;
+  text-align: center;
+  background: #159eed;
+  color: white;
+  letter-spacing: -.04em;
+  -webkit-text-size-adjust: 100%;
+}
+#expedition picture, #expedition picture img {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+  z-index: -1;
+}
+.expedition-heading {
+  position: absolute;
+  top: max(3%, env(safe-area-inset-top)); left: 0; width: 100%;
+}
+#expedition-title {
+  width: min(64vw, 76vh, 760px);
+  margin: 0 auto;
+  line-height: 0;
+}
+#expedition-title img { width: 100%; }
+.expedition-heading p {
+  font-size: clamp(16px, 2.8vh, 30px);
+  line-height: 1.2;
+  font-weight: 850;
+  color: #fff;
+  text-shadow: 0 2px 2px #0266ac, 0 1px 8px #0056a2;
+}
+.expedition-choices {
+  position: absolute;
+  right: 50%; bottom: max(6%, calc(env(safe-area-inset-bottom) + 12px));
+  width: min(82%, 170vh);
+  transform: translateX(50%);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  justify-items: center;
+  align-items: center;
+  gap: 0;
+}
+.expedition-choices a {
+  --top: #ff9742;
+  --bottom: #f55820;
+  --edge: #ae360d;
+  --ink: #8e2402;
+  font-size: clamp(17px, min(2.65vw, 4.5vh), 42px);
+  width: min(94%, 13em);
+  display: flex;
+  gap: .4em;
+  align-items: center;
+  padding: .4em .65em .43em .42em;
+  border-radius: 2em;
+  border: max(3px, .13em) solid #fffef6;
+  background: linear-gradient(var(--top), var(--bottom));
+  box-shadow: inset 0 .1em .03em #ffffff70, inset 0 -.1em #0001, 0 .18em var(--edge), 0 .32em .38em #09355260;
+  text-decoration: none;
+  color: white;
+  text-shadow: 0 .06em .05em var(--ink), 0 0 .25em var(--ink);
+  touch-action: manipulation;
+  transition: transform .17s ease, filter .17s ease;
+}
+.expedition-choices a + a {
+  --top: #219cf4;
+  --bottom: #1163d6;
+  --edge: #093e96;
+  --ink: #06377a;
+}
+.expedition-choices svg {
+  flex: none;
+  width: 1.98em;
+  height: 1.98em;
+  padding: .17em;
+  background: #fffef5;
+  border-radius: 50%;
+  box-shadow: 0 .07em .06em #0003;
+}
+.expedition-choices span { flex: 1; white-space: nowrap; }
+.expedition-choices strong, .expedition-choices small { display: block; }
+.expedition-choices strong { font-weight: 950; line-height: 1.25; letter-spacing: -.055em; }
+.expedition-choices small { font-size: .48em; line-height: 1.5; font-weight: 700; margin-top: .13em; }
+.expedition-choices a::after {
+  content: "";
+  width: .33em;
+  height: .33em;
+  flex: none;
+  border: solid white;
+  border-width: .135em .135em 0 0;
+  transform: rotate(45deg);
+  margin-right: .14em;
+}
+@media (hover:hover) {
+  .expedition-choices a:hover { transform: translateY(-.13em); filter: saturate(1.18); }
+}
+#expedition a:focus-visible { outline: 5px solid #182f69; outline-offset: 5px; }
+.expedition-choices a:active { transform: translateY(.12em) scale(.98); }
+@media (prefers-reduced-motion: reduce) {
+  .expedition-choices a { transition: none; }
+}
+@media (min-aspect-ratio: 2/1) {
+  #expedition picture img { object-position: 50% 38%; }
+  #expedition-title { width: min(61vh, 700px); }
+  .expedition-choices { width: min(85%, 210vh); }
+}
+@media (max-aspect-ratio: 7/5) {
+  #expedition-title { width: min(80vw, 82vh, 760px); }
+  .expedition-choices { width: 96%; }
+  .expedition-choices a { font-size: 3.45vw; }
+  .expedition-heading { top: max(5%, env(safe-area-inset-top)); }
+}
+@media (max-aspect-ratio: 7/5) and (min-aspect-ratio: 1/1) {
+  .expedition-heading { top: max(2%, env(safe-area-inset-top)); }
+  .expedition-choices { bottom: max(4%, calc(env(safe-area-inset-bottom) + 10px)); }
+}
+@media (max-aspect-ratio: 7/10) {
+  #expedition-title { width: 95%; }
+  .expedition-heading { top: max(8%, env(safe-area-inset-top)); }
+  .expedition-heading p { font-size: 4.7vw; margin-top: .5em; }
+}
+@media (max-aspect-ratio: 7/10), (max-width: 640px) and (orientation: portrait) {
+  .expedition-choices { grid-template-columns: 1fr; gap: 2.6vh; bottom: max(9%, calc(env(safe-area-inset-bottom) + 14px)); }
+  .expedition-choices a { font-size: min(6.85vw, 3.9vh, 38px); }
+}
+@media (min-aspect-ratio: 7/10) and (max-width: 640px) and (orientation: portrait) {
+  .expedition-choices { bottom: max(4%, calc(env(safe-area-inset-bottom) + 12px)); gap: 2vh; }
+  .expedition-choices a { font-size: 3.7vh; }
+  #expedition picture img { object-position: center bottom; }
+}
+@media (max-height: 490px) and (orientation: landscape) {
+  #expedition-title { width: 67vh; }
+  .expedition-heading p { font-size: max(13px, 3.7vh); }
+  .expedition-choices a { font-size: min(3.5vw, 5.55vh); }
+  .expedition-choices small { font-size: max(11px, .5em); }
+}
+@media (max-height: 350px) and (orientation: landscape) {
+  .expedition-choices small { display: none; }
+}
+
+#app .to-expedition {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 5px;
+  border: 1px solid #bfdbd8;
+  color: #125a5b;
+  background: #e8f6f3;
+  min-height: 43px;
+  padding: 0 12px;
+  border-radius: 14px;
+  font-weight: 800;
+}
+#app .to-expedition:hover { background: #cbece7; }
+@media (max-width: 940px) {
+  #app .nav-wrap .brand span { display: none; }
+}
+@media (max-width: 780px) {
+  #app .to-expedition {
+    flex-direction: column;
+    font-size: 11px;
+    line-height: 1;
+    gap: 2px;
+    min-width: 42px;
+    padding: 2px;
+    min-height: 40px;
+    border-radius: 10px;
+  }
+  #app .nav-wrap nav button { padding: 0 5px; }
+}
+@media (max-width: 570px) {
+  #app .nav-wrap nav button[data-action=home] { display:none; }
+  #app .nav-wrap .brand { margin-left: 3px; }
+}
+@media (max-width: 415px) {
+  #app .nav-wrap nav button { flex-direction: column; gap: 1px; font-size: 11px; line-height: 1.2; padding: 0 5px; }
+  #app .nav-wrap nav button svg { height: 19px; }
+}
+@media (max-width: 345px) {
+  #app .nav-wrap nav button { padding: 0 3px; }
+  #app .nav-wrap .brand { width: 30px; margin: 0; }
+  #app .nav-wrap .brand img { width: 28px; height: 28px; }
+}
+@media (max-width: 570px) {
+  #app .nav-wrap .brand { min-width: 33px; flex-direction: column; gap: 1px; justify-content: center; }
+  #app .nav-wrap .brand img { width: 23px; height: 23px; border-radius: 50%; }
+  #app .nav-wrap .brand::after { content: "기지"; font-size: 11px; line-height: 1; letter-spacing: 0; }
+}

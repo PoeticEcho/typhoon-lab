@@ -1,6 +1,12 @@
-# 태풍아 불어라! · 어린이 바다 관측소
+# 태풍탐험대
 
-모리와 몽실의 이야기를 듣고, 바다와 바람의 조건을 바꿔 태풍이 어떻게 생기고 움직이는지 살펴보는 만 6~9세용 한국어 웹 앱입니다. iPad와 휴대전화에서 화면을 스크롤하지 않고 이야기를 보거나 실험할 수 있습니다. [공개 사이트에서 시작하기](https://taepoong.vercel.app/)
+[체험 선택 화면 열기](https://poeticecho.github.io/typhoon-lab/) · [태풍아 불어라!](https://poeticecho.github.io/typhoon-lab/#home) · [날씨 놀이터](https://poeticecho.github.io/typhoon-lab/weather-forecast/)
+
+첫 화면에서 주황색 버튼을 누르면 태풍을 만들고 이동 경로를 살펴볼 수 있습니다. 파란색 버튼을 누르면 일기도 그리기, 바람 실험실, 구름 공장, 날씨 방송국이 열립니다. 두 체험의 왼쪽 위 **메인** 버튼은 체험 선택 화면으로 돌아갑니다. 태풍 체험의 **탐험 기지**는 미션을 고르는 곳입니다.
+
+## 태풍아 불어라! · 어린이 바다 관측소
+
+모리와 몽실의 이야기를 듣고, 바다와 바람의 조건을 바꿔 태풍이 어떻게 생기고 움직이는지 살펴보는 만 6~9세용 한국어 웹 앱입니다. iPad와 휴대전화에서 화면을 스크롤하지 않고 이야기를 보거나 실험할 수 있습니다. [탐험 기지로 바로 가기](https://taepoong.vercel.app/#home)
 
 ![갈매기 모리와 바다 위의 태풍 소용돌이](public/brand/typhoon-share-mori.jpg)
 
@@ -18,7 +24,7 @@
 
 ### 일기도 탐정
 
-HTML 파일 하나를 내려받아 인터넷 없이 열 수도 있습니다. **문제 선택**에서 봄 이동성 저기압과 기압골, 여름 장마전선과 태풍, 가을 이동성 고기압, 겨울 서고동저를 선택합니다.
+HTML 파일 하나를 내려받아 인터넷 없이 열 수도 있습니다. 단독 파일에서 **메인** 버튼으로 태풍탐험대에 갈 때는 인터넷 연결이 필요합니다. **문제 선택**에서 봄 이동성 저기압과 기압골, 여름 장마전선과 태풍, 가을 이동성 고기압, 겨울 서고동저를 선택합니다.
 
 1. A, B, C의 기압이나 기온을 비교하고 날씨를 추리합니다.
 2. 검정펜으로 목표 등압선을 잇고, 기압 중심이나 전선을 표시합니다. 휴대전화에서는 돋보기로 확대하고 지도를 옮긴 뒤 펜을 선택합니다.
@@ -78,6 +84,7 @@ GitHub에 올릴 때는 압축에서 푼 파일을 저장소 루트에 둡니다
 
 | 경로 | 역할 |
 |---|---|
+| `src/expedition.css`, `public/art/expedition-*` | 화면 비율에 맞춘 첫 화면 배경 3종과 제목 그림 |
 | `index.html`, `public/brand/typhoon-share-mori.jpg` | 공개 주소와 공유 카드 설정 |
 | `public/brand/mori-favicon.ico`, `public/brand/mori-icon-48.png`, `public/brand/mori-apple-touch.png`, `public/manifest.webmanifest` | 탭 아이콘, iOS 홈 화면 아이콘, 웹 앱 아이콘 설정 |
 | `src/content/`, `src/ui/tutorial.js`, `src/ui/guided.js` | 이야기 대사, 미션, 비교 질문 |
